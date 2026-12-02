@@ -677,7 +677,7 @@ const FONTS = [{ v: "Tajawal", n: "تجوّل (افتراضي)" }, { v: "Cairo",
 const QSTATUS = { approved: { n: "معتمد", c: "ok" }, review: { n: "بانتظار المراجعة", c: "rv" }, draft: { n: "مسودة", c: "dr" }, off: { n: "موقوف", c: "off" } };
 
 function norm(d) {
-  d = Object.assign({ bgs: [], logoImg: null, timers: {}, puzzles: {}, messages: {}, companion: {}, questions: [], games: {}, levels: {}, notice: null, notices: [], audio: [], bg: null, intro: {}, theme: {}, settings: {}, log: [] }, d || {});
+  d = Object.assign({ pieces: {}, bgs: [], logoImg: null, timers: {}, puzzles: {}, messages: {}, companion: {}, questions: [], games: {}, levels: {}, notice: null, notices: [], audio: [], bg: null, intro: {}, theme: {}, settings: {}, log: [] }, d || {});
   if (d.bg && d.bg.url && !d.bgs.length) { d.bgs.push({ id: "b0", screen: "all", url: d.bg.url, path: d.bg.path, from: "", to: "" }); }
   ["questions", "audio", "log", "notices", "bgs"].forEach(k => { if (!Array.isArray(d[k])) d[k] = []; });
   for (const g of ["logic", "chess"]) { d.puzzles[g] = d.puzzles[g] || {}; for (let l = 1; l <= 5; l++) if (!Array.isArray(d.puzzles[g][l])) d.puzzles[g][l] = []; }
@@ -783,6 +783,7 @@ VIEWS.dash = () => {
     { k: "levels", ic: "🏆", n: "المستويات والنقاط", c: "الوقت والنقاط والمكافآت" },
     { k: "messages", ic: "🏮", n: "رسائل الرفيق", c: (data.companion.name || "نبراس") },
     { k: "identity", ic: "🖼️", n: "الشعار والمقدمة والخلفية", c: data.bgs.length ? data.bgs.length + " خلفية" : "الافتراضية" },
+    { k: "pieces", ic: "♟️", n: "صور قطع الشطرنج", c: Object.keys(data.pieces).length ? Object.keys(data.pieces).length + " قطعة مخصصة" : "الافتراضية" },
     { k: "audio", ic: "🎧", n: "مكتبة الأصوات", c: data.audio.length + " ملف" },
     { k: "notices", ic: "🔔", n: "الإشعارات والإعلانات", c: data.notice ? "إعلان مفعّل" : "لا يوجد" },
     { k: "theme", ic: "🎨", n: "الألوان والخطوط", c: data.theme.font || "الافتراضية" },
@@ -1039,6 +1040,32 @@ async function uploadAudio(name, blob, prog, replace) {
   if (replace) { deleteFile(replace.path); Object.assign(replace, item); addLog("استبدال صوت: " + item.name); }
   else { data.audio.push(Object.assign({ id: uid(), place: "none" }, item)); addLog("إضافة صوت: " + item.name); }
 }
+VIEWS.pieces = () => {
+  const NM = { 1: "الجندي", 2: "الحصان", 3: "الفيل", 4: "القلعة", 5: "الوزير", 6: "الملك" }, DEF = { 1: "♟", 2: "♞", 3: "🕌", 4: "♜", 5: "♛", 6: "☪" };
+  const prog = h("div", { class: "prog" });
+  const used = path => Object.values(data.pieces).some(p => ["w", "b"].some(c => p[c] && p[c].path === path));
+  const drop = o => { if (o && o.path && !used(o.path)) deleteFile(o.path); };
+  const up = async (k, cols) => {
+    const f = await pickFile("image/*"); if (!f) return;
+    try {
+      prog.textContent = "جارٍ التجهيز..."; const du = await compressImage(f, 160, 0.92, "image/png"), path = "media/pieces/p" + k + "_" + uid() + ".png";
+      await putFile(path, du.split(",")[1], "صورة قطعة شطرنج"); const P = data.pieces[k] = data.pieces[k] || {}, ob = { url: rawUrl(path), path };
+      cols.forEach(c => { const old = P[c]; P[c] = ob; if (old && old.path !== path) drop(old); });
+      addLog("تغيير صورة قطعة: " + NM[k]); prog.textContent = "تم ✓ اضغط نشر ليصل اللاعبين"; changed(); rerender();
+    } catch (e) { prog.textContent = "تعذّر: " + e.message; }
+  };
+  const slot = (k, c) => { const o = (data.pieces[k] || {})[c];
+    return h("div", { class: "f1", style: "text-align:center" }, h("div", { class: "hint" }, c === "w" ? "القطعة البيضاء" : "القطعة السوداء"),
+      h("div", { style: "margin:6px auto;width:84px;height:84px;border-radius:12px;display:grid;place-items:center;font-size:44px;background:" + (c === "w" ? "#2c6e57" : "#e3d3a8") + ";color:" + (c === "w" ? "#fbf6ea" : "#14110c") }, o ? h("img", { src: o.url, style: "width:76px;height:76px;object-fit:contain" }) : DEF[k]),
+      h("button", { class: "btn light sm", onclick: () => up(k, [c]) }, "رفع صورة"),
+      o ? h("button", { class: "btn red sm", style: "margin-top:6px", onclick: () => { const old = data.pieces[k][c]; delete data.pieces[k][c]; if (!data.pieces[k].w && !data.pieces[k].b) delete data.pieces[k]; drop(old); changed(); rerender(); } }, "إعادة الافتراضي") : null); };
+  return h("div", null, back(), h("div", { class: "h2" }, "♟️ صور قطع الشطرنج"),
+    h("div", { class: "card" }, h("p", { class: "hint" }, "ارفع صورة لأي قطعة (يفضّل PNG شفافة ومربعة). تظهر في اللعبة مباشرة بعد «نشر» بدون تحميل تطبيق جديد. إن لم ترفع صورة لقطعة تبقى الصورة الافتراضية.")),
+    [1, 2, 3, 4, 5, 6].map(k => h("div", { class: "card" }, h("div", { style: "font-weight:800;margin-bottom:6px" }, NM[k]),
+      h("div", { class: "row" }, slot(k, "w"), slot(k, "b")),
+      h("button", { class: "btn block", style: "margin-top:10px", onclick: () => up(k, ["w", "b"]) }, "صورة واحدة للّونين"))), prog);
+};
+
 VIEWS.audio = () => {
   const prog = h("div", { class: "prog" });
   const busy = async fn => { try { await fn(); prog.textContent = "تم ✓ لا تنسَ الضغط على «نشر»"; changed(); rerender(); } catch (e) { prog.textContent = "تعذّر: " + e.message; } };

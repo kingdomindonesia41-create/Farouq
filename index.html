@@ -145,6 +145,11 @@ table.lg td.nm{font-size:13px;font-weight:700;color:var(--tx);padding-inline-end
 .sq.l{background:#e6d6b0}.sq.d{background:#2d6a52}
 body.legend .sq.l{background:#d9c99a}body.legend .sq.d{background:#1b1b1b}
 .sq .pc{font-size:min(9.6vw,46px);line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols2',sans-serif;pointer-events:none;transition:transform .12s}
+.pc.img img{width:1.05em;height:1.05em;object-fit:contain;display:block;margin:0 auto}
+.pc.img{text-shadow:none}
+.pc svg{width:1em;height:1em;display:block;margin:0 auto}
+.pc.w svg path{stroke:#222;stroke-width:.7}
+.pc.b svg path{stroke:rgba(236,209,138,.9);stroke-width:.6}
 .pc.w{color:#fbf6ea;text-shadow:0 0 1px #000,0 0 1px #000,0 1px 2px rgba(0,0,0,.8),1px 0 0 #222,-1px 0 0 #222,0 -1px 0 #222}
 .pc.b{color:#14110c;text-shadow:0 0 1px rgba(236,209,138,.85),0 1px 1px rgba(236,209,138,.45)}
 .sq.sel{box-shadow:inset 0 0 0 3px var(--gold2)}
@@ -1221,6 +1226,11 @@ function playLogic(ctx, el) {
 }
 
 /* ============ لعبة: كش مات ============ */
+/* الفيل: قبة ومئذنة بدل شكل المطران الذي يحمل صليباً في بعض الخطوط */
+const BISHOP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linejoin="round"><path d="M13.6 1.6a2.7 2.7 0 1 0 0 4a2.1 2.1 0 1 1 0-4z"/><path d="M12 5.2c3.6 2.6 5.4 5.2 5.4 8.2H6.6c0-3 1.8-5.600 5.400-8.200z"/><path d="M5 14.4h14v2H5z"/><path d="M7 16.4h10l1.100 5.600H5.900z"/></svg>';
+function pieceImg(a, col) { const P = CFG.pieces && CFG.pieces[a]; const x = P && (P[col] || P.w || P.b); return x && x.url || null; }
+function pieceEl(v) { const a = Math.abs(v), s = h('span', { class: 'pc ' + (v > 0 ? 'w' : 'b'), 'data-g': GLYPH[a] }); const u = pieceImg(a, v > 0 ? 'w' : 'b'), fallback = () => { s.classList.remove('img'); if (a === 3) s.innerHTML = BISHOP_SVG; else s.textContent = GLYPH[a] + '︎'; };
+  if (u) { s.classList.add('img'); const im = h('img', { src: u, alt: '' }); im.onerror = fallback; s.append(im); } else fallback(); return s; }
 const GLYPH = { 1: '♟', 2: '♞', 3: '♝', 4: '♜', 5: '♛', 6: '☪' };
 const PNAME = { 1: 'البيدق', 2: 'الحصان', 3: 'الفيل', 4: 'الرخ (القلعة)', 5: 'الوزير', 6: 'الملك' };
 function playChess(ctx, el) {
@@ -1240,7 +1250,7 @@ function playChess(ctx, el) {
       const tgt = legalSel.find(m => m.t === sq);
       const cls = 'sq ' + ((r + f) % 2 ? 'd' : 'l') + (sq === sel ? ' sel' : '') + (last && (last.f === sq || last.t === sq) ? ' last' : '') + (tgt && !noDots ? ' dot' + (v ? ' cap' : '') : '') + (sq === hintSq ? ' hintsq' : '');
       const d = h('div', { class: cls, 'data-sq': Chess.alg(sq), onclick: () => click(sq) });
-      if (v) d.append(h('span', { class: 'pc ' + (v > 0 ? 'w' : 'b') }, GLYPH[Math.abs(v)] + '︎'));
+      if (v) d.append(pieceEl(v));
       if (f === 7) d.append(h('span', { class: 'crd r' }, String(8 - r)));
       if (r === 7) d.append(h('span', { class: 'crd f' }, 'abcdefgh'[f]));
       board.append(d);
@@ -1262,7 +1272,7 @@ function playChess(ctx, el) {
   const promo = ms => sheet(sh => {
     sh.append(h('h3', null, 'ترقية البيدق إلى:'));
     const g = h('div', { class: 'picker' });
-    for (const m of ms) g.append(h('button', { class: 'opt', style: { textAlign: 'center', fontSize: '22px' }, onclick: () => { sh.close(); tryMove(m); } }, GLYPH[m.pr] + '︎ ' + PNAME[m.pr]));
+    for (const m of ms) g.append(h('button', { class: 'opt', style: { textAlign: 'center', fontSize: '22px' }, onclick: () => { sh.close(); tryMove(m); } }, pieceImg(m.pr, 'w') ? h('img', { src: pieceImg(m.pr, 'w'), style: { width: '1.3em', height: '1.3em', verticalAlign: '-5px', objectFit: 'contain' } }) : m.pr === 3 ? h('span', { html: BISHOP_SVG, style: { display: 'inline-block', width: '1em', height: '1em', verticalAlign: '-3px' } }) : GLYPH[m.pr] + '︎', ' ' + PNAME[m.pr]));
     sh.append(g);
   });
   const winning = m => { // هل تحافظ النقلة على المات المفروض في النقلات المتبقية؟
