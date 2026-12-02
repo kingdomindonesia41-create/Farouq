@@ -19,7 +19,9 @@
   }
  },
  "messages": {},
- "companion": {},
+ "companion": {
+  "name": "يونس"
+ },
  "questions": [],
  "games": {},
  "levels": {},
@@ -46,5 +48,5 @@
    "msg": "إضافة صوت: طال ليلي   Yousef Al Ayoub"
   }
  ],
- "updated": "2026-12-02T07:03:31.127Z"
+ "updated": "2026-12-02T07:30:04.826Z"
 }
