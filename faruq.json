@@ -40,7 +40,10 @@
  ],
  "bg": null,
  "intro": {},
- "theme": {},
+ "theme": {
+  "gold": "#0000ff",
+  "bg": "#ffffff"
+ },
  "settings": {},
  "log": [
   {
@@ -48,5 +51,5 @@
    "msg": "إضافة صوت: طال ليلي   Yousef Al Ayoub"
   }
  ],
- "updated": "2026-12-02T07:30:04.826Z"
+ "updated": "2026-12-02T15:07:11.111Z"
 }
