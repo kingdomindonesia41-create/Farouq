@@ -1,0 +1,35 @@
+{
+ "bgs": [],
+ "logoImg": null,
+ "timers": {},
+ "puzzles": {
+  "logic": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": []
+  },
+  "chess": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": []
+  }
+ },
+ "messages": {},
+ "companion": {},
+ "questions": [],
+ "games": {},
+ "levels": {},
+ "notice": null,
+ "notices": [],
+ "audio": [],
+ "bg": null,
+ "intro": {},
+ "theme": {},
+ "settings": {},
+ "log": [],
+ "updated": "2026-12-02T06:55:12.799Z"
+}
