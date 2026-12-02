@@ -27,17 +27,7 @@
  "levels": {},
  "notice": null,
  "notices": [],
- "audio": [
-  {
-   "id": "mx5rv7wh1u3m",
-   "place": "home",
-   "name": "طال ليلي   Yousef Al Ayoub",
-   "url": "https://raw.githubusercontent.com/kingdomindonesia41-create/Farouq/main/media/audio/mx5ru25zxqw7.m4a",
-   "path": "media/audio/mx5ru25zxqw7.m4a",
-   "size": 3159320,
-   "dur": 195
-  }
- ],
+ "audio": [],
  "bg": null,
  "intro": {},
  "theme": {
@@ -47,9 +37,13 @@
  "settings": {},
  "log": [
   {
+   "t": "2026-12-02T15:11:05.437Z",
+   "msg": "حذف صوت: طال ليلي   Yousef Al Ayoub"
+  },
+  {
    "t": "2026-12-02T06:56:04.292Z",
    "msg": "إضافة صوت: طال ليلي   Yousef Al Ayoub"
   }
  ],
- "updated": "2026-12-02T15:07:11.111Z"
+ "updated": "2026-12-02T15:11:06.255Z"
 }
