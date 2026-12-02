@@ -28,7 +28,7 @@
  "audio": [
   {
    "id": "mx5rv7wh1u3m",
-   "place": "none",
+   "place": "home",
    "name": "طال ليلي   Yousef Al Ayoub",
    "url": "https://raw.githubusercontent.com/kingdomindonesia41-create/Farouq/main/media/audio/mx5ru25zxqw7.m4a",
    "path": "media/audio/mx5ru25zxqw7.m4a",
@@ -46,5 +46,5 @@
    "msg": "إضافة صوت: طال ليلي   Yousef Al Ayoub"
   }
  ],
- "updated": "2026-12-02T07:03:17.449Z"
+ "updated": "2026-12-02T07:03:31.127Z"
 }
