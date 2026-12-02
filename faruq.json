@@ -25,11 +25,26 @@
  "levels": {},
  "notice": null,
  "notices": [],
- "audio": [],
+ "audio": [
+  {
+   "id": "mx5rv7wh1u3m",
+   "place": "none",
+   "name": "طال ليلي   Yousef Al Ayoub",
+   "url": "https://raw.githubusercontent.com/kingdomindonesia41-create/Farouq/main/media/audio/mx5ru25zxqw7.m4a",
+   "path": "media/audio/mx5ru25zxqw7.m4a",
+   "size": 3159320,
+   "dur": 195
+  }
+ ],
  "bg": null,
  "intro": {},
  "theme": {},
  "settings": {},
- "log": [],
- "updated": "2026-12-02T06:55:12.799Z"
+ "log": [
+  {
+   "t": "2026-12-02T06:56:04.292Z",
+   "msg": "إضافة صوت: طال ليلي   Yousef Al Ayoub"
+  }
+ ],
+ "updated": "2026-12-02T07:03:17.449Z"
 }
