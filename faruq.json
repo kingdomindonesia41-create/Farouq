@@ -1,16 +1,5 @@
 {
- "pieces": {
-  "1": {
-   "w": {
-    "url": "https://raw.githubusercontent.com/kingdomindonesia41-create/Farouq/main/media/pieces/p1_mx6s7nufr2ma.png",
-    "path": "media/pieces/p1_mx6s7nufr2ma.png"
-   },
-   "b": {
-    "url": "https://raw.githubusercontent.com/kingdomindonesia41-create/Farouq/main/media/pieces/p1_mx6s7b91arzm.png",
-    "path": "media/pieces/p1_mx6s7b91arzm.png"
-   }
-  }
- },
+ "pieces": {},
  "bgs": [],
  "logoImg": null,
  "timers": {},
@@ -69,5 +58,5 @@
    "msg": "إضافة صوت: طال ليلي   Yousef Al Ayoub"
   }
  ],
- "updated": "2026-12-02T23:53:36.705Z"
+ "updated": "2026-12-02T23:57:32.826Z"
 }
