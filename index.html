@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="تحدي الفاروق">
+<title>تحدي الفاروق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --bg:#050506;--bg2:#0b0c0f;--card:#111216;--card2:#16181d;--line:rgba(201,162,74,.22);
+  --gold:#c9a24a;--gold2:#ecd18a;--gold3:#8a6a26;--em:#0f7a55;--em2:#0a4f38;
+  --tx:#f3ead6;--tx2:#b9ad93;--tx3:#7d7563;--bad:#d9534f;--good:#2fbf7f;
+  --lv:#0f8a5f;--lv2:#0b5e41;
+  --kufi:'Reem Kufi','Amiri',serif;--naskh:'Amiri',serif;--ui:'Tajawal','Segoe UI',Tahoma,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:var(--ui);overflow-x:hidden}
+body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M40 8l9 23 23 9-23 9-9 23-9-23-23-9 23-9z'/%3E%3Cpath d='M17 17h46v46H17z' transform='rotate(45 40 40)'/%3E%3Cpath d='M17 17h46v46H17z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M0 0l17 17M80 0L63 17M0 80l17-17M80 80L63 63'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{max-width:560px;margin:0 auto;min-height:100%;padding:0 16px 96px;position:relative}
+.hidden{display:none!important}
+
+/* ===== المقدمة ===== */
+#intro{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .8s}
+#intro.out{opacity:0;pointer-events:none}
+#intro .skip{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;color:var(--tx3);font-size:14px;padding:8px 14px;border:1px solid rgba(255,255,255,.12);border-radius:20px;z-index:3}
+#intro .s1{display:flex;flex-direction:column;align-items:center;gap:34px;transition:opacity .9s,transform .9s;z-index:2}
+#intro .s1.gone{opacity:0;transform:scale(.96);pointer-events:none}
+.yname{font-family:var(--kufi);font-size:46px;font-weight:700;color:var(--gold);letter-spacing:1px;text-align:center;
+  background:linear-gradient(180deg,#fff1c4 0%,#e3c171 40%,#b48a33 75%,#8a6a26 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 var(--glow,6px) rgba(236,209,138,var(--glowA,.45)))}
+.journey{font-family:var(--kufi);font-size:20px;color:#0b0b0b;padding:14px 38px;border-radius:40px;background:linear-gradient(180deg,#f3d98f,#c9a24a 55%,#9c7a2f);box-shadow:0 0 0 1px rgba(255,235,180,.5) inset,0 8px 30px rgba(201,162,74,.35);opacity:0;animation:fadein 1.2s 1.2s forwards}
+.noshow{display:flex;align-items:center;gap:8px;color:var(--tx3);font-size:13px;opacity:0;animation:fadein 1s 1.8s forwards}
+.noshow input{accent-color:var(--gold);width:16px;height:16px}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+@keyframes fadein{to{opacity:1}}
+
+/* ===== الهوية ===== */
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 0 8px}
+.logo{font-family:var(--kufi);font-weight:700;font-size:30px;line-height:1.1;background:linear-gradient(180deg,#fff1c4,#e3c171 45%,#a47c2c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.sub{font-family:var(--kufi);font-size:12px;color:var(--gold3);letter-spacing:2px;margin-top:2px}
+.ibtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:rgba(17,18,22,.8);display:flex;align-items:center;justify-content:center;color:var(--gold2)}
+.ibtn svg{width:20px;height:20px}
+.pts{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(17,18,22,.8);font-weight:700;color:var(--gold2);font-size:14px}
+.card{background:linear-gradient(180deg,rgba(22,24,29,.95),rgba(14,15,19,.95));border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;overflow:hidden}
+.card.gold{border-color:rgba(201,162,74,.5);box-shadow:0 0 0 1px rgba(201,162,74,.08) inset,0 10px 30px rgba(0,0,0,.4)}
+.sec-t{font-family:var(--kufi);font-size:17px;color:var(--gold2);margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
+.sec-t:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+
+/* الرفيق */
+.comp{display:flex;gap:12px;align-items:center;margin-top:10px}
+.lantern{width:54px;height:64px;flex:none;filter:drop-shadow(0 0 10px rgba(236,209,138,.35))}
+.lantern .flame{animation:flick 2.4s ease-in-out infinite;transform-origin:27px 40px}
+@keyframes flick{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(.92,1.06);opacity:.8}}
+.bubble{flex:1;background:rgba(201,162,74,.07);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 12px;min-height:54px}
+.bubble b{display:block;font-family:var(--kufi);font-size:12px;color:var(--gold);margin-bottom:3px}
+.bubble span{font-family:var(--naskh);font-size:16px;line-height:1.6}
+.caret{display:inline-block;width:2px;height:15px;background:var(--gold);margin-inline-start:2px;vertical-align:middle;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* المستويات */
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.lvl{border-radius:14px;padding:10px 2px 8px;text-align:center;border:1px solid rgba(255,255,255,.07);background:var(--card);transition:transform .15s}
+.lvl .dot{width:22px;height:22px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.lvl small{font-size:12px;font-weight:700;color:var(--tx2)}
+.lvl.on{transform:translateY(-2px);border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset,0 6px 18px -6px var(--c)}
+.lvl.on small{color:var(--tx)}
+.lvdesc{font-size:13px;color:var(--tx2);margin:10px 4px 0;line-height:1.7}
+
+/* الألعاب */
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{border-radius:20px;padding:14px;text-align:right;background:linear-gradient(160deg,var(--card2),#0c0d10);border:1px solid var(--line);position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column}
+.game .gi{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 30%,rgba(236,209,138,.25),rgba(201,162,74,.06));border:1px solid rgba(201,162,74,.35);color:var(--gold2);margin-bottom:10px}
+.game .gi svg{width:26px;height:26px}
+.game h3{margin:0 0 4px;font-family:var(--kufi);font-size:15px;font-weight:500;color:var(--tx)}
+.game p{margin:0;font-size:12px;color:var(--tx3);line-height:1.55}
+.game .prog{margin-top:auto;padding-top:10px;font-size:11px;color:var(--gold)}
+.game .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.06);margin-top:5px;overflow:hidden}
+.game .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2))}
+.game.locked{opacity:.55}
+.game.locked:after{content:"قريباً";position:absolute;top:12px;left:12px;font-size:11px;padding:3px 9px;border-radius:10px;background:rgba(201,162,74,.15);color:var(--gold2)}
+.game.wide{grid-column:1/-1;min-height:auto}
+
+.daily{display:flex;align-items:center;gap:14px}
+.daily .ring{width:58px;height:58px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--gold) var(--p,0%),rgba(255,255,255,.07) 0);position:relative}
+.daily .ring:before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--card)}
+.daily .ring span{position:relative;font-family:var(--kufi);color:var(--gold2);font-size:13px}
+.daily h3{margin:0;font-family:var(--kufi);font-size:16px;font-weight:500}
+.daily p{margin:3px 0 0;font-size:12px;color:var(--tx2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:16px;font-weight:700;font-size:15px;background:linear-gradient(180deg,#f0d58c,#c9a24a 60%,#9c7a2f);color:#151208;box-shadow:0 6px 18px -6px rgba(201,162,74,.6)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.btn.lv{background:linear-gradient(180deg,var(--lv),var(--lv2));color:#fff;box-shadow:0 6px 18px -8px var(--lv)}
+.btn.sm{padding:9px 14px;font-size:13px;border-radius:12px}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1}
+
+/* المراحل */
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.stg{aspect-ratio:1;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--kufi);font-size:20px;color:var(--tx)}
+.stg small{font-size:10px;color:var(--gold);letter-spacing:1px;margin-top:2px;font-family:var(--ui)}
+.stg.done{border-color:var(--lv);background:linear-gradient(180deg,color-mix(in srgb,var(--lv) 22%,var(--card)),var(--card))}
+.stg.lock{opacity:.35}
+.stg.next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;animation:glow 2s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 1px var(--gold) inset,0 0 18px rgba(201,162,74,.4)}}
+.lvbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:12px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--lv) 25%,transparent);color:#fff;border:1px solid var(--lv)}
+body.legend .lvbadge{background:#000;color:var(--gold2);border-color:var(--gold)}
+
+/* شريط اللعب */
+.gbar{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 70%,transparent);padding:calc(10px + env(safe-area-inset-top)) 0 12px;display:flex;align-items:center;gap:8px}
+.gbar h2{margin:0;font-family:var(--kufi);font-size:16px;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.07);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip svg{width:14px;height:14px;color:var(--gold)}
+.chip.warn{border-color:var(--bad);color:#ffb3b0}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:#16171b;border:1px solid var(--line);color:var(--tx);padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;transition:.3s;z-index:90;max-width:90%;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{border-color:var(--bad)}.toast.good{border-color:var(--good)}
+
+/* المنطق */
+.clues{counter-reset:c;display:flex;flex-direction:column;gap:7px}
+.clue{display:flex;gap:10px;align-items:flex-start;text-align:right;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);font-family:var(--naskh);font-size:17px;line-height:1.6;width:100%}
+.clue:before{counter-increment:c;content:counter(c);flex:none;width:24px;height:24px;border-radius:8px;background:rgba(201,162,74,.14);color:var(--gold2);font:700 12px var(--ui);display:flex;align-items:center;justify-content:center;margin-top:3px}
+.clue.x{opacity:.38;text-decoration:line-through}
+.clue.seal{border-style:dashed;border-color:var(--gold);color:var(--gold2);font-family:var(--ui);font-size:14px;align-items:center}
+.gridwrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table.lg{border-collapse:separate;border-spacing:4px;margin:0 auto}
+table.lg th{font-size:12px;font-weight:700;color:var(--tx2);padding:2px;max-width:70px;line-height:1.3}
+table.lg th.cat{color:var(--gold);font-family:var(--kufi);font-weight:500;font-size:13px}
+table.lg td.nm{font-size:13px;font-weight:700;color:var(--tx);padding-inline-end:4px;white-space:nowrap}
+.cell{width:44px;height:40px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.08);font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.cell.x{color:#8e4b49}.cell.v{background:color-mix(in srgb,var(--lv) 40%,var(--card));border-color:var(--lv);color:#fff}
+.cell.hint{box-shadow:0 0 0 2px var(--gold) inset}
+.legend-note{font-size:12px;color:var(--tx3);text-align:center;margin:8px 0 0}
+
+/* الشطرنج */
+.board{direction:ltr;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;max-width:440px;aspect-ratio:1;margin:0 auto;border-radius:12px;overflow:hidden;border:2px solid var(--gold3);box-shadow:0 0 0 4px #0b0b0d,0 0 0 5px rgba(201,162,74,.35),0 18px 40px rgba(0,0,0,.6);user-select:none}
+.sq{position:relative;min-width:0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.sq.l{background:#e6d6b0}.sq.d{background:#2d6a52}
+body.legend .sq.l{background:#d9c99a}body.legend .sq.d{background:#1b1b1b}
+.sq .pc{font-size:min(9.6vw,46px);line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols2',sans-serif;pointer-events:none;transition:transform .12s}
+.pc.w{color:#fbf6ea;text-shadow:0 0 1px #000,0 0 1px #000,0 1px 2px rgba(0,0,0,.8),1px 0 0 #222,-1px 0 0 #222,0 -1px 0 #222}
+.pc.b{color:#14110c;text-shadow:0 0 1px rgba(236,209,138,.85),0 1px 1px rgba(236,209,138,.45)}
+.sq.sel{box-shadow:inset 0 0 0 3px var(--gold2)}
+.sq.sel .pc{transform:scale(1.1)}
+.sq.last{background-image:linear-gradient(rgba(236,209,138,.38),rgba(236,209,138,.38))}
+.sq.dot:after{content:"";width:28%;height:28%;border-radius:50%;background:rgba(10,10,10,.35)}
+.sq.dot.cap:after{width:86%;height:86%;background:none;border:4px solid rgba(10,10,10,.35);box-sizing:border-box}
+.sq.hintsq{box-shadow:inset 0 0 0 4px #ffd36a}
+.sq.bad{animation:badf .5s}
+@keyframes badf{30%{background:#b9433f}}
+.sq .crd{position:absolute;font-size:9px;font-weight:700;opacity:.6;pointer-events:none}
+.sq .crd.f{bottom:1px;right:3px}.sq .crd.r{top:1px;left:3px}
+.sq.l .crd{color:#2d6a52}.sq.d .crd{color:#e6d6b0}
+.moves{direction:ltr;text-align:left;font:600 14px 'DejaVu Sans Mono',monospace;color:var(--tx2);min-height:22px;margin:10px 4px 0;word-spacing:3px}
+.goal{font-family:var(--kufi);text-align:center;font-size:17px;color:var(--gold2);margin:4px 0 12px}
+
+/* العداد التنازلي */
+.cd{margin:0 0 12px;text-align:center}
+.cd .num{direction:ltr;unicode-bidi:isolate;font-family:var(--kufi);font-size:40px;line-height:1;font-weight:700;color:var(--good);font-variant-numeric:tabular-nums;transition:font-size .2s,color .3s;text-shadow:0 0 18px currentColor}
+.cd .trk{height:7px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:8px;overflow:hidden}
+.cd .trk i{display:block;height:100%;width:100%;background:currentColor;color:var(--good);transition:width .4s linear,background .3s;border-radius:6px}
+.cd.mid .num,.cd.mid .trk i{color:var(--gold2);background:var(--gold2)}
+.cd.low .num{color:#ff9a3c}.cd.low .trk i{background:#ff9a3c}
+.cd.crit .num{color:#ff3b30;font-size:78px;animation:beat .5s infinite}.cd.crit .trk i{background:#ff3b30}
+.cd.free .trk{display:none}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.qstrip{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:12px;border-radius:14px;background:rgba(15,122,85,.1);border:1px dashed rgba(15,122,85,.55);font-family:var(--naskh);font-size:16px;line-height:1.6}
+.qstrip small{display:block;font:700 11px var(--ui);color:#7fdcb3;margin-bottom:2px}
+.blast{position:fixed;inset:0;z-index:79;pointer-events:none;background:radial-gradient(circle at 50% 60%,rgba(255,40,20,.0),rgba(200,0,0,.0) 70%);opacity:0}
+.blast.shake{animation:shake .12s infinite}
+@keyframes shake{25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,3px)}}
+.fuse{height:6px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin:12px 0 0}
+.fuse i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff3b30,#ffb199)}
+.boom{position:fixed;inset:0;z-index:95;background:#fff;animation:boom .7s forwards;pointer-events:none}
+@keyframes boom{0%{opacity:.95;background:#fff}40%{opacity:.8;background:#ff2a1a}100%{opacity:0}}
+.modal.redmode .sheet{border-color:#ff3b30;box-shadow:0 0 40px rgba(255,59,48,.45)}
+/* النوافذ */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s;backdrop-filter:blur(3px)}
+.modal.on{opacity:1}
+.sheet{width:100%;max-width:560px;background:linear-gradient(180deg,#15161a,#0d0e11);border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .3s;max-height:92vh;overflow:auto}
+.modal.on .sheet{transform:none}
+.sheet h3{font-family:var(--kufi);font-weight:500;color:var(--gold2);margin:0 0 6px;font-size:19px}
+.qcat{display:inline-block;font-size:12px;padding:4px 10px;border-radius:10px;background:rgba(15,122,85,.2);color:#7fdcb3;border:1px solid rgba(15,122,85,.5);margin-bottom:10px}
+.qtext{font-family:var(--naskh);font-size:21px;line-height:1.7;margin:4px 0 16px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{text-align:right;padding:14px 16px;border-radius:15px;background:var(--card);border:1px solid rgba(255,255,255,.08);font-size:16px;font-family:var(--naskh)}
+.opt.ok{border-color:var(--good);background:rgba(47,191,127,.15)}
+.opt.no{border-color:var(--bad);background:rgba(217,83,79,.15)}
+.expl{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(201,162,74,.07);border:1px solid var(--line);font-size:14px;line-height:1.8;color:var(--tx2)}
+.expl b{color:var(--gold2)}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+
+/* النتيجة */
+.res{text-align:center;padding-top:calc(30px + env(safe-area-inset-top))}
+.stars{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.stars svg{width:46px;height:46px;color:rgba(255,255,255,.1)}
+.stars svg.on{color:var(--gold2);filter:drop-shadow(0 0 8px rgba(236,209,138,.6));animation:pop .5s backwards}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.25)}}
+.big{font-family:var(--kufi);font-size:52px;color:var(--gold2);line-height:1}
+.brk{text-align:right;margin-top:18px}
+.brk div{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px dashed rgba(255,255,255,.08);font-size:14px;color:var(--tx2)}
+.brk div b{direction:ltr;unicode-bidi:isolate;color:var(--tx);font-variant-numeric:tabular-nums}
+.brk div b.neg{color:#ff9d99}
+.achs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ach{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,.06)}
+.ach .ai{width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);color:var(--tx3)}
+.ach .ai svg{width:20px;height:20px}
+.ach.on{border-color:rgba(201,162,74,.45)}.ach.on .ai{background:radial-gradient(circle,rgba(236,209,138,.3),rgba(201,162,74,.08));color:var(--gold2)}
+.ach b{display:block;font-size:13px}.ach small{font-size:11px;color:var(--tx3);line-height:1.4}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat div{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-family:var(--kufi);font-size:22px;color:var(--gold2)}
+.stat small{font-size:11px;color:var(--tx3)}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px}
+.sw{width:50px;height:28px;border-radius:20px;background:#2a2b30;position:relative;transition:.2s}
+.sw:after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#888;transition:.2s}
+.sw.on{background:var(--em)}.sw.on:after{right:25px;background:#fff}
+.fade-in{animation:fin .35s ease}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <button class="skip" id="skipIntro">تخطي ‹</button>
+  <div class="s1" id="s1">
+    <div class="yname" id="yname">يونس الفاروق</div>
+    <button class="journey" id="startJourney">ابدأ الرحلة</button>
+    <label class="noshow"><input type="checkbox" id="noIntro"> لا تُظهر المقدمة مرة أخرى</label>
+  </div>
+  <canvas id="dust"></canvas>
+</div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* محرك شطرنج مصغّر (0x88) — قواعد كاملة: تبييت، أخذ بالتجاوز، ترقية، كش، كش مات، تعادل بالخنق */
+const Chess = (function () {
+  const KN = [-33, -31, -18, -14, 14, 18, 31, 33], KG = [-17, -16, -15, -1, 1, 15, 16, 17];
+  const BD = [-17, -15, 15, 17], RD = [-16, -1, 1, 16];
+  const FILES = 'abcdefgh';
+  function alg(sq) { return FILES[sq & 7] + (8 - (sq >> 4)); }
+  function sqOf(a) { return (8 - +a[1]) * 16 + FILES.indexOf(a[0]); }
+
+  function fromFEN(fen) {
+    const p = { b: new Int8Array(128), side: 1, castle: 0, ep: -1, k: [0, 0], st: [] };
+    const parts = fen.trim().split(/\s+/);
+    let r = 0, f = 0;
+    for (const ch of parts[0]) {
+      if (ch === '/') { r++; f = 0; continue; }
+      if (ch >= '1' && ch <= '8') { f += +ch; continue; }
+      const t = 'pnbrqk'.indexOf(ch.toLowerCase()) + 1, col = ch === ch.toUpperCase() ? 1 : -1, sq = r * 16 + f;
+      p.b[sq] = t * col; if (t === 6) p.k[col === 1 ? 0 : 1] = sq; f++;
+    }
+    p.side = parts[1] === 'b' ? -1 : 1;
+    const c = parts[2] || '-';
+    p.castle = (c.includes('K') ? 1 : 0) | (c.includes('Q') ? 2 : 0) | (c.includes('k') ? 4 : 0) | (c.includes('q') ? 8 : 0);
+    p.ep = parts[3] && parts[3] !== '-' ? sqOf(parts[3]) : -1;
+    return p;
+  }
+  function toFEN(p) {
+    let s = '';
+    for (let r = 0; r < 8; r++) {
+      let e = 0;
+      for (let f = 0; f < 8; f++) {
+        const v = p.b[r * 16 + f];
+        if (!v) { e++; continue; }
+        if (e) { s += e; e = 0; }
+        const ch = ' pnbrqk'[Math.abs(v)]; s += v > 0 ? ch.toUpperCase() : ch;
+      }
+      if (e) s += e; if (r < 7) s += '/';
+    }
+    let c = (p.castle & 1 ? 'K' : '') + (p.castle & 2 ? 'Q' : '') + (p.castle & 4 ? 'k' : '') + (p.castle & 8 ? 'q' : '');
+    return s + ' ' + (p.side === 1 ? 'w' : 'b') + ' ' + (c || '-') + ' ' + (p.ep >= 0 ? alg(p.ep) : '-');
+  }
+
+  function attacked(p, sq, by) {
+    const b = p.b;
+    // بيادق
+    if (by === 1) { for (const d of [15, 17]) { const s = sq + d; if (!(s & 0x88) && b[s] === 1) return true; } }
+    else { for (const d of [-15, -17]) { const s = sq + d; if (!(s & 0x88) && b[s] === -1) return true; } }
+    for (const d of KN) { const s = sq + d; if (!(s & 0x88) && b[s] === 2 * by) return true; }
+    for (const d of KG) { const s = sq + d; if (!(s & 0x88) && b[s] === 6 * by) return true; }
+    for (const d of BD) { let s = sq + d; while (!(s & 0x88)) { const v = b[s]; if (v) { if (v === 3 * by || v === 5 * by) return true; break; } s += d; } }
+    for (const d of RD) { let s = sq + d; while (!(s & 0x88)) { const v = b[s]; if (v) { if (v === 4 * by || v === 5 * by) return true; break; } s += d; } }
+    return false;
+  }
+  function inCheck(p, col) { return attacked(p, p.k[col === 1 ? 0 : 1], -col); }
+
+  function pseudo(p) {
+    const out = [], b = p.b, s = p.side;
+    for (let sq = 0; sq < 128; sq++) {
+      if (sq & 0x88) { sq += 7; continue; }
+      const v = b[sq]; if (v * s <= 0) continue;
+      const t = v * s;
+      if (t === 1) {
+        const d = s === 1 ? -16 : 16, to = sq + d, r = sq >> 4, promoR = s === 1 ? 1 : 6, startR = s === 1 ? 6 : 1;
+        const add = (to2, cap) => {
+          if (r === promoR) { for (const pp of [5, 4, 3, 2]) out.push({ f: sq, t: to2, pr: pp }); }
+          else out.push({ f: sq, t: to2 });
+        };
+        if (!(to & 0x88) && !b[to]) { add(to); if (r === startR && !b[to + d]) out.push({ f: sq, t: to + d, dbl: 1 }); }
+        for (const dc of [d - 1, d + 1]) {
+          const c = sq + dc; if (c & 0x88) continue;
+          if (b[c] * s < 0) add(c);
+          else if (c === p.ep) out.push({ f: sq, t: c, epc: 1 });
+        }
+      } else if (t === 2 || t === 6) {
+        for (const d of t === 2 ? KN : KG) { const to = sq + d; if (!(to & 0x88) && b[to] * s <= 0) out.push({ f: sq, t: to }); }
+        if (t === 6) {
+          const home = s === 1 ? 116 : 4, kb = s === 1 ? 1 : 4, qb = s === 1 ? 2 : 8;
+          if (sq === home && !attacked(p, home, -s)) {
+            if (p.castle & kb && !b[home + 1] && !b[home + 2] && b[home + 3] === 4 * s && !attacked(p, home + 1, -s) && !attacked(p, home + 2, -s)) out.push({ f: sq, t: home + 2, cs: 1 });
+            if (p.castle & qb && !b[home - 1] && !b[home - 2] && !b[home - 3] && b[home - 4] === 4 * s && !attacked(p, home - 1, -s) && !attacked(p, home - 2, -s)) out.push({ f: sq, t: home - 2, cs: 2 });
+          }
+        }
+      } else {
+        const dirs = t === 3 ? BD : t === 4 ? RD : KG;
+        for (const d of dirs) { let to = sq + d; while (!(to & 0x88)) { const w = b[to]; if (w * s > 0) break; out.push({ f: sq, t: to }); if (w) break; to += d; } }
+      }
+    }
+    return out;
+  }
+
+  const CR = { 0: 7, 7: 11, 4: 3, 112: 13, 119: 14, 116: 12 }; // أقنعة حقوق التبييت
+  function make(p, m) {
+    const b = p.b, s = p.side, v = b[m.f];
+    p.st.push({ cap: b[m.t], castle: p.castle, ep: p.ep, k0: p.k[0], k1: p.k[1] });
+    let capSq = m.t;
+    if (m.epc) { capSq = m.t + (s === 1 ? 16 : -16); p.st[p.st.length - 1].epv = b[capSq]; b[capSq] = 0; }
+    b[m.t] = m.pr ? m.pr * s : v; b[m.f] = 0;
+    if (Math.abs(v) === 6) {
+      p.k[s === 1 ? 0 : 1] = m.t;
+      if (m.cs === 1) { b[m.t - 1] = b[m.t + 1]; b[m.t + 1] = 0; }
+      if (m.cs === 2) { b[m.t + 1] = b[m.t - 2]; b[m.t - 2] = 0; }
+    }
+    if (CR[m.f] !== undefined) p.castle &= CR[m.f];
+    if (CR[m.t] !== undefined) p.castle &= CR[m.t];
+    p.ep = m.dbl ? (m.f + m.t) >> 1 : -1;
+    p.side = -s;
+  }
+  function unmake(p, m) {
+    const st = p.st.pop(), b = p.b; p.side = -p.side; const s = p.side;
+    b[m.f] = m.pr ? s : b[m.t]; b[m.t] = st.cap;
+    if (m.epc) b[m.t + (s === 1 ? 16 : -16)] = st.epv;
+    if (m.cs === 1) { b[m.t + 1] = b[m.t - 1]; b[m.t - 1] = 0; }
+    if (m.cs === 2) { b[m.t - 2] = b[m.t + 1]; b[m.t + 1] = 0; }
+    p.castle = st.castle; p.ep = st.ep; p.k[0] = st.k0; p.k[1] = st.k1;
+  }
+  function legal(p) {
+    const out = [];
+    for (const m of pseudo(p)) { make(p, m); if (!inCheck(p, -p.side)) out.push(m); unmake(p, m); }
+    return out;
+  }
+  function status(p) { // 'mate' | 'stalemate' | 'check' | ''
+    const n = legal(p).length, c = inCheck(p, p.side);
+    if (!n) return c ? 'mate' : 'stalemate';
+    return c ? 'check' : '';
+  }
+  // هل يستطيع الطرف الذي عليه الدور أن يفرض كش مات خلال n نقلات؟ يعيد النقلة أو null
+  function mateIn(p, n, budget) {
+    const ms = legal(p);
+    // ترتيب: الكش أولاً
+    const scored = [];
+    for (const m of ms) { make(p, m); const chk = inCheck(p, p.side); unmake(p, m); if (n === 1 && !chk) continue; scored.push([chk ? 0 : 1, m]); }
+    scored.sort((a, b) => a[0] - b[0]);
+    for (const [, m] of scored) {
+      if (budget) { budget.n--; if (budget.n < 0) throw new Error('budget'); }
+      make(p, m);
+      const rep = legal(p);
+      if (!rep.length) { const mate = inCheck(p, p.side); unmake(p, m); if (mate) return m; continue; }
+      if (n > 1) {
+        let ok = true;
+        for (const r of rep) { make(p, r); const x = mateIn(p, n - 1, budget); unmake(p, r); if (!x) { ok = false; break; } }
+        if (ok) { unmake(p, m); return m; }
+      }
+      unmake(p, m);
+    }
+    return null;
+  }
+  // كل النقلات الأولى التي تفرض كش مات خلال n
+  function allKeys(p, n, budget) {
+    const keys = [];
+    for (const m of legal(p)) {
+      make(p, m);
+      const rep = legal(p);
+      let ok;
+      if (!rep.length) ok = inCheck(p, p.side);
+      else if (n === 1) ok = false;
+      else { ok = true; for (const r of rep) { make(p, r); const x = mateIn(p, n - 1, budget); unmake(p, r); if (!x) { ok = false; break; } } }
+      unmake(p, m);
+      if (ok) keys.push(m);
+    }
+    return keys;
+  }
+  // أقل عدد نقلات لفرض المات (حتى max) أو 0
+  function mateDepth(p, max, budget) { for (let i = 1; i <= max; i++) if (mateIn(p, i, budget)) return i; return 0; }
+  function same(a, b) { return a.f === b.f && a.t === b.t && (a.pr || 0) === (b.pr || 0); }
+  function uci(m) { return alg(m.f) + alg(m.t) + (m.pr ? ' nbrqk'[m.pr] : ''); }
+  function fromUci(p, u) { const f = sqOf(u.slice(0, 2)), t = sqOf(u.slice(2, 4)), pr = u[4] ? ' nbrqk'.indexOf(u[4]) : 0; return legal(p).find(m => m.f === f && m.t === t && (m.pr || 0) === pr); }
+  function san(p, m) {
+    const v = Math.abs(p.b[m.f]);
+    let s;
+    if (m.cs) s = m.cs === 1 ? 'O-O' : 'O-O-O';
+    else {
+      const cap = p.b[m.t] || m.epc;
+      const L = ' PNBRQK'[v];
+      if (v === 1) s = (cap ? FILES[m.f & 7] + 'x' : '') + alg(m.t) + (m.pr ? '=' + ' PNBRQK'[m.pr] : '');
+      else {
+        let dis = '';
+        const others = legal(p).filter(o => o.t === m.t && o.f !== m.f && Math.abs(p.b[o.f]) === v);
+        if (others.length) dis = others.some(o => (o.f & 7) === (m.f & 7)) ? alg(m.f)[1] : FILES[m.f & 7];
+        s = L + dis + (cap ? 'x' : '') + alg(m.t);
+      }
+    }
+    make(p, m); const st = status(p); unmake(p, m);
+    return s + (st === 'mate' ? '#' : st === 'check' ? '+' : '');
+  }
+  return { fromFEN, toFEN, legal, make, unmake, inCheck, status, mateIn, allKeys, mateDepth, same, uci, fromUci, san, alg, sqOf, attacked };
+})();
+if (typeof module !== 'undefined') module.exports = Chess;
+
+const CHESS_PZ={"1":[["6kr/4p1N1/3p1Qn1/5KN1/8/8/8/8",1,"f6f7"],["kr3Q1R/n1p5/2p5/8/8/4B3/2K5/8",1,"f8b8"],["1K6/6p1/5q1k/3Q3p/5R2/8/4B3/8",1,"d5h5"],["3N4/1R6/n7/k7/p1p5/r6Q/8/4K3",1,"d8c6"],["1R1r1k2/3p2pp/8/7B/7K/4R3/8/8",1,"b8d8"],["5r2/5pR1/K4p1k/3P4/3N1b2/5B2/8/8",1,"d4f5"],["Nk6/p1p5/1rBp4/8/8/6R1/K3P3/8",1,"g3g8"],["8/Q7/8/5p2/8/6pk/2R1B1rp/1K6",1,"a7h7"],["2Q5/6BK/P7/8/8/3pp3/N3rp2/3k4",1,"c8c1"],["6K1/6R1/8/7r/7k/3Q2q1/4Nppp/8",1,"d3g3"]],"2":[["8/1pk5/r2p4/1Q6/8/8/6R1/5K2",2,"g2g7"],["8/2P5/8/Kp5p/5Q1P/7k/5p2/8",2,"f4f2"],["3k4/1p6/3pp3/8/B7/8/6QK/8",2,"g2b7"],["3R4/8/p7/k1p5/8/8/1K6/5R2",2,"d8b8"],["5Q2/3p4/p7/3B4/8/8/1K3pn1/7k",2,"f8f2"],["5knK/3B1p1p/6p1/8/8/8/5Q2/8",2,"f2e3"],["8/2Q2K2/k7/npp5/2pB4/8/8/8",2,"d4c5"],["1B5k/5r1p/6p1/8/5Q2/3K4/8/8",2,"f4f7"],["8/4p1k1/5Np1/2Q3p1/2K5/8/8/8",2,"c5e7"],["8/K6R/8/6p1/2p5/p4R2/k7/8",2,"h7h2"]],"3":[["1Q6/p4B2/8/kp1K4/r1p5/8/R7/8",2,"d5c5"],["4krq1/4ppP1/B1N2p2/8/7Q/8/8/K7",2,"h4d4"],["k2K4/1rp5/Pp4pB/1Q6/8/8/8/1N6",2,"b5c6"],["3k2K1/3p1R2/1p1rp3/8/Q7/3N4/8/8",2,"a4a7"],["R2N3b/6rk/6p1/8/8/p5K1/8/1Q6",2,"d8e6"],["1Q1K1N1R/8/8/8/8/3pp3/4p3/4rk2",2,"b8g3"],["8/Q7/3N1P2/5p2/5Bpr/1K4pk/8/8",2,"a7g1"],["8/5N2/3P2Q1/2K5/8/p1B5/2p5/1krb4",2,"g6e6"],["rn1Q3B/k7/8/p7/8/3p4/5K2/4R3",2,"e1b1"],["8/7r/7p/5p1k/N1Q5/5p1K/8/R7",2,"a1g1"]],"4":[["N7/1k1r4/qpp3K1/1p6/8/7Q/8/4R3",3,"h3d7"],["1q1k3B/1rp1p2K/1p6/7R/8/8/4Q3/8",3,"h5d5"],["5rk1/5p2/5pp1/8/2B3R1/Q7/8/6K1",3,"g4g6"],["8/8/5K2/8/4Q3/1q2p3/1Rp2B2/k7",3,"b2b3"],["8/q1k5/3p4/p7/3N4/1R3Q2/8/1K6",3,"f3f7"],["1k6/p1r5/1p2B3/1p1RQ3/6K1/8/8/8",3,"d5d7"],["N5nk/K1R2pb1/6Qp/8/8/8/2p5/8",3,"c7f7"],["8/4R3/4B3/K7/3Q4/4p2p/4p1k1/5r1q",3,"e7g7"],["R2N1r2/B2k2P1/2pp4/2p5/8/8/8/4K3",3,"g7f8k"],["8/7K/4N3/8/pB1P4/6p1/4q1k1/3Q4",3,"d1e2"]],"5":[["3K4/k7/pNr5/p1p5/7N/8/8/1Q6",3,"b6d7"],["8/p1nB4/kb6/1pp2K2/8/8/3R1Q2/8",3,"f2f3"],["8/5ppr/5p1k/8/4KP2/1B6/2N5/3Q4",3,"e4f5"],["4kq2/K1R1p1p1/8/8/8/8/B6R/8",3,"a2e6"],["2R5/kp6/1pb5/np6/B5R1/6K1/8/8",3,"g4g8"],["8/2p5/8/6Q1/8/1p3K2/k1B2R2/2q5",4,"g5c1"],["8/1K3pk1/4B3/1Q4qp/8/8/8/1R6",4,"b5g5"],["8/3rk3/5p2/2RpBp2/8/8/7K/6Q1",4,"g1g7"],["4K3/2k1p3/pp1rR3/8/6Q1/8/8/3N4",4,"e6e7"],["2k2B2/3p4/Kpnr4/8/6R1/7R/8/8",4,"f8d6"]]};
+const LOGIC_PZ={"1":[{"c":[["name",["زيد","سعد","مصعب"]],["ride",["فرس","جمل","ناقة"]],["gift",["عسل","عنب","تمر"]]],"s":[[0,1,2],[1,0,2],[1,2,0]],"k":[{"k":"diff","a":[2,0],"b":[0,1]},{"k":"diff","a":[2,1],"b":[0,1]},{"k":"diff","a":[1,2],"b":[0,0]},{"k":"same","a":[1,2],"b":[2,0]},{"k":"diff","a":[2,2],"b":[1,1]}]},{"c":[["name",["أنس","معاذ","حمزة"]],["job",["حداد","خطاط","نجار"]],["ride",["ناقة","بغلة","فرس"]]],"s":[[0,1,2],[2,1,0],[2,0,1]],"k":[{"k":"diff","a":[2,2],"b":[1,0]},{"k":"diff","a":[0,2],"b":[2,2]},{"k":"diff","a":[1,1],"b":[2,2]},{"k":"same","a":[2,0],"b":[0,1]},{"k":"diff","a":[1,1],"b":[0,2]}]},{"c":[["name",["حمزة","مصعب","عمر"]],["job",["معلم","تاجر","خطاط"]],["ride",["جمل","بغلة","حمار"]]],"s":[[0,1,2],[0,1,2],[2,0,1]],"k":[{"k":"diff","a":[0,2],"b":[1,1]},{"k":"same","a":[1,1],"b":[2,0]},{"k":"same","a":[1,0],"b":[0,0]},{"k":"same","a":[1,0],"b":[2,2]}]},{"c":[["name",["عمر","حمزة","مصعب"]],["sci",["الحديث","الفقه","الفلك"]],["ride",["بغلة","جمل","حمار"]]],"s":[[0,1,2],[0,2,1],[1,0,2]],"k":[{"k":"diff","a":[1,0],"b":[2,2]},{"k":"diff","a":[1,2],"b":[2,2]},{"k":"same","a":[2,1],"b":[0,0]},{"k":"diff","a":[0,1],"b":[1,1]},{"k":"diff","a":[2,0],"b":[1,0]}]},{"c":[["name",["حمزة","بلال","معاذ"]],["sci",["الفقه","الفلك","اللغة"]],["city",["قرطبة","مكة","دمشق"]]],"s":[[0,1,2],[0,1,2],[0,1,2]],"k":[{"k":"diff","a":[1,2],"b":[2,0]},{"k":"same","a":[0,1],"b":[2,1]},{"k":"diff","a":[0,1],"b":[1,0]},{"k":"same","a":[0,2],"b":[1,2]}]},{"c":[["name",["خالد","حمزة","مصعب"]],["job",["حداد","نجار","معلم"]],["ride",["جمل","ناقة","فرس"]]],"s":[[0,1,2],[1,2,0],[2,0,1]],"k":[{"k":"same","a":[1,2],"b":[2,0]},{"k":"diff","a":[0,2],"b":[1,1]},{"k":"same","a":[1,1],"b":[2,2]},{"k":"same","a":[1,2],"b":[0,1]}]},{"c":[["name",["خالد","معاذ","مصعب"]],["sci",["السيرة","الحديث","التفسير"]],["city",["مكة","دمشق","قرطبة"]]],"s":[[0,1,2],[2,1,0],[1,2,0]],"k":[{"k":"same","a":[0,0],"b":[2,1]},{"k":"same","a":[1,2],"b":[0,0]},{"k":"diff","a":[0,2],"b":[2,2]},{"k":"diff","a":[0,1],"b":[1,0]}]},{"c":[["name",["بلال","سعد","علي"]],["job",["خطاط","نجار","حداد"]],["gift",["عسل","زيتون","تين"]]],"s":[[0,1,2],[0,2,1],[2,1,0]],"k":[{"k":"same","a":[1,1],"b":[2,0]},{"k":"same","a":[1,2],"b":[2,1]},{"k":"diff","a":[0,0],"b":[1,1]},{"k":"diff","a":[1,1],"b":[0,1]},{"k":"diff","a":[2,2],"b":[0,1]}]},{"c":[["name",["سعد","معاذ","علي"]],["ride",["حمار","فرس","بغلة"]],["city",["المدينة","بغداد","قرطبة"]]],"s":[[0,1,2],[0,1,2],[1,0,2]],"k":[{"k":"diff","a":[1,2],"b":[0,0]},{"k":"diff","a":[1,2],"b":[2,0]},{"k":"same","a":[2,0],"b":[0,1]},{"k":"diff","a":[2,1],"b":[0,2]},{"k":"diff","a":[0,0],"b":[1,1]}]},{"c":[["name",["أنس","عمر","مصعب"]],["job",["معلم","طبيب","حداد"]],["ride",["ناقة","بغلة","فرس"]]],"s":[[0,1,2],[2,0,1],[2,1,0]],"k":[{"k":"same","a":[1,2],"b":[2,2]},{"k":"diff","a":[0,0],"b":[1,1]},{"k":"diff","a":[1,1],"b":[2,1]},{"k":"same","a":[2,1],"b":[0,1]}]},{"c":[["name",["سعد","معاذ","بلال"]],["job",["نجار","تاجر","خطاط"]],["city",["بغداد","القاهرة","دمشق"]]],"s":[[0,1,2],[0,1,2],[2,0,1]],"k":[{"k":"diff","a":[2,2],"b":[1,1]},{"k":"diff","a":[2,2],"b":[1,2]},{"k":"diff","a":[0,2],"b":[1,0]},{"k":"diff","a":[0,0],"b":[1,1]},{"k":"diff","a":[0,2],"b":[1,1]},{"k":"diff","a":[1,1],"b":[2,1]}]},{"c":[["name",["مصعب","زيد","سعد"]],["city",["مكة","القاهرة","القدس"]],["job",["تاجر","حداد","نجار"]]],"s":[[0,1,2],[2,0,1],[0,1,2]],"k":[{"k":"diff","a":[1,0],"b":[0,0]},{"k":"same","a":[0,2],"b":[2,2]},{"k":"diff","a":[1,0],"b":[2,0]},{"k":"same","a":[2,2],"b":[1,1]}]}],"2":[{"c":[["name",["سعد","بلال","حمزة","أنس"]],["sci",["الفلك","اللغة","التفسير","الحديث"]],["job",["حداد","نجار","تاجر","طبيب"]],["gift",["تمر","تين","زيتون","رمان"]]],"s":[[0,1,2,3],[1,3,0,2],[0,1,2,3],[3,1,0,2]],"k":[{"k":"or","a":[0,3],"b":[2,3],"c":[2,2]},{"k":"or","a":[1,1],"b":[3,2],"c":[3,3]},{"k":"or","a":[1,0],"b":[2,3],"c":[2,2]},{"k":"or","a":[1,0],"b":[0,2],"c":[0,0]},{"k":"same","a":[3,3],"b":[2,0]},{"k":"or","a":[3,1],"b":[0,1],"c":[0,2]},{"k":"or","a":[1,2],"b":[0,3],"c":[0,2]},{"k":"or","a":[2,3],"b":[1,1],"c":[1,2]},{"k":"or","a":[0,2],"b":[3,2],"c":[3,0]},{"k":"or","a":[3,0],"b":[2,1],"c":[2,2]}]},{"c":[["name",["خالد","أنس","بلال","حمزة"]],["sci",["الفقه","التفسير","السيرة","الفلك"]],["job",["طبيب","خطاط","حداد","نجار"]],["gift",["زيتون","عسل","رمان","عنب"]]],"s":[[0,1,2,3],[1,0,2,3],[2,1,0,3],[0,3,1,2]],"k":[{"k":"or","a":[1,1],"b":[3,1],"c":[3,0]},{"k":"or","a":[2,2],"b":[1,1],"c":[1,2]},{"k":"or","a":[2,0],"b":[0,2],"c":[0,1]},{"k":"or","a":[3,3],"b":[2,1],"c":[2,2]},{"k":"diff","a":[1,2],"b":[3,0]},{"k":"or","a":[3,2],"b":[0,2],"c":[0,3]},{"k":"or","a":[0,2],"b":[1,3],"c":[1,2]},{"k":"or","a":[1,1],"b":[0,0],"c":[0,2]},{"k":"or","a":[0,3],"b":[1,3],"c":[1,1]},{"k":"or","a":[1,2],"b":[3,1],"c":[3,0]}]},{"c":[["name",["سعد","أنس","معاذ","عمر"]],["ride",["جمل","بغلة","فرس","ناقة"]],["job",["نجار","حداد","طبيب","تاجر"]],["gift",["رمان","عنب","تمر","عسل"]]],"s":[[0,1,2,3],[3,0,2,1],[1,3,2,0],[2,0,3,1]],"k":[{"k":"or","a":[0,3],"b":[1,3],"c":[1,1]},{"k":"or","a":[3,0],"b":[0,0],"c":[0,1]},{"k":"same","a":[3,1],"b":[0,3]},{"k":"same","a":[2,3],"b":[3,0]},{"k":"same","a":[0,0],"b":[2,1]},{"k":"or","a":[2,0],"b":[0,3],"c":[0,1]},{"k":"same","a":[1,3],"b":[2,1]},{"k":"or","a":[1,2],"b":[3,3],"c":[3,2]},{"k":"diff","a":[3,3],"b":[0,0]}]},{"c":[["name",["بلال","حمزة","علي","زيد"]],["gift",["عسل","تمر","زيتون","عنب"]],["job",["تاجر","طبيب","حداد","نجار"]],["ride",["جمل","ناقة","فرس","حمار"]]],"s":[[0,1,2,3],[1,0,3,2],[0,1,3,2],[1,2,0,3]],"k":[{"k":"diff","a":[3,0],"b":[1,0]},{"k":"diff","a":[1,2],"b":[3,2]},{"k":"same","a":[0,1],"b":[2,1]},{"k":"or","a":[2,2],"b":[3,3],"c":[3,2]},{"k":"or","a":[0,2],"b":[1,0],"c":[1,3]},{"k":"same","a":[2,2],"b":[1,2]},{"k":"or","a":[2,0],"b":[0,0],"c":[0,3]},{"k":"diff","a":[1,1],"b":[0,3]},{"k":"diff","a":[2,0],"b":[3,0]},{"k":"or","a":[3,1],"b":[1,1],"c":[1,3]},{"k":"or","a":[1,0],"b":[2,1],"c":[2,2]}]},{"c":[["name",["معاذ","علي","حمزة","خالد"]],["sci",["السيرة","الفلك","الحديث","الفقه"]],["job",["خطاط","نجار","حداد","معلم"]],["ride",["ناقة","فرس","بغلة","جمل"]]],"s":[[0,1,2,3],[2,3,0,1],[3,0,2,1],[2,3,1,0]],"k":[{"k":"same","a":[3,2],"b":[2,3]},{"k":"diff","a":[3,0],"b":[2,2]},{"k":"diff","a":[2,2],"b":[0,1]},{"k":"or","a":[3,2],"b":[1,1],"c":[1,2]},{"k":"diff","a":[1,3],"b":[0,3]},{"k":"or","a":[0,0],"b":[1,2],"c":[1,0]},{"k":"or","a":[0,0],"b":[3,2],"c":[3,3]},{"k":"or","a":[1,3],"b":[3,2],"c":[3,3]},{"k":"or","a":[2,0],"b":[0,2],"c":[0,1]},{"k":"or","a":[3,1],"b":[1,0],"c":[1,2]},{"k":"same","a":[0,2],"b":[3,1]}]},{"c":[["name",["معاذ","خالد","زيد","بلال"]],["city",["المدينة","القدس","بغداد","القاهرة"]],["job",["خطاط","معلم","طبيب","حداد"]],["sci",["اللغة","الحديث","الفلك","السيرة"]]],"s":[[0,1,2,3],[2,1,0,3],[1,3,0,2],[0,3,1,2]],"k":[{"k":"diff","a":[0,2],"b":[1,3]},{"k":"or","a":[3,1],"b":[2,0],"c":[2,3]},{"k":"diff","a":[0,0],"b":[3,2]},{"k":"or","a":[1,2],"b":[3,3],"c":[3,0]},{"k":"or","a":[2,0],"b":[0,0],"c":[0,2]},{"k":"or","a":[2,1],"b":[0,2],"c":[0,0]},{"k":"diff","a":[1,1],"b":[0,2]},{"k":"or","a":[2,3],"b":[1,1],"c":[1,0]},{"k":"or","a":[3,0],"b":[1,2],"c":[1,1]},{"k":"or","a":[0,0],"b":[3,2],"c":[3,0]},{"k":"diff","a":[3,3],"b":[1,3]},{"k":"or","a":[0,1],"b":[3,3],"c":[3,0]}]},{"c":[["name",["بلال","خالد","علي","سعد"]],["ride",["ناقة","فرس","جمل","بغلة"]],["city",["المدينة","قرطبة","بغداد","دمشق"]],["sci",["الفقه","الفلك","اللغة","التفسير"]]],"s":[[0,1,2,3],[3,2,0,1],[0,2,1,3],[0,3,1,2]],"k":[{"k":"diff","a":[0,3],"b":[2,1]},{"k":"same","a":[3,1],"b":[0,2]},{"k":"or","a":[3,1],"b":[1,1],"c":[1,0]},{"k":"same","a":[3,3],"b":[2,2]},{"k":"same","a":[1,1],"b":[3,2]},{"k":"or","a":[3,0],"b":[1,3],"c":[1,0]},{"k":"diff","a":[2,2],"b":[0,0]},{"k":"diff","a":[0,3],"b":[1,2]},{"k":"or","a":[0,0],"b":[2,0],"c":[2,2]},{"k":"or","a":[3,2],"b":[0,1],"c":[0,3]}]},{"c":[["name",["بلال","حمزة","مصعب","سعد"]],["sci",["اللغة","الحديث","الفقه","التفسير"]],["job",["معلم","حداد","طبيب","خطاط"]],["ride",["حمار","ناقة","فرس","جمل"]]],"s":[[0,1,2,3],[0,2,3,1],[1,2,0,3],[3,0,1,2]],"k":[{"k":"diff","a":[1,0],"b":[3,0]},{"k":"same","a":[1,1],"b":[0,3]},{"k":"same","a":[0,3],"b":[3,2]},{"k":"or","a":[3,1],"b":[0,2],"c":[0,3]},{"k":"or","a":[1,3],"b":[0,1],"c":[0,2]},{"k":"diff","a":[2,0],"b":[3,3]},{"k":"or","a":[1,3],"b":[2,0],"c":[2,1]},{"k":"or","a":[2,3],"b":[0,1],"c":[0,3]},{"k":"or","a":[3,0],"b":[0,1],"c":[0,2]},{"k":"same","a":[3,0],"b":[2,2]}]},{"c":[["name",["سعد","عمر","حمزة","زيد"]],["city",["مكة","القاهرة","القدس","المدينة"]],["ride",["جمل","ناقة","فرس","بغلة"]],["job",["خطاط","حداد","تاجر","نجار"]]],"s":[[0,1,2,3],[2,3,1,0],[1,0,2,3],[3,1,2,0]],"k":[{"k":"diff","a":[0,1],"b":[3,3]},{"k":"diff","a":[2,0],"b":[3,2]},{"k":"or","a":[3,0],"b":[1,1],"c":[1,0]},{"k":"or","a":[2,2],"b":[0,2],"c":[0,0]},{"k":"or","a":[1,1],"b":[2,2],"c":[2,1]},{"k":"or","a":[3,3],"b":[1,2],"c":[1,1]},{"k":"or","a":[2,2],"b":[1,1],"c":[1,3]},{"k":"diff","a":[3,2],"b":[0,0]},{"k":"diff","a":[3,0],"b":[2,1]},{"k":"or","a":[3,0],"b":[0,3],"c":[0,2]},{"k":"or","a":[1,1],"b":[3,1],"c":[3,2]},{"k":"or","a":[0,1],"b":[2,2],"c":[2,0]}]},{"c":[["name",["زيد","مصعب","سعد","معاذ"]],["sci",["الفقه","الحديث","اللغة","التفسير"]],["job",["طبيب","حداد","معلم","نجار"]],["city",["مكة","القدس","قرطبة","القاهرة"]]],"s":[[0,1,2,3],[3,0,1,2],[1,2,3,0],[3,2,1,0]],"k":[{"k":"or","a":[2,1],"b":[0,0],"c":[0,3]},{"k":"diff","a":[2,1],"b":[3,0]},{"k":"same","a":[1,0],"b":[0,1]},{"k":"or","a":[3,0],"b":[1,2],"c":[1,1]},{"k":"or","a":[2,1],"b":[1,3],"c":[1,2]},{"k":"or","a":[0,2],"b":[2,1],"c":[2,3]},{"k":"or","a":[2,2],"b":[3,1],"c":[3,2]},{"k":"or","a":[1,1],"b":[3,2],"c":[3,1]},{"k":"or","a":[3,2],"b":[0,3],"c":[0,1]},{"k":"same","a":[1,2],"b":[0,3]}]},{"c":[["name",["عمر","مصعب","بلال","معاذ"]],["job",["معلم","خطاط","نجار","تاجر"]],["ride",["حمار","فرس","ناقة","بغلة"]],["gift",["زيتون","عنب","تمر","عسل"]]],"s":[[0,1,2,3],[2,0,3,1],[2,3,1,0],[2,3,0,1]],"k":[{"k":"or","a":[2,3],"b":[1,0],"c":[1,2]},{"k":"same","a":[0,3],"b":[3,1]},{"k":"same","a":[2,0],"b":[3,1]},{"k":"or","a":[2,1],"b":[0,0],"c":[0,2]},{"k":"or","a":[1,2],"b":[2,2],"c":[2,0]},{"k":"diff","a":[0,2],"b":[1,1]},{"k":"or","a":[2,2],"b":[1,2],"c":[1,3]},{"k":"diff","a":[2,1],"b":[0,0]},{"k":"diff","a":[2,3],"b":[3,2]},{"k":"or","a":[0,0],"b":[3,2],"c":[3,0]},{"k":"same","a":[0,2],"b":[3,0]}]},{"c":[["name",["مصعب","علي","حمزة","أنس"]],["gift",["رمان","زيتون","تين","عنب"]],["job",["معلم","طبيب","خطاط","حداد"]],["ride",["ناقة","حمار","بغلة","فرس"]]],"s":[[0,1,2,3],[2,0,3,1],[1,3,2,0],[3,0,1,2]],"k":[{"k":"or","a":[3,1],"b":[0,2],"c":[0,1]},{"k":"same","a":[0,0],"b":[3,3]},{"k":"same","a":[2,0],"b":[0,3]},{"k":"same","a":[1,0],"b":[0,1]},{"k":"diff","a":[0,3],"b":[3,0]},{"k":"or","a":[0,0],"b":[1,0],"c":[1,2]},{"k":"or","a":[3,1],"b":[2,2],"c":[2,0]},{"k":"diff","a":[2,3],"b":[1,2]},{"k":"or","a":[2,0],"b":[1,2],"c":[1,1]},{"k":"diff","a":[0,2],"b":[2,3]}]}],"3":[{"c":[["name",["خالد","عمر","حمزة","بلال"]],["sci",["الفقه","السيرة","الفلك","الحديث"]],["job",["تاجر","معلم","نجار","خطاط"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[1,2,0,3],[3,2,1,0],[1,2,3,0]],"k":[{"k":"same","a":[2,1],"b":[0,2]},{"k":"less","a":[1,3],"b":[1,1]},{"k":"next","a":[0,0],"b":[0,1]},{"k":"less","a":[2,3],"b":[1,0]},{"k":"or","a":[0,0],"b":[3,0],"c":[3,1]},{"k":"less","a":[2,0],"b":[0,1]},{"k":"or","a":[2,3],"b":[0,2],"c":[0,0]},{"k":"next","a":[1,1],"b":[1,2]},{"k":"next","a":[1,0],"b":[1,2]}]},{"c":[["name",["سعد","علي","زيد","خالد"]],["sci",["السيرة","الفقه","اللغة","الفلك"]],["city",["قرطبة","بغداد","مكة","القدس"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[1,0,3,2],[3,1,0,2],[3,2,0,1]],"k":[{"k":"or","a":[2,1],"b":[3,1],"c":[3,2]},{"k":"less","a":[1,2],"b":[2,1]},{"k":"or","a":[1,3],"b":[2,3],"c":[2,0]},{"k":"gap","a":[0,3],"b":[0,1],"g":1},{"k":"less","a":[2,0],"b":[0,3]},{"k":"next","a":[0,3],"b":[2,1]},{"k":"or","a":[1,1],"b":[0,1],"c":[0,0]},{"k":"or","a":[2,1],"b":[1,2],"c":[1,0]},{"k":"or","a":[2,3],"b":[3,3],"c":[3,0]},{"k":"less","a":[0,2],"b":[1,1]}]},{"c":[["name",["عمر","حمزة","بلال","معاذ"]],["job",["معلم","نجار","طبيب","خطاط"]],["ride",["ناقة","بغلة","حمار","فرس"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[2,1,0,3],[2,3,1,0],[1,2,3,0]],"k":[{"k":"or","a":[1,0],"b":[0,2],"c":[0,3]},{"k":"or","a":[0,0],"b":[1,2],"c":[1,3]},{"k":"gap","a":[0,3],"b":[0,0],"g":1},{"k":"diff","a":[3,0],"b":[0,1]},{"k":"same","a":[2,3],"b":[0,1]},{"k":"or","a":[1,3],"b":[0,2],"c":[0,3]},{"k":"or","a":[2,0],"b":[0,2],"c":[0,3]},{"k":"less","a":[2,3],"b":[2,1]},{"k":"or","a":[1,3],"b":[3,1],"c":[3,0]},{"k":"less","a":[2,3],"b":[0,2]}]},{"c":[["name",["بلال","مصعب","حمزة","خالد"]],["job",["نجار","حداد","معلم","خطاط"]],["city",["القاهرة","دمشق","المدينة","قرطبة"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[1,2,0,3],[1,3,2,0],[1,2,3,0]],"k":[{"k":"or","a":[2,3],"b":[1,2],"c":[1,0]},{"k":"same","a":[3,1],"b":[0,0]},{"k":"next","a":[2,1],"b":[0,1]},{"k":"next","a":[2,3],"b":[0,0]},{"k":"same","a":[1,3],"b":[3,0]},{"k":"next","a":[2,1],"b":[1,3]},{"k":"or","a":[3,0],"b":[2,3],"c":[2,0]},{"k":"gap","a":[0,3],"b":[0,0],"g":1},{"k":"same","a":[0,2],"b":[1,0]}]},{"c":[["name",["معاذ","خالد","علي","مصعب"]],["ride",["حمار","بغلة","جمل","ناقة"]],["gift",["عسل","تمر","عنب","رمان"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[1,3,2,0],[2,1,3,0],[2,3,0,1]],"k":[{"k":"next","a":[1,0],"b":[0,2]},{"k":"gap","a":[0,2],"b":[2,0],"g":1},{"k":"diff","a":[2,0],"b":[3,2]},{"k":"next","a":[1,3],"b":[2,2]},{"k":"or","a":[2,1],"b":[0,1],"c":[0,2]},{"k":"less","a":[1,2],"b":[0,0]},{"k":"next","a":[2,2],"b":[2,1]},{"k":"next","a":[0,3],"b":[1,1]},{"k":"less","a":[2,0],"b":[0,0]}]},{"c":[["name",["خالد","معاذ","زيد","عمر"]],["city",["القدس","دمشق","القاهرة","بغداد"]],["gift",["عسل","تمر","رمان","زيتون"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[0,1,3,2],[3,2,1,0],[1,2,3,0]],"k":[{"k":"next","a":[0,0],"b":[0,3]},{"k":"gap","a":[1,0],"b":[0,1],"g":1},{"k":"less","a":[1,2],"b":[1,3]},{"k":"same","a":[0,1],"b":[1,1]},{"k":"gap","a":[2,3],"b":[2,2],"g":1},{"k":"gap","a":[2,2],"b":[1,3],"g":1},{"k":"gap","a":[2,0],"b":[0,0],"g":1}]},{"c":[["name",["عمر","علي","مصعب","خالد"]],["city",["المدينة","القدس","القاهرة","مكة"]],["sci",["السيرة","الفقه","اللغة","التفسير"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[0,2,3,1],[3,0,2,1],[2,0,3,1]],"k":[{"k":"or","a":[2,3],"b":[1,0],"c":[1,1]},{"k":"next","a":[0,0],"b":[1,1]},{"k":"or","a":[1,2],"b":[0,2],"c":[0,1]},{"k":"gap","a":[0,3],"b":[2,3],"g":1},{"k":"less","a":[1,1],"b":[2,2]},{"k":"gap","a":[1,2],"b":[0,3],"g":1},{"k":"or","a":[0,3],"b":[2,2],"c":[2,1]},{"k":"next","a":[2,3],"b":[0,2]}]},{"c":[["name",["معاذ","سعد","زيد","مصعب"]],["job",["طبيب","خطاط","تاجر","نجار"]],["gift",["عنب","تين","عسل","تمر"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[2,0,3,1],[1,2,0,3],[1,0,2,3]],"k":[{"k":"gap","a":[1,0],"b":[0,0],"g":1},{"k":"or","a":[0,0],"b":[2,1],"c":[2,0]},{"k":"less","a":[0,1],"b":[0,2]},{"k":"gap","a":[1,3],"b":[1,1],"g":1},{"k":"or","a":[2,3],"b":[1,1],"c":[1,3]},{"k":"gap","a":[0,2],"b":[2,3],"g":1},{"k":"gap","a":[2,2],"b":[2,1],"g":1}]},{"c":[["name",["مصعب","خالد","حمزة","بلال"]],["gift",["رمان","زيتون","عسل","تمر"]],["job",["تاجر","طبيب","معلم","خطاط"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[1,2,0,3],[1,3,2,0],[0,2,3,1]],"k":[{"k":"or","a":[2,0],"b":[1,1],"c":[1,3]},{"k":"diff","a":[3,2],"b":[2,2]},{"k":"or","a":[0,2],"b":[2,0],"c":[2,2]},{"k":"or","a":[2,1],"b":[1,1],"c":[1,3]},{"k":"or","a":[3,3],"b":[1,1],"c":[1,0]},{"k":"next","a":[2,0],"b":[1,1]},{"k":"same","a":[2,1],"b":[3,0]},{"k":"gap","a":[0,3],"b":[2,3],"g":1},{"k":"less","a":[2,0],"b":[0,1]}]},{"c":[["name",["عمر","معاذ","مصعب","أنس"]],["job",["تاجر","طبيب","خطاط","نجار"]],["city",["القاهرة","قرطبة","دمشق","مكة"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[2,1,0,3],[1,0,3,2],[0,3,1,2]],"k":[{"k":"less","a":[0,0],"b":[1,3]},{"k":"or","a":[1,3],"b":[0,0],"c":[0,3]},{"k":"or","a":[3,3],"b":[1,3],"c":[1,1]},{"k":"next","a":[2,0],"b":[0,3]},{"k":"or","a":[1,2],"b":[0,0],"c":[0,3]},{"k":"or","a":[2,3],"b":[0,1],"c":[0,2]},{"k":"or","a":[0,1],"b":[2,1],"c":[2,0]},{"k":"gap","a":[2,3],"b":[0,3],"g":1},{"k":"or","a":[2,2],"b":[0,1],"c":[0,3]}]},{"c":[["name",["حمزة","خالد","سعد","بلال"]],["gift",["رمان","تمر","تين","زيتون"]],["job",["خطاط","معلم","تاجر","نجار"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[2,0,3,1],[3,1,0,2],[3,1,2,0]],"k":[{"k":"next","a":[2,1],"b":[1,3]},{"k":"less","a":[2,1],"b":[2,0]},{"k":"same","a":[0,2],"b":[1,3]},{"k":"gap","a":[1,1],"b":[0,1],"g":1},{"k":"less","a":[1,0],"b":[1,2]},{"k":"next","a":[2,0],"b":[0,0]},{"k":"less","a":[0,1],"b":[0,2]},{"k":"less","a":[2,0],"b":[2,3]}]},{"c":[["name",["خالد","عمر","أنس","بلال"]],["city",["مكة","القدس","دمشق","قرطبة"]],["sci",["اللغة","التفسير","السيرة","الفلك"]],["ord",[1,2,3,4]]],"s":[[0,1,2,3],[2,1,3,0],[1,0,2,3],[1,0,3,2]],"k":[{"k":"less","a":[0,3],"b":[1,3]},{"k":"less","a":[0,1],"b":[1,0]},{"k":"next","a":[0,2],"b":[2,3]},{"k":"diff","a":[0,2],"b":[2,0]},{"k":"or","a":[2,3],"b":[0,1],"c":[0,3]},{"k":"gap","a":[1,0],"b":[0,2],"g":1},{"k":"next","a":[2,1],"b":[0,1]},{"k":"gap","a":[1,1],"b":[2,1],"g":1}]}],"4":[{"c":[["name",["خالد","حمزة","معاذ","زيد","عمر"]],["gift",["رمان","عسل","عنب","تمر","زيتون"]],["sci",["التفسير","الفقه","اللغة","الحديث","السيرة"]],["city",["مكة","المدينة","قرطبة","بغداد","القدس"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[0,2,4,1,3],[1,2,4,0,3],[2,3,0,4,1],[0,2,1,4,3]],"k":[{"k":"pair","a":[4,0],"b":[4,2],"c":[2,2],"d":[2,1]},{"k":"pair","a":[2,0],"b":[2,1],"c":[0,3],"d":[0,0]},{"k":"or","a":[2,2],"b":[1,3],"c":[1,2]},{"k":"gap","a":[1,2],"b":[1,1],"g":2},{"k":"pair","a":[2,2],"b":[2,3],"c":[4,3],"d":[4,2]},{"k":"gap","a":[3,2],"b":[3,3],"g":2},{"k":"gap","a":[1,2],"b":[3,1],"g":1},{"k":"pair","a":[4,0],"b":[4,1],"c":[3,0],"d":[3,2]},{"k":"pair","a":[4,1],"b":[4,2],"c":[1,2],"d":[1,4]},{"k":"next","a":[1,3],"b":[0,1]},{"k":"less","a":[0,2],"b":[3,3]},{"k":"or","a":[2,0],"b":[0,1],"c":[0,3]}]},{"c":[["name",["مصعب","خالد","عمر","أنس","حمزة"]],["gift",["تمر","عسل","عنب","زيتون","تين"]],["ride",["حمار","ناقة","بغلة","فرس","جمل"]],["sci",["الحديث","الفقه","اللغة","الفلك","التفسير"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[2,3,0,4,1],[3,1,4,2,0],[1,0,4,3,2],[0,2,4,1,3]],"k":[{"k":"less","a":[1,2],"b":[3,4]},{"k":"pair","a":[2,0],"b":[2,4],"c":[1,1],"d":[1,0]},{"k":"gap","a":[1,2],"b":[0,1],"g":2},{"k":"pair","a":[4,3],"b":[4,1],"c":[0,4],"d":[0,3]},{"k":"pair","a":[2,2],"b":[2,0],"c":[4,1],"d":[4,3]},{"k":"pair","a":[1,2],"b":[1,3],"c":[2,1],"d":[2,3]},{"k":"gap","a":[3,2],"b":[1,0],"g":1},{"k":"pair","a":[2,3],"b":[2,4],"c":[3,4],"d":[3,1]},{"k":"or","a":[2,0],"b":[3,2],"c":[3,4]},{"k":"diff","a":[2,1],"b":[4,0]},{"k":"gap","a":[3,0],"b":[0,4],"g":1},{"k":"less","a":[3,0],"b":[0,2]}]},{"c":[["name",["أنس","معاذ","بلال","حمزة","سعد"]],["gift",["زيتون","تمر","عنب","عسل","رمان"]],["job",["خطاط","معلم","حداد","نجار","تاجر"]],["sci",["الفقه","الفلك","السيرة","التفسير","الحديث"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[1,3,0,2,4],[3,0,4,1,2],[4,0,3,2,1],[1,0,4,3,2]],"k":[{"k":"pair","a":[3,1],"b":[3,0],"c":[2,2],"d":[2,0]},{"k":"same","a":[3,4],"b":[1,1]},{"k":"gap","a":[2,3],"b":[0,3],"g":2},{"k":"next","a":[1,2],"b":[0,2]},{"k":"pair","a":[0,2],"b":[0,4],"c":[2,2],"d":[2,4]},{"k":"next","a":[0,0],"b":[2,2]},{"k":"pair","a":[1,0],"b":[1,3],"c":[2,0],"d":[2,4]},{"k":"gap","a":[1,3],"b":[2,2],"g":2},{"k":"less","a":[2,3],"b":[2,4]},{"k":"pair","a":[0,2],"b":[0,1],"c":[3,0],"d":[3,3]}]},{"c":[["name",["عمر","مصعب","سعد","بلال","أنس"]],["job",["نجار","خطاط","تاجر","طبيب","حداد"]],["ride",["جمل","بغلة","ناقة","فرس","حمار"]],["gift",["زيتون","تمر","رمان","تين","عنب"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[0,2,4,3,1],[0,2,4,3,1],[4,3,1,2,0],[1,0,3,2,4]],"k":[{"k":"less","a":[3,4],"b":[0,3]},{"k":"same","a":[1,2],"b":[3,3]},{"k":"less","a":[1,0],"b":[0,2]},{"k":"or","a":[1,1],"b":[3,0],"c":[3,4]},{"k":"next","a":[3,1],"b":[2,1]},{"k":"less","a":[2,2],"b":[3,2]},{"k":"next","a":[3,0],"b":[2,4]},{"k":"diff","a":[0,3],"b":[1,0]},{"k":"gap","a":[0,2],"b":[0,4],"g":1},{"k":"pair","a":[0,1],"b":[0,4],"c":[1,1],"d":[1,2]},{"k":"next","a":[0,3],"b":[3,1]},{"k":"pair","a":[4,3],"b":[4,0],"c":[1,2],"d":[1,4]},{"k":"pair","a":[4,1],"b":[4,4],"c":[2,0],"d":[2,1]}]},{"c":[["name",["أنس","سعد","زيد","بلال","معاذ"]],["ride",["بغلة","فرس","جمل","حمار","ناقة"]],["sci",["اللغة","الفلك","التفسير","الفقه","الحديث"]],["gift",["تمر","تين","زيتون","رمان","عسل"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[3,0,4,2,1],[2,3,4,1,0],[0,1,3,2,4],[0,2,1,4,3]],"k":[{"k":"or","a":[1,2],"b":[0,3],"c":[0,4]},{"k":"pair","a":[4,4],"b":[4,2],"c":[2,1],"d":[2,3]},{"k":"gap","a":[2,4],"b":[1,1],"g":2},{"k":"or","a":[0,2],"b":[1,4],"c":[1,2]},{"k":"less","a":[3,0],"b":[0,1]},{"k":"or","a":[0,0],"b":[3,0],"c":[3,1]},{"k":"pair","a":[2,1],"b":[2,0],"c":[1,1],"d":[1,2]},{"k":"pair","a":[3,3],"b":[3,4],"c":[0,2],"d":[0,4]},{"k":"pair","a":[2,1],"b":[2,4],"c":[3,3],"d":[3,2]},{"k":"next","a":[3,4],"b":[2,1]},{"k":"or","a":[1,3],"b":[4,1],"c":[4,0]},{"k":"or","a":[0,3],"b":[4,1],"c":[4,4]},{"k":"same","a":[0,1],"b":[3,1]}]},{"c":[["name",["معاذ","خالد","علي","بلال","مصعب"]],["sci",["الفلك","الفقه","السيرة","التفسير","الحديث"]],["city",["القدس","بغداد","مكة","دمشق","المدينة"]],["ride",["فرس","جمل","ناقة","بغلة","حمار"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[4,0,1,3,2],[0,1,3,4,2],[4,1,2,3,0],[3,2,4,0,1]],"k":[{"k":"less","a":[2,0],"b":[1,1]},{"k":"pair","a":[0,3],"b":[0,1],"c":[4,2],"d":[4,0]},{"k":"or","a":[0,4],"b":[3,0],"c":[3,4]},{"k":"less","a":[1,2],"b":[2,0]},{"k":"pair","a":[2,3],"b":[2,1],"c":[0,2],"d":[0,1]},{"k":"gap","a":[0,1],"b":[1,4],"g":1},{"k":"pair","a":[0,3],"b":[0,0],"c":[3,3],"d":[3,4]},{"k":"pair","a":[3,0],"b":[3,1],"c":[4,2],"d":[4,1]},{"k":"gap","a":[3,3],"b":[1,0],"g":2},{"k":"or","a":[2,3],"b":[3,2],"c":[3,0]},{"k":"diff","a":[1,3],"b":[0,4]},{"k":"pair","a":[0,0],"b":[0,3],"c":[2,0],"d":[2,4]}]},{"c":[["name",["سعد","أنس","بلال","عمر","معاذ"]],["city",["بغداد","المدينة","قرطبة","مكة","القدس"]],["sci",["التفسير","اللغة","الفلك","السيرة","الحديث"]],["gift",["تمر","عسل","تين","عنب","رمان"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[0,2,3,4,1],[1,0,2,4,3],[4,3,0,1,2],[3,0,2,1,4]],"k":[{"k":"pair","a":[4,4],"b":[4,2],"c":[3,0],"d":[3,2]},{"k":"next","a":[0,3],"b":[1,2]},{"k":"or","a":[2,0],"b":[1,2],"c":[1,1]},{"k":"pair","a":[1,3],"b":[1,4],"c":[0,2],"d":[0,3]},{"k":"or","a":[4,1],"b":[2,2],"c":[2,4]},{"k":"or","a":[2,2],"b":[1,3],"c":[1,2]},{"k":"or","a":[3,4],"b":[1,0],"c":[1,4]},{"k":"or","a":[3,1],"b":[0,3],"c":[0,2]},{"k":"or","a":[1,1],"b":[0,4],"c":[0,1]},{"k":"or","a":[0,1],"b":[3,2],"c":[3,3]},{"k":"less","a":[0,1],"b":[2,4]},{"k":"less","a":[3,0],"b":[1,1]},{"k":"pair","a":[2,3],"b":[2,2],"c":[4,4],"d":[4,2]}]},{"c":[["name",["علي","حمزة","زيد","خالد","سعد"]],["job",["معلم","خطاط","حداد","تاجر","نجار"]],["ride",["حمار","بغلة","جمل","فرس","ناقة"]],["sci",["السيرة","الحديث","التفسير","الفقه","اللغة"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[2,3,0,1,4],[4,1,2,0,3],[4,1,3,2,0],[1,4,3,0,2]],"k":[{"k":"next","a":[3,3],"b":[0,1]},{"k":"pair","a":[0,3],"b":[0,2],"c":[2,0],"d":[2,2]},{"k":"or","a":[1,2],"b":[4,4],"c":[4,1]},{"k":"pair","a":[1,4],"b":[1,3],"c":[0,4],"d":[0,1]},{"k":"or","a":[2,2],"b":[4,3],"c":[4,1]},{"k":"less","a":[3,2],"b":[0,4]},{"k":"less","a":[3,0],"b":[1,3]},{"k":"pair","a":[2,2],"b":[2,4],"c":[1,2],"d":[1,0]},{"k":"pair","a":[0,4],"b":[0,0],"c":[3,4],"d":[3,0]},{"k":"less","a":[0,4],"b":[2,2]},{"k":"gap","a":[3,0],"b":[2,1],"g":2},{"k":"less","a":[0,3],"b":[0,4]}]},{"c":[["name",["عمر","مصعب","خالد","بلال","زيد"]],["city",["دمشق","مكة","بغداد","قرطبة","القاهرة"]],["ride",["ناقة","حمار","بغلة","جمل","فرس"]],["gift",["زيتون","عنب","تمر","رمان","عسل"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[4,0,1,3,2],[1,4,3,0,2],[3,1,2,4,0],[0,4,2,3,1]],"k":[{"k":"gap","a":[0,0],"b":[1,2],"g":1},{"k":"gap","a":[1,1],"b":[2,0],"g":1},{"k":"less","a":[2,2],"b":[1,1]},{"k":"or","a":[0,2],"b":[3,1],"c":[3,2]},{"k":"pair","a":[3,4],"b":[3,2],"c":[0,2],"d":[0,3]},{"k":"gap","a":[0,2],"b":[1,3],"g":1},{"k":"or","a":[4,1],"b":[3,0],"c":[3,3]},{"k":"next","a":[1,2],"b":[0,2]},{"k":"pair","a":[1,1],"b":[1,4],"c":[4,2],"d":[4,0]},{"k":"less","a":[2,1],"b":[3,0]},{"k":"gap","a":[3,3],"b":[2,3],"g":2},{"k":"less","a":[0,4],"b":[1,1]},{"k":"diff","a":[1,3],"b":[0,1]}]},{"c":[["name",["علي","بلال","زيد","أنس","حمزة"]],["city",["بغداد","مكة","قرطبة","دمشق","القدس"]],["ride",["بغلة","جمل","ناقة","حمار","فرس"]],["sci",["الفقه","السيرة","التفسير","اللغة","الفلك"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[2,0,4,1,3],[2,4,1,3,0],[2,4,1,3,0],[2,3,4,1,0]],"k":[{"k":"less","a":[3,4],"b":[3,1]},{"k":"less","a":[3,3],"b":[2,2]},{"k":"less","a":[1,2],"b":[0,1]},{"k":"pair","a":[4,1],"b":[4,0],"c":[0,4],"d":[0,3]},{"k":"or","a":[0,1],"b":[3,4],"c":[3,0]},{"k":"same","a":[0,4],"b":[1,3]},{"k":"or","a":[2,1],"b":[0,2],"c":[0,4]},{"k":"same","a":[2,4],"b":[1,0]},{"k":"or","a":[3,0],"b":[2,1],"c":[2,0]},{"k":"pair","a":[1,2],"b":[1,3],"c":[2,2],"d":[2,0]},{"k":"less","a":[0,4],"b":[3,3]},{"k":"less","a":[1,1],"b":[0,1]}]},{"c":[["name",["زيد","حمزة","مصعب","أنس","علي"]],["gift",["تين","عسل","عنب","زيتون","تمر"]],["job",["خطاط","تاجر","معلم","طبيب","حداد"]],["ride",["حمار","جمل","ناقة","بغلة","فرس"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[3,4,0,2,1],[4,0,2,1,3],[1,0,3,2,4],[0,3,4,1,2]],"k":[{"k":"gap","a":[3,1],"b":[0,3],"g":1},{"k":"gap","a":[3,2],"b":[1,1],"g":1},{"k":"less","a":[1,3],"b":[0,3]},{"k":"gap","a":[1,1],"b":[0,1],"g":1},{"k":"gap","a":[1,2],"b":[2,3],"g":1},{"k":"gap","a":[0,4],"b":[3,0],"g":1},{"k":"pair","a":[2,0],"b":[2,1],"c":[1,2],"d":[1,4]},{"k":"same","a":[0,3],"b":[3,2]},{"k":"or","a":[2,4],"b":[3,1],"c":[3,4]},{"k":"less","a":[1,1],"b":[3,3]},{"k":"next","a":[2,0],"b":[0,2]},{"k":"pair","a":[0,1],"b":[0,2],"c":[1,4],"d":[1,0]}]},{"c":[["name",["أنس","علي","سعد","حمزة","زيد"]],["gift",["عنب","تين","تمر","زيتون","رمان"]],["sci",["الحديث","التفسير","اللغة","الفقه","السيرة"]],["ride",["جمل","حمار","فرس","ناقة","بغلة"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[3,0,4,2,1],[2,4,3,0,1],[2,0,4,1,3],[1,2,4,3,0]],"k":[{"k":"pair","a":[0,4],"b":[0,3],"c":[1,1],"d":[1,2]},{"k":"pair","a":[2,2],"b":[2,0],"c":[1,3],"d":[1,2]},{"k":"gap","a":[1,0],"b":[2,0],"g":1},{"k":"diff","a":[3,3],"b":[1,0]},{"k":"gap","a":[3,1],"b":[0,2],"g":1},{"k":"gap","a":[3,2],"b":[2,0],"g":2},{"k":"gap","a":[2,4],"b":[3,4],"g":2},{"k":"pair","a":[0,4],"b":[0,1],"c":[2,4],"d":[2,1]},{"k":"gap","a":[2,4],"b":[0,2],"g":2},{"k":"gap","a":[2,1],"b":[0,0],"g":1},{"k":"gap","a":[0,4],"b":[2,2],"g":1}]}],"5":[{"c":[["name",["مصعب","حمزة","سعد","خالد","بلال"]],["ride",["بغلة","جمل","فرس","حمار","ناقة"]],["sci",["التفسير","اللغة","السيرة","الفلك","الفقه"]],["city",["قرطبة","مكة","بغداد","المدينة","القدس"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[0,4,1,2,3],[1,2,0,4,3],[0,1,4,3,2],[1,3,2,0,4]],"k":[{"k":"pair","a":[1,1],"b":[1,2],"c":[4,2],"d":[4,0]},{"k":"pair","a":[4,4],"b":[4,3],"c":[3,2],"d":[3,1]},{"k":"or","a":[0,1],"b":[4,3],"c":[4,0]},{"k":"or","a":[3,3],"b":[4,0],"c":[4,4]},{"k":"next","a":[2,3],"b":[1,4]},{"k":"gap","a":[3,4],"b":[2,2],"g":1},{"k":"less","a":[1,2],"b":[0,0]},{"k":"or","a":[3,2],"b":[0,4],"c":[0,1]},{"k":"pair","a":[3,0],"b":[3,2],"c":[2,1],"d":[2,3]},{"k":"or","a":[0,4],"b":[1,3],"c":[1,2]},{"k":"or","a":[2,4],"b":[4,3],"c":[4,0]},{"k":"pair","a":[3,4],"b":[3,1],"c":[0,2],"d":[0,1]}]},{"c":[["name",["خالد","حمزة","زيد","معاذ","عمر"]],["city",["بغداد","قرطبة","القدس","دمشق","المدينة"]],["sci",["الفقه","التفسير","الفلك","السيرة","اللغة"]],["job",["معلم","خطاط","تاجر","طبيب","حداد"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[3,0,4,1,2],[0,2,4,3,1],[2,1,3,4,0],[1,0,2,3,4]],"k":[{"k":"pair","a":[2,1],"b":[2,3],"c":[1,1],"d":[1,2]},{"k":"less","a":[1,1],"b":[2,1]},{"k":"gap","a":[1,3],"b":[2,4],"g":1},{"k":"pair","a":[2,0],"b":[2,1],"c":[0,0],"d":[0,4]},{"k":"or","a":[1,0],"b":[2,1],"c":[2,2]},{"k":"pair","a":[3,4],"b":[3,0],"c":[4,3],"d":[4,4]},{"k":"gap","a":[3,2],"b":[0,3],"g":2},{"k":"pair","a":[3,1],"b":[3,2],"c":[0,0],"d":[0,1]},{"k":"pair","a":[3,1],"b":[3,2],"c":[4,1],"d":[4,0]},{"k":"pair","a":[0,3],"b":[0,0],"c":[3,2],"d":[3,4]},{"k":"next","a":[2,0],"b":[1,0]}]},{"c":[["name",["حمزة","علي","مصعب","بلال","زيد"]],["ride",["ناقة","فرس","جمل","بغلة","حمار"]],["gift",["عسل","رمان","تين","زيتون","عنب"]],["city",["دمشق","القدس","مكة","القاهرة","قرطبة"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[3,1,4,0,2],[2,4,1,3,0],[2,4,0,3,1],[3,1,4,2,0]],"k":[{"k":"gap","a":[2,4],"b":[3,2],"g":2},{"k":"or","a":[2,1],"b":[4,0],"c":[4,4]},{"k":"or","a":[4,2],"b":[1,0],"c":[1,1]},{"k":"next","a":[1,3],"b":[1,0]},{"k":"gap","a":[2,0],"b":[3,4],"g":1},{"k":"pair","a":[4,4],"b":[4,1],"c":[1,4],"d":[1,1]},{"k":"gap","a":[3,3],"b":[2,2],"g":1},{"k":"pair","a":[0,0],"b":[0,4],"c":[4,0],"d":[4,3]},{"k":"less","a":[3,4],"b":[1,4]},{"k":"next","a":[2,2],"b":[2,3]},{"k":"pair","a":[4,3],"b":[4,4],"c":[3,0],"d":[3,2]},{"k":"or","a":[0,2],"b":[4,3],"c":[4,4]},{"k":"pair","a":[0,1],"b":[0,4],"c":[2,0],"d":[2,4]}]},{"c":[["name",["عمر","سعد","خالد","بلال","حمزة"]],["sci",["الفقه","السيرة","الحديث","اللغة","التفسير"]],["city",["مكة","القاهرة","دمشق","القدس","المدينة"]],["gift",["عنب","تين","تمر","رمان","زيتون"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[2,1,0,3,4],[2,0,1,4,3],[4,2,3,1,0],[2,1,4,0,3]],"k":[{"k":"gap","a":[1,2],"b":[3,0],"g":1},{"k":"next","a":[1,0],"b":[2,3]},{"k":"diff","a":[0,1],"b":[1,2]},{"k":"pair","a":[0,2],"b":[0,3],"c":[1,3],"d":[1,0]},{"k":"or","a":[4,2],"b":[2,4],"c":[2,2]},{"k":"pair","a":[2,0],"b":[2,4],"c":[4,1],"d":[4,0]},{"k":"gap","a":[1,1],"b":[0,4],"g":2},{"k":"pair","a":[3,1],"b":[3,2],"c":[1,3],"d":[1,1]},{"k":"or","a":[3,3],"b":[4,4],"c":[4,0]},{"k":"diff","a":[4,0],"b":[2,0]},{"k":"pair","a":[4,0],"b":[4,1],"c":[1,3],"d":[1,1]},{"k":"pair","a":[0,2],"b":[0,4],"c":[3,0],"d":[3,3]},{"k":"or","a":[3,1],"b":[2,2],"c":[2,4]}]},{"c":[["name",["سعد","علي","مصعب","حمزة","خالد"]],["job",["نجار","معلم","حداد","تاجر","خطاط"]],["ride",["فرس","حمار","ناقة","بغلة","جمل"]],["city",["بغداد","دمشق","القاهرة","المدينة","القدس"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[4,3,2,1,0],[2,4,1,0,3],[0,4,2,3,1],[3,0,1,4,2]],"k":[{"k":"or","a":[3,2],"b":[0,1],"c":[0,2]},{"k":"or","a":[2,2],"b":[3,0],"c":[3,3]},{"k":"pair","a":[0,0],"b":[0,3],"c":[1,4],"d":[1,1]},{"k":"next","a":[2,1],"b":[1,0]},{"k":"less","a":[0,2],"b":[1,0]},{"k":"pair","a":[1,2],"b":[1,1],"c":[4,1],"d":[4,4]},{"k":"less","a":[3,1],"b":[3,3]},{"k":"pair","a":[2,2],"b":[2,4],"c":[0,1],"d":[0,0]},{"k":"pair","a":[3,4],"b":[3,0],"c":[1,3],"d":[1,4]},{"k":"pair","a":[4,4],"b":[4,3],"c":[2,2],"d":[2,0]},{"k":"less","a":[1,3],"b":[2,2]},{"k":"pair","a":[4,3],"b":[4,0],"c":[2,4],"d":[2,2]}]},{"c":[["name",["سعد","علي","خالد","حمزة","عمر"]],["city",["المدينة","بغداد","القدس","مكة","قرطبة"]],["job",["حداد","نجار","معلم","طبيب","خطاط"]],["gift",["عنب","تين","تمر","عسل","رمان"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[1,0,2,3,4],[3,0,4,1,2],[1,3,4,0,2],[3,2,4,1,0]],"k":[{"k":"pair","a":[0,0],"b":[0,4],"c":[4,3],"d":[4,0]},{"k":"pair","a":[2,2],"b":[2,4],"c":[3,4],"d":[3,2]},{"k":"pair","a":[4,4],"b":[4,3],"c":[0,0],"d":[0,2]},{"k":"pair","a":[4,3],"b":[4,0],"c":[3,1],"d":[3,2]},{"k":"next","a":[2,3],"b":[3,4]},{"k":"or","a":[4,0],"b":[1,4],"c":[1,2]},{"k":"pair","a":[1,0],"b":[1,2],"c":[3,3],"d":[3,4]},{"k":"pair","a":[0,1],"b":[0,2],"c":[4,4],"d":[4,2]},{"k":"pair","a":[2,4],"b":[2,0],"c":[4,4],"d":[4,2]},{"k":"pair","a":[2,3],"b":[2,0],"c":[1,0],"d":[1,1]},{"k":"gap","a":[2,2],"b":[1,0],"g":2}]},{"c":[["name",["سعد","بلال","خالد","علي","مصعب"]],["sci",["التفسير","اللغة","الفلك","السيرة","الحديث"]],["gift",["عسل","تين","زيتون","رمان","تمر"]],["city",["المدينة","مكة","قرطبة","القاهرة","بغداد"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[3,0,4,2,1],[3,1,0,4,2],[3,0,2,1,4],[1,0,4,2,3]],"k":[{"k":"pair","a":[3,3],"b":[3,4],"c":[1,1],"d":[1,3]},{"k":"or","a":[4,4],"b":[2,0],"c":[2,3]},{"k":"next","a":[2,3],"b":[0,3]},{"k":"next","a":[3,0],"b":[2,3]},{"k":"gap","a":[3,3],"b":[1,1],"g":2},{"k":"pair","a":[0,1],"b":[0,0],"c":[2,1],"d":[2,3]},{"k":"gap","a":[2,4],"b":[1,1],"g":1},{"k":"pair","a":[1,3],"b":[1,4],"c":[0,0],"d":[0,2]},{"k":"or","a":[3,0],"b":[2,0],"c":[2,1]},{"k":"pair","a":[1,2],"b":[1,1],"c":[2,4],"d":[2,2]},{"k":"pair","a":[3,0],"b":[3,1],"c":[2,4],"d":[2,1]}]},{"c":[["name",["سعد","خالد","أنس","مصعب","عمر"]],["ride",["بغلة","ناقة","حمار","جمل","فرس"]],["city",["مكة","بغداد","المدينة","القاهرة","القدس"]],["sci",["اللغة","الفقه","السيرة","الفلك","التفسير"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[4,0,3,2,1],[4,0,1,2,3],[0,2,1,3,4],[4,3,0,2,1]],"k":[{"k":"pair","a":[2,3],"b":[2,2],"c":[0,3],"d":[0,4]},{"k":"next","a":[0,3],"b":[0,1]},{"k":"pair","a":[4,0],"b":[4,3],"c":[2,1],"d":[2,0]},{"k":"less","a":[1,0],"b":[2,4]},{"k":"next","a":[3,4],"b":[1,2]},{"k":"or","a":[3,0],"b":[4,4],"c":[4,3]},{"k":"gap","a":[2,1],"b":[3,3],"g":2},{"k":"gap","a":[1,3],"b":[2,2],"g":2},{"k":"gap","a":[1,2],"b":[3,2],"g":1},{"k":"pair","a":[1,1],"b":[1,3],"c":[0,2],"d":[0,4]}]},{"c":[["name",["معاذ","علي","حمزة","زيد","عمر"]],["city",["قرطبة","المدينة","القدس","مكة","القاهرة"]],["job",["خطاط","حداد","طبيب","نجار","معلم"]],["ride",["حمار","فرس","جمل","بغلة","ناقة"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[2,1,0,3,4],[0,1,4,2,3],[2,1,0,4,3],[1,3,2,0,4]],"k":[{"k":"pair","a":[4,0],"b":[4,2],"c":[2,2],"d":[2,4]},{"k":"pair","a":[2,3],"b":[2,4],"c":[0,2],"d":[0,4]},{"k":"pair","a":[3,1],"b":[3,3],"c":[1,4],"d":[1,1]},{"k":"pair","a":[0,1],"b":[0,0],"c":[4,1],"d":[4,3]},{"k":"next","a":[1,1],"b":[3,0]},{"k":"or","a":[0,0],"b":[1,4],"c":[1,2]},{"k":"pair","a":[2,2],"b":[2,0],"c":[1,3],"d":[1,2]},{"k":"pair","a":[3,4],"b":[3,3],"c":[0,4],"d":[0,3]},{"k":"less","a":[3,2],"b":[3,1]},{"k":"less","a":[3,1],"b":[0,4]},{"k":"or","a":[1,1],"b":[2,1],"c":[2,2]}]},{"c":[["name",["سعد","أنس","خالد","عمر","حمزة"]],["job",["معلم","حداد","طبيب","نجار","تاجر"]],["sci",["الفقه","الفلك","اللغة","التفسير","الحديث"]],["gift",["زيتون","عنب","تين","تمر","عسل"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[3,4,1,0,2],[0,2,4,3,1],[2,0,1,3,4],[4,1,2,0,3]],"k":[{"k":"pair","a":[3,2],"b":[3,0],"c":[0,1],"d":[0,0]},{"k":"diff","a":[4,4],"b":[1,2]},{"k":"pair","a":[2,3],"b":[2,0],"c":[3,2],"d":[3,3]},{"k":"less","a":[1,4],"b":[3,1]},{"k":"gap","a":[2,2],"b":[2,4],"g":1},{"k":"or","a":[2,1],"b":[4,3],"c":[4,2]},{"k":"pair","a":[3,0],"b":[3,1],"c":[1,1],"d":[1,4]},{"k":"pair","a":[4,3],"b":[4,0],"c":[2,1],"d":[2,3]},{"k":"pair","a":[0,3],"b":[0,2],"c":[2,3],"d":[2,4]},{"k":"pair","a":[2,1],"b":[2,0],"c":[1,3],"d":[1,2]},{"k":"pair","a":[0,1],"b":[0,2],"c":[3,1],"d":[3,0]}]},{"c":[["name",["بلال","عمر","معاذ","علي","خالد"]],["job",["طبيب","نجار","تاجر","حداد","خطاط"]],["city",["قرطبة","دمشق","القدس","مكة","المدينة"]],["ride",["ناقة","فرس","جمل","بغلة","حمار"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[1,0,2,3,4],[2,4,3,1,0],[0,1,3,2,4],[1,3,4,0,2]],"k":[{"k":"gap","a":[2,0],"b":[3,3],"g":2},{"k":"pair","a":[3,3],"b":[3,1],"c":[0,2],"d":[0,1]},{"k":"less","a":[3,0],"b":[0,4]},{"k":"less","a":[1,0],"b":[2,3]},{"k":"next","a":[3,0],"b":[1,4]},{"k":"gap","a":[1,1],"b":[3,4],"g":1},{"k":"pair","a":[1,0],"b":[1,3],"c":[0,1],"d":[0,3]},{"k":"next","a":[3,2],"b":[3,0]},{"k":"pair","a":[2,2],"b":[2,0],"c":[0,0],"d":[0,4]},{"k":"pair","a":[2,4],"b":[2,2],"c":[3,1],"d":[3,0]},{"k":"pair","a":[0,2],"b":[0,3],"c":[1,2],"d":[1,3]}]},{"c":[["name",["خالد","زيد","عمر","علي","بلال"]],["sci",["الفقه","الحديث","الفلك","السيرة","اللغة"]],["job",["نجار","حداد","تاجر","طبيب","خطاط"]],["gift",["عنب","تمر","رمان","عسل","زيتون"]],["ord",[1,2,3,4,5]]],"s":[[0,1,2,3,4],[2,1,0,4,3],[1,3,0,2,4],[1,3,4,2,0],[4,3,2,1,0]],"k":[{"k":"diff","a":[3,4],"b":[2,1]},{"k":"pair","a":[3,0],"b":[3,3],"c":[1,3],"d":[1,1]},{"k":"or","a":[3,0],"b":[0,1],"c":[0,4]},{"k":"pair","a":[4,2],"b":[4,3],"c":[2,3],"d":[2,0]},{"k":"or","a":[2,2],"b":[3,2],"c":[3,0]},{"k":"less","a":[2,2],"b":[1,0]},{"k":"pair","a":[1,1],"b":[1,0],"c":[0,2],"d":[0,1]},{"k":"or","a":[2,2],"b":[0,3],"c":[0,4]},{"k":"diff","a":[1,4],"b":[4,0]},{"k":"gap","a":[0,2],"b":[1,1],"g":1},{"k":"less","a":[0,2],"b":[3,3]},{"k":"next","a":[1,2],"b":[2,3]},{"k":"pair","a":[2,3],"b":[2,4],"c":[1,1],"d":[1,3]}]}]};
+
+/* بنك الأسئلة الإسلامية المبدئي — كل سؤال: q السؤال، o الخيارات، a رقم الإجابة الصحيحة، c التصنيف، d الصعوبة 1-5، s المصدر، e الشرح، ok حالة الاعتماد
+   تنبيه: هذه أسئلة مبدئية اختيرت من المعلومات المشهورة الموثّقة، ويجب أن يراجعها مختص قبل النشر الواسع، ويمكن إيقاف أي سؤال من لوحة الأدمين لاحقاً */
+const QCATS = { quran: 'القرآن الكريم', hadith: 'الحديث', aqeedah: 'العقيدة', fiqh: 'الفقه', seerah: 'السيرة', sahaba: 'الصحابة', history: 'التاريخ', scholars: 'العلماء', civ: 'الحضارة' };
+const QBANK = [
+  { id: 'q1', c: 'quran', d: 1, q: 'كم عدد سور القرآن الكريم؟', o: ['110', '114', '120', '112'], a: 1, s: 'المصحف الشريف', e: 'عدد سور القرآن 114 سورة، أولها الفاتحة وآخرها الناس.' },
+  { id: 'q2', c: 'quran', d: 1, q: 'ما أطول سورة في القرآن الكريم؟', o: ['آل عمران', 'النساء', 'البقرة', 'الأعراف'], a: 2, s: 'المصحف الشريف', e: 'سورة البقرة أطول السور، وعدد آياتها 286 آية.' },
+  { id: 'q3', c: 'quran', d: 1, q: 'ما السورة التي لا تبدأ بالبسملة؟', o: ['الأنفال', 'التوبة', 'يونس', 'الفاتحة'], a: 1, s: 'المصحف الشريف', e: 'سورة التوبة (براءة) هي السورة الوحيدة التي لم تُكتب في أولها البسملة.' },
+  { id: 'q4', c: 'quran', d: 1, q: 'في أي سورة تقع آية الكرسي؟', o: ['البقرة', 'آل عمران', 'الكهف', 'يس'], a: 0, s: 'سورة البقرة، الآية 255', e: 'آية الكرسي هي الآية 255 من سورة البقرة.' },
+  { id: 'q5', c: 'quran', d: 2, q: 'ما السورة التي تكررت فيها البسملة مرتين؟', o: ['النمل', 'الفاتحة', 'هود', 'سبأ'], a: 0, s: 'سورة النمل، الآية 30', e: 'في أولها، وفي الآية 30: ﴿إنه من سليمان وإنه بسم الله الرحمن الرحيم﴾.' },
+  { id: 'q6', c: 'quran', d: 2, q: 'ما أقصر سورة في القرآن الكريم؟', o: ['الإخلاص', 'العصر', 'الكوثر', 'النصر'], a: 2, s: 'المصحف الشريف', e: 'سورة الكوثر أقصر السور، وهي ثلاث آيات.' },
+  { id: 'q7', c: 'quran', d: 1, q: 'ما أول ما نزل من القرآن الكريم؟', o: ['﴿الحمد لله رب العالمين﴾', '﴿اقرأ باسم ربك الذي خلق﴾', '﴿يا أيها المدثر﴾', '﴿قل هو الله أحد﴾'], a: 1, s: 'صحيح البخاري (3)', e: 'نزلت أوائل سورة العلق على النبي ﷺ في غار حراء.' },
+  { id: 'q8', c: 'quran', d: 1, q: 'كم عدد أجزاء القرآن الكريم؟', o: ['20', '30', '40', '60'], a: 1, s: 'المصحف الشريف', e: 'القرآن ثلاثون جزءاً، وستون حزباً.' },
+  { id: 'q9', c: 'quran', d: 2, q: 'ما السورة التي تعدل ثلث القرآن؟', o: ['الفاتحة', 'الإخلاص', 'الكافرون', 'الملك'], a: 1, s: 'صحيح البخاري (5013)', e: 'قال النبي ﷺ عن سورة ﴿قل هو الله أحد﴾: «إنها لتعدل ثلث القرآن».' },
+  { id: 'q10', c: 'quran', d: 2, q: 'ما السورة الوحيدة التي سُمّيت باسم امرأة؟', o: ['النساء', 'مريم', 'المجادلة', 'الممتحنة'], a: 1, s: 'المصحف الشريف', e: 'سورة مريم هي السورة الوحيدة المسمّاة باسم امرأة، ومريم عليها السلام هي المرأة الوحيدة المذكورة باسمها في القرآن.' },
+  { id: 'q11', c: 'quran', d: 4, q: 'كم مرة ورد اسم «محمد» ﷺ صريحاً في القرآن الكريم؟', o: ['مرتين', '3 مرات', '4 مرات', '7 مرات'], a: 2, s: 'آل عمران 144، الأحزاب 40، محمد 2، الفتح 29', e: 'ورد اسم «محمد» أربع مرات، وورد اسم «أحمد» مرة واحدة في سورة الصف.' },
+  { id: 'q12', c: 'quran', d: 3, q: 'من الصحابي الوحيد الذي ذُكر اسمه صريحاً في القرآن الكريم؟', o: ['أبو بكر الصديق', 'زيد بن حارثة', 'عمر بن الخطاب', 'بلال بن رباح'], a: 1, s: 'سورة الأحزاب، الآية 37', e: 'قال تعالى: ﴿فلما قضى زيد منها وطراً زوجناكها﴾.' },
+  { id: 'q13', c: 'quran', d: 1, q: 'في أي شهر أُنزل القرآن الكريم؟', o: ['رجب', 'شعبان', 'رمضان', 'ذو الحجة'], a: 2, s: 'سورة البقرة، الآية 185', e: '﴿شهر رمضان الذي أنزل فيه القرآن﴾.' },
+  { id: 'q14', c: 'quran', d: 1, q: 'كم عدد آيات سورة الفاتحة؟', o: ['5', '6', '7', '8'], a: 2, s: 'سورة الحجر، الآية 87؛ صحيح البخاري (4474)', e: 'الفاتحة سبع آيات، وهي السبع المثاني.' },
+  { id: 'q15', c: 'quran', d: 2, q: 'أي سورة تبدأ بقوله تعالى: ﴿سبحان الذي أسرى بعبده﴾؟', o: ['النجم', 'الإسراء', 'الكهف', 'طه'], a: 1, s: 'سورة الإسراء، الآية 1', e: 'سورة الإسراء، وتُسمّى أيضاً سورة بني إسرائيل.' },
+  { id: 'q16', c: 'quran', d: 4, q: 'ما أطول آية في القرآن الكريم؟', o: ['آية الكرسي', 'آية الدَّين', 'آية النور', 'آية المواريث'], a: 1, s: 'سورة البقرة، الآية 282', e: 'آية الدَّين في سورة البقرة هي أطول آية في القرآن.' },
+  { id: 'q17', c: 'quran', d: 4, q: 'ما ترتيب سورة يس في المصحف؟', o: ['30', '36', '40', '33'], a: 1, s: 'المصحف الشريف', e: 'سورة يس هي السورة السادسة والثلاثون.' },
+  { id: 'q18', c: 'quran', d: 5, q: 'كم عدد آيات القرآن الكريم بالعدّ الكوفي المعتمد في أغلب المصاحف المطبوعة؟', o: ['6236', '6666', '6000', '6348'], a: 0, s: 'مصحف المدينة النبوية (رواية حفص، العدّ الكوفي)', e: 'عدد الآيات 6236 آية بالعدّ الكوفي، أما رقم 6666 فمشهور لكنه غير صحيح.' },
+  { id: 'q19', c: 'quran', d: 5, q: 'ما السورة التي سمّاها ابن مسعود رضي الله عنه «سورة النساء القُصرى»؟', o: ['الطلاق', 'التحريم', 'الأحزاب', 'المجادلة'], a: 0, s: 'صحيح البخاري، كتاب التفسير (سورة البقرة)', e: 'سورة الطلاق، لأنها تتناول أحكام النساء كسورة النساء الطولى.' },
+
+  { id: 'h1', c: 'hadith', d: 2, q: 'من راوي حديث «إنما الأعمال بالنيات»؟', o: ['أبو هريرة', 'عمر بن الخطاب', 'عائشة', 'ابن عباس'], a: 1, s: 'صحيح البخاري (1)، صحيح مسلم (1907)', e: 'رواه عمر بن الخطاب رضي الله عنه، وبه افتتح البخاري صحيحه.' },
+  { id: 'h2', c: 'hadith', d: 1, q: 'كم عدد أركان الإسلام؟', o: ['أربعة', 'خمسة', 'ستة', 'سبعة'], a: 1, s: 'صحيح البخاري (8)، صحيح مسلم (16)', e: '«بُني الإسلام على خمس»: الشهادتان، والصلاة، والزكاة، والحج، وصوم رمضان.' },
+  { id: 'h3', c: 'hadith', d: 2, q: 'في أي حديث جاء تعريف الإحسان: «أن تعبد الله كأنك تراه»؟', o: ['حديث جبريل', 'حديث النية', 'حديث معاذ', 'حديث الولي'], a: 0, s: 'صحيح مسلم (8)', e: 'حديث جبريل عليه السلام حين سأل النبي ﷺ عن الإسلام والإيمان والإحسان.' },
+  { id: 'h4', c: 'hadith', d: 2, q: 'من أكثر الصحابة رواية للحديث النبوي؟', o: ['أنس بن مالك', 'عبد الله بن عمر', 'أبو هريرة', 'جابر بن عبد الله'], a: 2, s: 'سير أعلام النبلاء للذهبي', e: 'أبو هريرة رضي الله عنه هو أكثر الصحابة رواية للحديث.' },
+  { id: 'h5', c: 'hadith', d: 1, q: 'أكمل الحديث: «والكلمة الطيبة ...»', o: ['نور', 'صدقة', 'عبادة', 'شفاء'], a: 1, s: 'صحيح البخاري (2989)، صحيح مسلم (1009)', e: 'قال النبي ﷺ: «والكلمة الطيبة صدقة».' },
+  { id: 'h6', c: 'hadith', d: 1, q: 'أكمل الحديث: «لا يؤمن أحدكم حتى يحب لأخيه ...»', o: ['ما يحب لنفسه', 'الخير كله', 'الجنة', 'الهداية'], a: 0, s: 'صحيح البخاري (13)، صحيح مسلم (45)', e: 'الحديث كاملاً: «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه».' },
+  { id: 'h7', c: 'hadith', d: 2, q: 'ما أول ما يُحاسَب عليه العبد يوم القيامة من عمله؟', o: ['الصيام', 'الزكاة', 'الصلاة', 'بر الوالدين'], a: 2, s: 'سنن الترمذي (413)، سنن أبي داود (864)', e: 'جاء في الحديث: «إن أول ما يُحاسب به العبد يوم القيامة من عمله صلاته».' },
+
+  { id: 'a1', c: 'aqeedah', d: 1, q: 'كم عدد أركان الإيمان؟', o: ['خمسة', 'ستة', 'سبعة', 'أربعة'], a: 1, s: 'صحيح مسلم (8)', e: 'أن تؤمن بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره.' },
+  { id: 'a2', c: 'aqeedah', d: 2, q: 'ما أعظم آية في كتاب الله تعالى؟', o: ['آية الكرسي', 'آخر آية في البقرة', 'آية النور', 'أول آية في الفاتحة'], a: 0, s: 'صحيح مسلم (810)', e: 'سأل النبي ﷺ أُبيّ بن كعب عن أعظم آية فقال: آية الكرسي، فأقرّه النبي ﷺ.' },
+  { id: 'a3', c: 'aqeedah', d: 2, q: 'كم اسماً لله تعالى قال النبي ﷺ: «من أحصاها دخل الجنة»؟', o: ['77', '99', '100', '1000'], a: 1, s: 'صحيح البخاري (2736)، صحيح مسلم (2677)', e: '«إن لله تسعة وتسعين اسماً، مائة إلا واحداً، من أحصاها دخل الجنة».' },
+  { id: 'a4', c: 'aqeedah', d: 1, q: 'الإيمان بالقدر خيره وشره ركن من أركان ...', o: ['الإسلام', 'الإيمان', 'الإحسان', 'الصلاة'], a: 1, s: 'صحيح مسلم (8)', e: 'الإيمان بالقدر هو الركن السادس من أركان الإيمان.' },
+
+  { id: 'f1', c: 'fiqh', d: 1, q: 'كم عدد ركعات صلاة الفجر المفروضة؟', o: ['ركعتان', 'ثلاث', 'أربع', 'ركعة'], a: 0, s: 'بإجماع المسلمين', e: 'صلاة الفجر ركعتان، وهي أقصر الصلوات المفروضة.' },
+  { id: 'f2', c: 'fiqh', d: 1, q: 'كم عدد الصلوات المفروضة في اليوم والليلة؟', o: ['3', '5', '6', '7'], a: 1, s: 'صحيح البخاري (349)، صحيح مسلم (162)', e: 'فُرضت خمسين ثم خُففت إلى خمس صلوات ليلة الإسراء والمعراج.' },
+  { id: 'f3', c: 'fiqh', d: 1, q: 'في أي شهر هجري يؤدَّى الحج؟', o: ['رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'], a: 3, s: 'سورة البقرة، الآية 197', e: 'أشهر الحج شوال وذو القعدة وذو الحجة، والمناسك تُؤدّى في ذي الحجة.' },
+  { id: 'f4', c: 'fiqh', d: 2, q: 'يوم عرفة هو اليوم ... من ذي الحجة.', o: ['الثامن', 'التاسع', 'العاشر', 'الحادي عشر'], a: 1, s: 'كتب الفقه (بالإجماع)', e: 'يوم عرفة هو التاسع من ذي الحجة، ويليه يوم النحر وهو العاشر.' },
+  { id: 'f5', c: 'fiqh', d: 1, q: 'ما الركن الخامس من أركان الإسلام في حديث «بُني الإسلام على خمس»؟', o: ['الزكاة', 'صوم رمضان', 'حج البيت', 'الصلاة'], a: 2, s: 'صحيح البخاري (8)', e: 'جاء في رواية البخاري ترتيبها: الشهادتان، الصلاة، الزكاة، الحج، صوم رمضان.' },
+
+  { id: 's1', c: 'seerah', d: 1, q: 'في أي عام وُلد النبي ﷺ؟', o: ['عام الحزن', 'عام الفيل', 'عام الفتح', 'عام الوفود'], a: 1, s: 'السيرة النبوية لابن هشام', e: 'وُلد ﷺ عام الفيل، وهو العام الذي حاول فيه أبرهة هدم الكعبة.' },
+  { id: 's2', c: 'seerah', d: 1, q: 'ما اسم الغار الذي نزل فيه الوحي على النبي ﷺ؟', o: ['ثور', 'حراء', 'أُحد', 'قباء'], a: 1, s: 'صحيح البخاري (3)', e: 'كان النبي ﷺ يتعبّد في غار حراء، وفيه نزل عليه جبريل أول مرة.' },
+  { id: 's3', c: 'seerah', d: 2, q: 'ما الغار الذي اختبأ فيه النبي ﷺ وأبو بكر في الهجرة؟', o: ['حراء', 'ثور', 'الكهف', 'سلع'], a: 1, s: 'صحيح البخاري (3905)', e: 'مكثا في غار جبل ثور ثلاث ليالٍ.' },
+  { id: 's4', c: 'seerah', d: 2, q: 'ما الغزوة التي نصر الله فيها المسلمين في رمضان من السنة الثانية للهجرة؟', o: ['أُحد', 'بدر', 'الخندق', 'حنين'], a: 1, s: 'سورة آل عمران، الآية 123؛ سيرة ابن هشام', e: '﴿ولقد نصركم الله ببدر وأنتم أذلة﴾، وكانت يوم الفرقان.' },
+  { id: 's5', c: 'seerah', d: 3, q: 'كم سنة مكث النبي ﷺ في مكة بعد البعثة؟', o: ['10', '13', '15', '23'], a: 1, s: 'صحيح البخاري، كتاب مناقب الأنصار', e: 'مكث ثلاث عشرة سنة في مكة يُوحى إليه، ثم هاجر إلى المدينة.' },
+  { id: 's6', c: 'seerah', d: 2, q: 'من مرضعة النبي ﷺ في بني سعد؟', o: ['أم أيمن', 'حليمة السعدية', 'ثويبة', 'آمنة'], a: 1, s: 'السيرة النبوية لابن هشام', e: 'استُرضع النبي ﷺ في بني سعد بن بكر عند حليمة السعدية.' },
+  { id: 's7', c: 'seerah', d: 1, q: 'من أول زوجات النبي ﷺ؟', o: ['عائشة', 'خديجة بنت خويلد', 'حفصة', 'سودة'], a: 1, s: 'السيرة النبوية لابن هشام', e: 'خديجة رضي الله عنها أول زوجاته، ولم يتزوج عليها في حياتها.' },
+  { id: 's8', c: 'seerah', d: 3, q: 'ما أول مسجد بُني في الإسلام؟', o: ['المسجد النبوي', 'مسجد قباء', 'مسجد القبلتين', 'المسجد الأقصى'], a: 1, s: 'السيرة النبوية لابن هشام؛ تفسير سورة التوبة الآية 108', e: 'أسّسه النبي ﷺ عند وصوله قباء في الهجرة قبل دخوله المدينة.' },
+  { id: 's9', c: 'seerah', d: 4, q: 'في أي سنة هجرية كان صلح الحديبية؟', o: ['4هـ', '5هـ', '6هـ', '8هـ'], a: 2, s: 'صحيح البخاري، كتاب الشروط؛ سيرة ابن هشام', e: 'كان في ذي القعدة سنة 6هـ، وسمّاه الله فتحاً مبيناً.' },
+  { id: 's10', c: 'seerah', d: 4, q: 'في أي سنة هجرية كانت غزوة الخندق (الأحزاب)؟', o: ['3هـ', '5هـ', '7هـ', '9هـ'], a: 1, s: 'سيرة ابن هشام', e: 'كانت في شوال سنة 5هـ على القول المشهور.' },
+  { id: 's11', c: 'seerah', d: 3, q: 'في أي سنة هجرية كان فتح مكة؟', o: ['6هـ', '7هـ', '8هـ', '10هـ'], a: 2, s: 'صحيح البخاري، كتاب المغازي؛ سيرة ابن هشام', e: 'فُتحت مكة في رمضان سنة 8هـ.' },
+  { id: 's12', c: 'seerah', d: 3, q: 'كم كان عمر النبي ﷺ عند وفاته؟', o: ['60', '63', '65', '70'], a: 1, s: 'صحيح البخاري (3536)، صحيح مسلم (2349)', e: 'تُوفي ﷺ وهو ابن ثلاث وستين سنة.' },
+  { id: 's13', c: 'seerah', d: 1, q: 'ما اسم والد النبي ﷺ؟', o: ['عبد المطلب', 'عبد الله', 'أبو طالب', 'هاشم'], a: 1, s: 'السيرة النبوية لابن هشام', e: 'هو محمد بن عبد الله بن عبد المطلب بن هاشم.' },
+
+  { id: 'c1', c: 'sahaba', d: 1, q: 'من الصحابي الملقّب بـ«الفاروق»؟', o: ['أبو بكر الصديق', 'عمر بن الخطاب', 'علي بن أبي طالب', 'عثمان بن عفان'], a: 1, s: 'الطبقات الكبرى لابن سعد', e: 'لُقّب عمر بالفاروق لأن الله فرق به بين الحق والباطل.' },
+  { id: 'c2', c: 'sahaba', d: 1, q: 'من أول الخلفاء الراشدين؟', o: ['عمر بن الخطاب', 'أبو بكر الصديق', 'علي بن أبي طالب', 'عثمان بن عفان'], a: 1, s: 'صحيح البخاري، كتاب فضائل الصحابة', e: 'بويع أبو بكر الصديق بالخلافة بعد وفاة النبي ﷺ.' },
+  { id: 'c3', c: 'sahaba', d: 1, q: 'من مؤذّن رسول الله ﷺ؟', o: ['بلال بن رباح', 'سلمان الفارسي', 'أنس بن مالك', 'زيد بن ثابت'], a: 0, s: 'صحيح البخاري، كتاب الأذان', e: 'بلال بن رباح رضي الله عنه، وكان معه ابن أم مكتوم أحياناً.' },
+  { id: 'c4', c: 'sahaba', d: 3, q: 'من الصحابي الذي قال عنه النبي ﷺ: «أمين هذه الأمة»؟', o: ['أبو عبيدة بن الجراح', 'سعد بن أبي وقاص', 'طلحة بن عبيد الله', 'الزبير بن العوام'], a: 0, s: 'صحيح البخاري (3744)، صحيح مسلم (2419)', e: '«إن لكل أمة أميناً، وإن أميننا أيتها الأمة أبو عبيدة بن الجراح».' },
+  { id: 'c5', c: 'sahaba', d: 2, q: 'من الصحابي الملقّب بـ«سيف الله المسلول»؟', o: ['خالد بن الوليد', 'حمزة بن عبد المطلب', 'عمرو بن العاص', 'القعقاع بن عمرو'], a: 0, s: 'صحيح البخاري (3757)', e: 'قال النبي ﷺ يوم مؤتة: «حتى أخذ الراية سيف من سيوف الله».' },
+  { id: 'c6', c: 'sahaba', d: 2, q: 'من الصحابي الملقّب بـ«ذي النورين»؟', o: ['علي بن أبي طالب', 'عثمان بن عفان', 'أبو بكر الصديق', 'الزبير بن العوام'], a: 1, s: 'كتب السير والتراجم', e: 'لُقّب عثمان بذي النورين لزواجه من ابنتي النبي ﷺ رقية ثم أم كلثوم.' },
+  { id: 'c7', c: 'sahaba', d: 2, q: 'من الملقّب بـ«أسد الله»؟', o: ['حمزة بن عبد المطلب', 'خالد بن الوليد', 'علي بن أبي طالب', 'سعد بن معاذ'], a: 0, s: 'كتب السير والتراجم', e: 'حمزة عم النبي ﷺ، واستُشهد يوم أُحد وهو سيد الشهداء.' },
+  { id: 'c8', c: 'sahaba', d: 3, q: 'من الصحابي الذي كُلّف بجمع القرآن في عهد أبي بكر رضي الله عنه؟', o: ['أُبيّ بن كعب', 'زيد بن ثابت', 'عبد الله بن مسعود', 'معاذ بن جبل'], a: 1, s: 'صحيح البخاري (4986)', e: 'كلّفه أبو بكر بجمع القرآن بعد استشهاد كثير من القرّاء يوم اليمامة.' },
+  { id: 'c9', c: 'sahaba', d: 3, q: 'من الصحابي الملقّب بـ«حَبر الأمة وترجمان القرآن»؟', o: ['عبد الله بن عباس', 'عبد الله بن عمر', 'أبو هريرة', 'أبو موسى الأشعري'], a: 0, s: 'سير أعلام النبلاء للذهبي', e: 'دعا له النبي ﷺ: «اللهم فقّهه في الدين» (البخاري 143).' },
+
+  { id: 't1', c: 'history', d: 2, q: 'في عهد أي خليفة فُتح بيت المقدس أول مرة؟', o: ['أبو بكر الصديق', 'عمر بن الخطاب', 'عثمان بن عفان', 'معاوية بن أبي سفيان'], a: 1, s: 'تاريخ الطبري', e: 'تسلّم عمر بن الخطاب مفاتيح بيت المقدس بنفسه سنة 15 أو 16هـ.' },
+  { id: 't2', c: 'history', d: 3, q: 'من الخليفة الذي اعتمد التقويم الهجري؟', o: ['أبو بكر الصديق', 'عمر بن الخطاب', 'علي بن أبي طالب', 'عمر بن عبد العزيز'], a: 1, s: 'تاريخ الطبري', e: 'جعل عمر الهجرة بداية التاريخ بعد مشاورة الصحابة.' },
+  { id: 't3', c: 'history', d: 3, q: 'من القائد الذي عبر بالجيش الإسلامي إلى الأندلس سنة 92هـ؟', o: ['موسى بن نصير', 'طارق بن زياد', 'عقبة بن نافع', 'عبد الرحمن الداخل'], a: 1, s: 'نفح الطيب للمقري', e: 'عبر طارق بن زياد المضيق الذي يحمل اسمه اليوم (جبل طارق).' },
+  { id: 't4', c: 'history', d: 2, q: 'من القائد الذي حرّر بيت المقدس بعد معركة حطين سنة 583هـ؟', o: ['نور الدين زنكي', 'صلاح الدين الأيوبي', 'قطز', 'بيبرس'], a: 1, s: 'الكامل في التاريخ لابن الأثير', e: 'انتصر صلاح الدين في حطين ثم دخل بيت المقدس في السنة نفسها.' },
+  { id: 't5', c: 'history', d: 2, q: 'من السلطان الذي فتح القسطنطينية سنة 857هـ (1453م)؟', o: ['سليمان القانوني', 'محمد الفاتح', 'سليم الأول', 'مراد الثاني'], a: 1, s: 'كتب التاريخ العثماني', e: 'فتحها السلطان محمد الثاني الملقّب بالفاتح.' },
+  { id: 't6', c: 'history', d: 5, q: 'من الخليفة الذي أمر بتدوين الحديث النبوي رسمياً؟', o: ['هارون الرشيد', 'عمر بن عبد العزيز', 'عبد الملك بن مروان', 'المأمون'], a: 1, s: 'صحيح البخاري، كتاب العلم، باب كيف يُقبض العلم', e: 'كتب إلى أبي بكر بن حزم: «انظر ما كان من حديث رسول الله ﷺ فاكتبه».' },
+
+  { id: 'u1', c: 'scholars', d: 1, q: 'من مؤلف كتاب «الجامع الصحيح» الأشهر بين كتب الحديث؟', o: ['مسلم بن الحجاج', 'محمد بن إسماعيل البخاري', 'الترمذي', 'النسائي'], a: 1, s: 'كتب مصطلح الحديث', e: 'صحيح البخاري أصحّ كتاب بعد كتاب الله عند جمهور العلماء.' },
+  { id: 'u2', c: 'scholars', d: 3, q: 'من مؤلف كتاب «الموطأ»؟', o: ['أبو حنيفة', 'مالك بن أنس', 'الشافعي', 'أحمد بن حنبل'], a: 1, s: 'كتب التراجم', e: 'الإمام مالك إمام دار الهجرة، وألّف الموطأ في المدينة.' },
+  { id: 'u3', c: 'scholars', d: 2, q: 'من مؤلف «تفسير القرآن العظيم» المشهور؟', o: ['الطبري', 'القرطبي', 'ابن كثير', 'السعدي'], a: 2, s: 'كتب التراجم', e: 'الحافظ إسماعيل بن عمر بن كثير الدمشقي.' },
+  { id: 'u4', c: 'scholars', d: 2, q: 'أيٌّ مما يلي ليس من أصحاب المذاهب الفقهية الأربعة؟', o: ['أبو حنيفة', 'مالك', 'الشافعي', 'البخاري'], a: 3, s: 'كتب الفقه وتاريخ التشريع', e: 'الأئمة الأربعة: أبو حنيفة ومالك والشافعي وأحمد، والبخاري إمام في الحديث.' },
+  { id: 'u5', c: 'scholars', d: 3, q: 'من صاحب كتاب «المسند» الشهير في الحديث؟', o: ['أحمد بن حنبل', 'الشافعي', 'ابن ماجه', 'الدارمي'], a: 0, s: 'كتب التراجم', e: 'مسند الإمام أحمد من أكبر دواوين السنة.' },
+  { id: 'u6', c: 'scholars', d: 2, q: 'من مؤلف كتاب «الأربعين النووية»؟', o: ['ابن حجر', 'النووي', 'ابن رجب', 'السيوطي'], a: 1, s: 'كتب التراجم', e: 'الإمام يحيى بن شرف النووي، وشرحها ابن رجب في «جامع العلوم والحكم».' },
+
+  { id: 'z1', c: 'civ', d: 3, q: 'في أي مدينة أُسّس «بيت الحكمة» في العصر العباسي؟', o: ['دمشق', 'بغداد', 'القاهرة', 'قرطبة'], a: 1, s: 'كتب تاريخ الحضارة الإسلامية', e: 'ازدهر في عهد هارون الرشيد والمأمون مركزاً للترجمة والعلوم.' },
+  { id: 'z2', c: 'civ', d: 3, q: 'إلى أي عالم مسلم يُنسب تأسيس علم الجبر؟', o: ['الخوارزمي', 'البيروني', 'ابن سينا', 'الفارابي'], a: 0, s: 'كتاب «المختصر في حساب الجبر والمقابلة»', e: 'ألّف الخوارزمي كتاب الجبر والمقابلة، ومن اسمه اشتُق مصطلح «الخوارزمية».' },
+  { id: 'z3', c: 'civ', d: 3, q: 'اشتهر ابن الهيثم بكتاب «المناظر» في علم ...', o: ['الطب', 'البصريات', 'الفلك', 'الكيمياء'], a: 1, s: 'كتاب المناظر لابن الهيثم', e: 'يُعدّ رائد علم البصريات والمنهج التجريبي.' },
+  { id: 'z4', c: 'civ', d: 3, q: 'من مؤلف كتاب «القانون في الطب»؟', o: ['الرازي', 'ابن سينا', 'الزهراوي', 'ابن النفيس'], a: 1, s: 'كتب تاريخ الطب', e: 'ظل كتاب ابن سينا مرجعاً في جامعات أوروبا قروناً.' },
+];
+
+</script>
+<script>
+"use strict";
+/* ============ أدوات ============ */
+const $ = s => document.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('fq_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('fq_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const NUM = n => String(n).replace(/\d/g, d => '0123456789'[d]);
+const fmtT = s => { s = Math.max(0, Math.round(s)); return NUM(Math.floor(s / 60)) + ':' + NUM(String(s % 60).padStart(2, '0')); };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let toastT;
+function toast(msg, kind) { const t = $('#toast'); t.textContent = msg; t.className = 'toast on ' + (kind || ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', 2400); }
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.8L18.2 22 12 18.2 5.8 22l1.6-7.6L2 9.6l7.1-.7z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg>',
+  gem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><path d="M11 11l2 2M13 11l-2 2" stroke-width="1.5"/></svg>',
+  king: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M15.5 3.2a8 8 0 100 11.6A6.6 6.6 0 0115.5 3.2z"/><path d="M8 21h8M10 15.5L8.5 21M14 15.5L15.5 21"/><path d="M18.5 5.5l.7 1.6 1.7.2-1.3 1.2.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.2 1.7-.2z" fill="currentColor" stroke="none"/></svg>',
+  door: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4a1 1 0 011-1h12a1 1 0 011 1v17M3 21h18"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><path d="M9 7h6"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5" stroke-width="1.4"/></svg>',
+  multi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="3.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><path d="M7 13.5l3.5 7h-7z"/><path d="M14 17h6M17 14v6"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg>',
+  fire: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 22a7 7 0 007-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8a7 7 0 007 7z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>',
+};
+const icon = (n) => { const s = document.createElement('span'); s.style.display = 'contents'; s.innerHTML = ICON[n]; return s; };
+
+/* ============ الإعدادات البعيدة (لوحة الأدمين) ============ */
+let REMOTE_URL = "https://raw.githubusercontent.com/__REPO__/__BRANCH__/faruq.json";
+if (REMOTE_URL.includes("__RE" + "PO__") && /\.github\.io$/.test(location.hostname)) {
+  const owner = location.hostname.split('.')[0], repo = location.pathname.split('/')[1] || (owner + '.github.io');
+  REMOTE_URL = 'https://raw.githubusercontent.com/' + owner + '/' + repo + '/main/faruq.json';
+}
+let CFG = store.get('cfg', {});
+function applyCfg() {
+  const qs = QBANK.slice();
+  if (Array.isArray(CFG.questions)) for (const q of CFG.questions) { const i = qs.findIndex(x => x.id === q.id); if (i >= 0) qs[i] = q; else qs.push(q); }
+  QUESTIONS = qs.filter(q => q.ok !== false && Array.isArray(q.o) && q.o.length >= 2);
+  applyLook();
+}
+const SCREEN_OF = v => ({ home: 'home', stages: 'stages', play: 'game' })[v] || 'other';
+function activeBg(screen) {
+  const now = Date.now(), list = (CFG.bgs || []).concat(CFG.bg && CFG.bg.url && !(CFG.bgs || []).length ? [{ screen: 'all', url: CFG.bg.url }] : []);
+  const okT = b => (!b.from || new Date(b.from).getTime() <= now) && (!b.to || new Date(b.to).getTime() >= now);
+  const act = list.filter(b => b.url && okT(b));
+  return act.find(b => b.screen === screen) || act.find(b => b.screen === 'all' || !b.screen) || null;
+}
+let _bgUrl = null;
+function paintBg() {
+  let v = 'home'; try { v = CUR.view; } catch (e) {}
+  const b = activeBg(SCREEN_OF(v)), st = document.body.style;
+  if (b) { if (_bgUrl !== b.url) { st.backgroundImage = 'linear-gradient(rgba(5,5,6,.72),rgba(5,5,6,.82)),url("' + b.url + '")'; st.backgroundSize = 'cover'; st.backgroundPosition = 'center'; _bgUrl = b.url; } }
+  else if (_bgUrl) { st.backgroundImage = ''; st.backgroundSize = ''; _bgUrl = null; }
+}
+function logoEl(size) { return CFG.logoImg && CFG.logoImg.url ? h('img', { src: CFG.logoImg.url, style: { maxHeight: (size || 40) + 'px', maxWidth: '180px', display: 'block' } }) : h('div', { class: 'logo', style: size && size < 30 ? { fontSize: size + 'px' } : null }, LOGO()); }
+const LOGO = () => (CFG.intro && CFG.intro.logo) || 'الفاروقـــــــــ';
+function applyLook() {
+  const t = CFG.theme || {}, r = document.documentElement.style;
+  r.setProperty('--gold', t.gold || '#c9a24a'); r.setProperty('--em', t.em || '#0f7a55'); r.setProperty('--bg', t.bg || '#050506');
+  r.setProperty('--ui', "'" + (t.font || 'Tajawal') + "','Tajawal','Segoe UI',Tahoma,sans-serif");
+  if (t.font && !document.getElementById('xfont')) { const l = document.createElement('link'); l.id = 'xfont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(t.font) + ':wght@400;700&display=swap'; document.head.append(l); }
+  paintBg();
+  const it = CFG.intro || {}; const yn = document.getElementById('yname'), sj = document.getElementById('startJourney');
+  if (yn && it.name) yn.textContent = it.name; if (sj && it.button) sj.textContent = it.button;
+}
+/* الأصوات من مكتبة الأدمين */
+let bgAud = null;
+function audFor(place) { const a = (CFG.audio || []).filter(x => x.place === place && x.url); return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
+function playPlace(place, loop) {
+  if (!S.sound) return null; const a = audFor(place); if (!a) return null;
+  try { const el = new Audio(a.url); el.loop = !!loop; el.volume = loop ? .35 : .8; el.play().catch(() => { }); return el; } catch (e) { return null; }
+}
+function setBgMusic(place) {
+  const want = S.sound && S.music !== false ? audFor(place) : null;
+  if (bgAud && (!want || bgAud._u !== want.url)) { bgAud.pause(); bgAud = null; }
+  if (want && !bgAud) { bgAud = new Audio(want.url); bgAud._u = want.url; bgAud.loop = true; bgAud.volume = .3; bgAud.play().catch(() => { }); }
+}
+let QUESTIONS = [];
+applyCfg();
+async function syncRemote() {
+  if (REMOTE_URL.includes("__RE" + "PO__")) return;
+  try {
+    const r = await fetch(REMOTE_URL + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+    if (!r.ok) return;
+    CFG = await r.json(); store.set('cfg', CFG); applyCfg();
+    if (CUR.view === 'home') render();
+    maybeNotice();
+  } catch (e) { }
+}
+function maybeNotice() {
+  const n = CFG.notice; if (!n || !n.title || store.get('notice_seen') === n.id) return;
+  sheet(sh => {
+    sh.append(h('h3', null, n.title), h('div', { class: 'expl', style: { marginTop: '6px' } }, n.body || ''),
+      h('div', { class: 'row', style: { marginTop: '16px' } },
+        n.link ? h('button', { class: 'btn grow', onclick: () => openLink(n.link) }, 'فتح الرابط') : null,
+        h('button', { class: 'btn ghost grow', onclick: () => sh.close() }, 'حسناً')));
+  });
+  store.set('notice_seen', n.id);
+}
+function openLink(u) { try { if (window.AndroidBridge && AndroidBridge.openExternal) return AndroidBridge.openExternal(u); } catch (e) { } window.open(u, '_blank'); }
+
+/* ============ الثوابت ============ */
+const LEVELS = [
+  { id: 1, name: 'مبتدئ', color: '#11935f', c2: '#0a5e3e', desc: 'بداية الطريق: ألغاز واضحة، وتلميحات متاحة، ومساعدة تلقائية في الشبكة.' },
+  { id: 2, name: 'متوسط', color: '#2b5fd9', c2: '#1a3a8f', desc: 'أدلة أكثر وعلاقات «إمّا… أو»، ومات في نقلتين يحتاج تفكيراً.' },
+  { id: 3, name: 'صعب', color: '#7434b8', c2: '#45196f', desc: 'ترتيب وتسلسل ومسافات بين العناصر، ونقلات مفتاح هادئة بلا كش.' },
+  { id: 4, name: 'خبير', color: '#b0262e', c2: '#6a1218', desc: 'خمسة عناصر، وأدلة «من بين اثنين»، ومات في ثلاث نقلات، ولا يُكشف عدد الأخطاء.' },
+  { id: 5, name: 'أسطوري', color: '#d4af37', c2: '#000000', desc: 'آليات مختلفة: أدلة مختومة لا تُفتح إلا بالإجابة عن أسئلة شرعية، ولا مساعدة تلقائية، وثلاث محاولات فقط، وشطرنج بلا مؤشرات نقلات ومات حتى أربع نقلات بوقت محدود.' },
+];
+const BASE0 = { 1: 100, 2: 200, 3: 350, 4: 550, 5: 900 };
+const lvPts = lv => (CFG.levels && CFG.levels[lv] && +CFG.levels[lv].points) || BASE0[lv];
+const parOf = (g, lv) => Math.round(G(g).par[lv] * ((CFG.levels && CFG.levels[lv] && +CFG.levels[lv].time) || 100) / 100);
+const DEF_TIMER = { multi: { 1: 90, 2: 100, 3: 110, 4: 120, 5: 120 }, escape: { 1: 240, 2: 360, 3: 480, 4: 600, 5: 720 }, detective: { 1: 240, 2: 360, 3: 480, 4: 720, 5: 900 }, logic: { 1: 300, 2: 480, 3: 600, 4: 900, 5: 1080 }, chess: { 1: 90, 2: 180, 3: 300, 4: 420, 5: 420 } };
+const timerOf = (g, lv) => { const t = CFG.timers && CFG.timers[g] && CFG.timers[g][lv]; if (t !== undefined && t !== '' && t !== null) return +t; return (DEF_TIMER[g] && DEF_TIMER[g][lv]) || 120; };
+const SET = (k, d) => (CFG.settings && CFG.settings[k] != null && CFG.settings[k] !== '') ? +CFG.settings[k] : d;
+const DEFAULT_MSG = {
+  home: ['أهلاً بك في رحلة الفاروق، العقل سلاح المؤمن فاشحذه بالتفكير.', 'قال عمر رضي الله عنه: «حاسبوا أنفسكم قبل أن تُحاسبوا».', 'اختر مستواك بحكمة، فالصبر مفتاح كل لغز.', 'كل لغز تحلّه خطوة نحو عقلٍ أصفى وقلبٍ أهدأ.'],
+  win: ['أحسنت! تفكير منظّم كعقل قاضٍ عادل.', 'بارك الله فيك، هذا حلّ متقن.', 'إنجاز رائع، واصل الصعود.'],
+  lose: ['لا بأس، كل محاولة تعلّمك شيئاً جديداً.', 'تمهّل وأعد النظر في الأدلة، فالحق لا يضيع.'],
+  daily: ['تحدي اليوم ينتظرك، والمداومة أحب الأعمال إلى الله وإن قلّ.'],
+  legend: ['هنا يبدأ الأسطوريون: لا مساعدة، ولا مؤشرات، فقط أنت وعقلك.'],
+};
+const MSG = k => { const m = (CFG.messages && CFG.messages[k] && CFG.messages[k].length) ? CFG.messages[k] : DEFAULT_MSG[k] || DEFAULT_MSG.home; return m; };
+const COMP_NAME = () => (CFG.companion && CFG.companion.name) || 'نبراس';
+
+/* ============ الحالة المحلية ============ */
+let S = store.get('state', null) || { lv: 1, points: 0, wins: 0, played: 0, qRight: 0, qWrong: 0, prog: {}, ach: {}, daily: {}, sound: true, lvWins: {} };
+const save = () => store.set('state', S);
+function prog(g, lv) { S.prog[g] = S.prog[g] || {}; return S.prog[g][lv] = S.prog[g][lv] || {}; }
+
+/* ============ الأصوات ============ */
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, d, type, vol, delay) {
+  if (!S.sound) return; const a = ac(); if (!a) return;
+  const t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .12, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05);
+}
+const sfx = {
+  tap: () => tone(660, .07, 'triangle', .05),
+  ok: () => { tone(523, .18, 'sine', .1); tone(784, .3, 'sine', .1, .1); },
+  bad: () => { tone(196, .25, 'sawtooth', .05); tone(155, .3, 'sawtooth', .04, .08); },
+  win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .5, 'sine', .1, i * .12)),
+  move: () => tone(330, .06, 'square', .04),
+  tick: () => tone(1100, .04, 'square', .035),
+  lub: () => { tone(80, .16, 'sine', .35); tone(160, .1, 'triangle', .12); tone(62, .2, 'sine', .3, .15); },
+};
+
+/* ============ المقدمة ============ */
+let pad = null;
+function startPad() {
+  if (pad || !S.sound) return;
+  if (audFor('intro')) { const el = playPlace('intro', true); if (el) { pad = { el, t0: 0 }; return; } } const a = ac(); if (!a) return;
+  const master = a.createGain(); master.gain.value = 0; master.connect(a.destination);
+  master.gain.linearRampToValueAtTime(.16, a.currentTime + 2.5);
+  const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = .25; lg.gain.value = .5;
+  const amp = a.createGain(); amp.gain.value = .5; lfo.connect(lg).connect(amp.gain); amp.connect(master);
+  const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 900; fl.connect(amp);
+  const oscs = [110, 164.81, 220, 277.18].map((f, i) => { const o = a.createOscillator(); o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = (i - 1.5) * 4; const g = a.createGain(); g.gain.value = [.5, .25, .22, .1][i]; o.connect(g).connect(fl); o.start(); return o; });
+  lfo.start(); pad = { master, oscs, lfo, t0: a.currentTime };
+}
+function stopPad() {
+  if (!pad) return; const a = AC, p = pad; pad = null;
+  if (p.el) { let v = p.el.volume; const iv = setInterval(() => { v -= .05; if (v <= 0) { clearInterval(iv); p.el.pause(); } else p.el.volume = v; }, 80); return; }
+  p.master.gain.cancelScheduledValues(a.currentTime); p.master.gain.setValueAtTime(p.master.gain.value, a.currentTime); p.master.gain.linearRampToValueAtTime(0, a.currentTime + 1.5);
+  setTimeout(() => { p.oscs.forEach(o => o.stop()); p.lfo.stop(); }, 1700);
+}
+function runIntro(done) {
+  const intro = $('#intro'), yn = $('#yname');
+  let alive = true, raf;
+  // نبض التوهج متزامن مع مذبذب الصوت (0.25 هرتز)
+  const t0 = performance.now();
+  const pulse = () => {
+    if (!alive) return;
+    let ph;
+    if (pad && pad.el) ph = pad.el.currentTime * .25; else if (pad && AC) ph = (AC.currentTime - pad.t0) * .25; else ph = (performance.now() - t0) / 4000;
+    const v = .5 + .5 * Math.sin(ph * 2 * Math.PI);
+    yn.style.setProperty('--glow', (4 + v * 22) + 'px'); yn.style.setProperty('--glowA', (.25 + v * .6).toFixed(2));
+    raf = requestAnimationFrame(pulse);
+  };
+  pulse();
+  startPad();
+  const unlock = () => { startPad(); document.removeEventListener('pointerdown', unlock); };
+  document.addEventListener('pointerdown', unlock);
+  const finish = () => {
+    if (!alive) return; alive = false; cancelAnimationFrame(raf);
+    if ($('#noIntro').checked) store.set('noIntro', true);
+    stopPad(); intro.classList.add('out'); setTimeout(() => { intro.remove(); setBgMusic('home'); }, 900); done();
+  };
+  $('#skipIntro').onclick = finish;
+  $('#startJourney').onclick = () => {
+    startPad(); $('#s1').classList.add('gone');
+    setTimeout(() => dustLogo(() => setTimeout(finish, 900)), 500);
+  };
+}
+// غبار ذهبي يتجمع ليكوّن شعار الفاروق
+async function dustLogo(cb) {
+  const cv = $('#dust'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+  const x = cv.getContext('2d'); x.scale(dpr, dpr);
+  try { await Promise.race([document.fonts.load('700 80px "Reem Kufi"'), new Promise(r => setTimeout(r, 1200))]); } catch (e) { }
+  const text = LOGO();
+  const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d');
+  let fs = Math.min(W * .19, 96);
+  o.font = '700 ' + fs + 'px "Reem Kufi", Amiri, serif';
+  while (o.measureText(text).width > W * .88 && fs > 20) { fs -= 2; o.font = '700 ' + fs + 'px "Reem Kufi", Amiri, serif'; }
+  o.direction = 'rtl'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff'; o.fillText(text, W / 2, H / 2);
+  const img = o.getImageData(0, 0, W, H).data, pts = [];
+  const step = Math.max(2, Math.round(fs / 30));
+  for (let yy = 0; yy < H; yy += step) for (let xx = 0; xx < W; xx += step) if (img[(yy * W + xx) * 4 + 3] > 128) pts.push([xx, yy]);
+  const N = Math.min(pts.length, 2600);
+  const P = [];
+  for (let i = 0; i < N; i++) {
+    const t = pts[Math.floor(i * pts.length / N)], a = Math.random() * Math.PI * 2, r = Math.max(W, H) * (.5 + Math.random() * .5);
+    P.push({ x: W / 2 + Math.cos(a) * r, y: H / 2 + Math.sin(a) * r, tx: t[0], ty: t[1], d: Math.random() * .6, s: .6 + Math.random() * 1.4, hue: Math.random() });
+  }
+  const start = performance.now(), DUR = 2600; let chimed = false;
+  const frame = now => {
+    const t = (now - start) / DUR;
+    x.clearRect(0, 0, W, H);
+    for (const p of P) {
+      const k = Math.min(1, Math.max(0, (t - p.d * .5) / (1 - p.d * .5)));
+      const e = 1 - Math.pow(1 - k, 3);
+      const swirl = (1 - e) * 60;
+      const px = p.x + (p.tx - p.x) * e + Math.cos(now / 400 + p.hue * 9) * swirl;
+      const py = p.y + (p.ty - p.y) * e + Math.sin(now / 400 + p.hue * 9) * swirl;
+      const tw = .6 + .4 * Math.sin(now / 160 + p.hue * 20);
+      x.fillStyle = p.hue > .7 ? `rgba(255,241,196,${tw})` : p.hue > .3 ? `rgba(227,193,113,${tw})` : `rgba(180,138,51,${tw})`;
+      x.fillRect(px, py, p.s * (step / 2 + .4), p.s * (step / 2 + .4));
+    }
+    if (t >= 1 && !chimed) { chimed = true; [392, 523.25, 659.25, 783.99].forEach((f, i) => tone(f, 1.6, 'sine', .07, i * .09)); }
+    if (t < 1.45) requestAnimationFrame(frame); else {
+      // يظهر الشعار الواضح فوق الغبار
+      const g = x.createLinearGradient(0, H / 2 - fs / 2, 0, H / 2 + fs / 2); g.addColorStop(0, '#fff1c4'); g.addColorStop(.45, '#e3c171'); g.addColorStop(1, '#a47c2c');
+      x.font = o.font; x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = 'rgba(236,209,138,.6)'; x.shadowBlur = 24; x.fillStyle = g; x.fillText(text, W / 2, H / 2);
+      x.shadowBlur = 0; x.font = '500 ' + Math.round(fs * .2) + 'px "Reem Kufi",serif'; x.fillStyle = '#8a6a26'; x.fillText((CFG.intro && CFG.intro.name) || 'يونس الفاروق', W / 2, H / 2 + fs * .85);
+      cb && cb();
+    }
+  };
+  requestAnimationFrame(frame);
+}
+
+/* ============ الموجّه ============ */
+let CUR = { view: 'home', p: {} }; const HIST = [];
+const VIEWS = {};
+function go(view, p, replace) { if (!replace) HIST.push(CUR); CUR = { view, p: p || {} }; render(); window.scrollTo(0, 0); }
+function back() { stopTimer(); if (document.querySelector('.modal')) { const m = document.querySelector('.modal'); m._close && m._close(); return true; } if (!HIST.length) return false; CUR = HIST.pop(); render(); return true; }
+window.__onBack = () => back() ? 'handled' : 'exit';
+function render() {
+  const app = $('#app'); app.innerHTML = ''; stopType();
+  setLevelTheme(CUR.p.lv || S.lv);
+  const v = VIEWS[CUR.view] || VIEWS.home; app.append(v(CUR.p));
+  if (!document.getElementById('intro')) setBgMusic('home');
+  app.firstChild && app.firstChild.classList && app.firstChild.classList.add('fade-in');
+  paintBg();
+}
+function setLevelTheme(lv) {
+  const L = LEVELS[lv - 1]; const r = document.documentElement.style;
+  r.setProperty('--lv', L.color); r.setProperty('--lv2', L.c2);
+  document.body.classList.toggle('legend', lv === 5);
+}
+function topbar(title, extra) {
+  return h('div', { class: 'gbar' }, h('button', { class: 'ibtn', onclick: back, html: ICON.back }), h('h2', null, title), extra || null);
+}
+function sheet(build, onClose) {
+  const m = h('div', { class: 'modal' }), sh = h('div', { class: 'sheet' });
+  m.append(sh); document.body.append(m);
+  requestAnimationFrame(() => m.classList.add('on'));
+  sh.close = (v) => { m.classList.remove('on'); setTimeout(() => m.remove(), 250); onClose && onClose(v); };
+  m._close = () => { if (!m._locked) sh.close(); };
+  m.addEventListener('click', e => { if (e.target === m) m._close(); });
+  build(sh, m);
+  return sh;
+}
+
+/* ============ الرفيق (نبراس) ============ */
+const LANTERN = `<svg class="lantern" viewBox="0 0 54 64"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc95"/><stop offset="1" stop-color="#9c7a2f"/></linearGradient><radialGradient id="lg2" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff4c9"/><stop offset=".5" stop-color="#f5c75a" stop-opacity=".8"/><stop offset="1" stop-color="#f5c75a" stop-opacity="0"/></radialGradient></defs>
+<path d="M27 2v5" stroke="url(#lg1)" stroke-width="2"/><circle cx="27" cy="3" r="2.2" fill="url(#lg1)"/>
+<path d="M17 12h20l-3-5H20z" fill="url(#lg1)"/><path d="M15 12h24l3 8v22l-3 8H15l-3-8V20z" fill="rgba(20,18,12,.85)" stroke="url(#lg1)" stroke-width="2"/>
+<path d="M12 20h30M12 42h30M27 12v38M19 12l-4 38M35 12l4 38" stroke="url(#lg1)" stroke-width="1" opacity=".55"/>
+<circle class="flame" cx="27" cy="31" r="13" fill="url(#lg2)"/><path class="flame" d="M27 22c3 4 5 7 5 10a5 5 0 01-10 0c0-3 2-6 5-10z" fill="#ffe7a3"/>
+<path d="M14 50h26l-3 6H17z" fill="url(#lg1)"/><path d="M22 56h10v4H22z" fill="url(#lg1)"/></svg>`;
+let typeT = null;
+function stopType() { if (typeT) { clearTimeout(typeT); typeT = null; } }
+function companion(key) {
+  const msgs = MSG(key); const k = 'ci_' + key; let i = store.get(k, 0) % msgs.length; store.set(k, i + 1);
+  const span = h('span'), caret = h('i', { class: 'caret' });
+  const el = h('div', { class: 'comp' }, h('div', { html: LANTERN, style: { display: 'contents' } }), h('div', { class: 'bubble' }, h('b', null, COMP_NAME()), span, caret));
+  const txt = msgs[i]; let j = 0;
+  stopType();
+  const step = () => { span.textContent = txt.slice(0, ++j); if (j < txt.length) typeT = setTimeout(step, 32); else { typeT = setTimeout(() => caret.remove(), 1500); } };
+  typeT = setTimeout(step, 250);
+  return el;
+}
+
+/* ============ سجل الألعاب (قابل للتوسعة إلى 50 لعبة) ============ */
+const GAMES = [
+  { id: 'logic', name: 'شبكة المنطق المتقدمة', icon: 'grid', desc: 'استنتج كل العلاقات من الأدلة، فلا يُقبل الحل إلا كاملاً صحيحاً.', ready: true, stages: lv => LPZ(lv).length, play: playLogic, par: { 1: 150, 2: 300, 3: 420, 4: 720, 5: 1080 } },
+  { id: 'chess', name: 'كش مات', icon: 'king', desc: 'ألغاز مات في نقلة إلى أربع نقلات، بقواعد شطرنج كاملة.', ready: true, stages: lv => CPZ(lv).length, play: playChess, par: { 1: 60, 2: 150, 3: 240, 4: 360, 5: 420 } },
+  { id: 'escape', name: 'غرفة الألغاز المستحيلة', icon: 'door', desc: 'أدوات وأقفال ورموز وألغاز متسلسلة.', ready: true, stages: lv => 12, play: playEscape, par: { 1: 120, 2: 200, 3: 300, 4: 420, 5: 540 } },
+  { id: 'detective', name: 'المحقق', icon: 'eye', desc: 'شهادات وتناقضات وأدلة تقودك إلى الحقيقة.', ready: true, stages: lv => 12, play: playDetective, par: { 1: 120, 2: 240, 3: 360, 4: 540, 5: 720 } },
+  { id: 'multi', name: 'تعدد المهام', icon: 'multi', desc: 'ذاكرة وانتباه وحساب في آنٍ واحد.', ready: true, stages: lv => 8, play: playMulti, par: { 1: 70, 2: 80, 3: 90, 4: 100, 5: 100 } },
+];
+const G = id => GAMES.find(g => g.id === id);
+// الألغاز المدمجة + المولّدة من لوحة الأدمين
+const LPZ = lv => LOGIC_PZ[lv].concat((CFG.puzzles && CFG.puzzles.logic && CFG.puzzles.logic[lv]) || []);
+const CPZ = lv => CHESS_PZ[lv].concat((CFG.puzzles && CFG.puzzles.chess && CFG.puzzles.chess[lv]) || []);
+function gameCfg(g) { const o = CFG.games && CFG.games[g.id]; return { ...g, ...(o || {}), ready: g.ready && !(o && o.enabled === false) }; }
+
+/* ============ الشاشة الرئيسية ============ */
+VIEWS.home = () => {
+  const root = h('div');
+  root.append(h('div', { class: 'top' },
+    h('div', null, logoEl(46), h('div', { class: 'sub' }, (CFG.intro && CFG.intro.name) || 'يونس الفاروق')),
+    h('div', { class: 'row', style: { gap: '8px' } },
+      h('div', { class: 'pts', html: ICON.gem.replace('<svg', '<svg width="16" height="16"') + '<span>' + NUM(S.points) + '</span>' }),
+      h('button', { class: 'ibtn', onclick: () => go('profile'), html: ICON.trophy }),
+      h('button', { class: 'ibtn', onclick: () => go('settings'), html: ICON.gear }))));
+  root.append(companion(S.lv === 5 ? 'legend' : 'home'));
+
+  // التحدي اليومي
+  const D = dailyPick(), dd = S.daily[today()];
+  const streak = dailyStreak();
+  root.append(h('div', { class: 'sec-t' }, 'التحدي اليومي'));
+  root.append(h('button', { class: 'card gold daily', style: { width: '100%', textAlign: 'right' }, onclick: () => dd ? toast('أنجزت تحدي اليوم ✓ عُد غداً', 'good') : startStage(D.g, D.lv, D.idx, { daily: true }) },
+    h('div', { class: 'ring', style: { '--p': (dd ? 100 : 0) + '%' } }, h('span', null, dd ? '✓' : '×' + NUM(SET('dailyMult', 2)))),
+    h('div', { class: 'grow' }, h('h3', null, G(D.g).name + ' · ' + LEVELS[D.lv - 1].name),
+      h('p', null, dd ? 'أنجزته اليوم بـ ' + NUM(dd) + ' نقطة' : 'نقاط مضاعفة وسؤال إسلامي خاص'),
+      h('p', { style: { color: 'var(--gold)' } }, 'سلسلة الأيام: ' + NUM(streak)))));
+
+  // المستويات
+  root.append(h('div', { class: 'sec-t' }, 'اختر المستوى'));
+  const lvBox = h('div', { class: 'levels' });
+  for (const L of LEVELS) lvBox.append(h('button', {
+    class: 'lvl' + (S.lv === L.id ? ' on' : ''), style: { '--c': L.color }, onclick: () => { S.lv = L.id; save(); sfx.tap(); render(); }
+  }, h('div', { class: 'dot', style: { background: L.id === 5 ? 'radial-gradient(circle at 35% 35%,#f6dc95,#d4af37 45%,#000 46%)' : `linear-gradient(145deg,${L.color},${L.c2})` } }), h('small', null, L.name)));
+  root.append(lvBox, h('div', { class: 'lvdesc' }, LEVELS[S.lv - 1].desc));
+
+  // الألعاب
+  root.append(h('div', { class: 'sec-t' }, 'الألعاب'));
+  const gb = h('div', { class: 'games' });
+  GAMES.map(gameCfg).filter(g => !g.hidden).forEach((g, i, arr) => {
+    const total = g.ready ? g.stages(S.lv) : 0, done = g.ready ? Object.keys(prog(g.id, S.lv)).length : 0;
+    gb.append(h('button', { class: 'game' + (g.ready ? '' : ' locked') + (i === arr.length - 1 && arr.length % 2 ? ' wide' : ''), onclick: () => g.ready ? go('stages', { g: g.id, lv: S.lv }) : toast('هذه اللعبة قادمة في التحديث القادم بإذن الله') },
+      h('div', { class: 'gi', html: ICON[g.icon] }), h('h3', null, g.name), h('p', null, g.desc),
+      g.ready ? h('div', { class: 'prog' }, NUM(done) + ' / ' + NUM(total) + ' مرحلة', h('div', { class: 'bar' }, h('i', { style: { width: (done / total * 100) + '%' } }))) : null));
+  });
+  root.append(gb);
+  root.append(h('p', { class: 'legend-note', style: { marginTop: '22px' } }, 'المزيد من الألعاب قادم بإذن الله'));
+  return root;
+};
+
+/* ============ المراحل ============ */
+VIEWS.stages = ({ g, lv }) => {
+  const game = gameCfg(G(g)), L = LEVELS[lv - 1], pr = prog(g, lv), n = game.stages(lv);
+  const root = h('div');
+  root.append(topbar(game.name, h('span', { class: 'lvbadge' }, L.name)));
+  root.append(h('div', { class: 'card', style: { marginBottom: '16px' } }, h('div', { class: 'row' }, h('div', { class: 'gi', style: { width: '42px', height: '42px', borderRadius: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold2)', border: '1px solid var(--line)' }, html: ICON[game.icon] }),
+    h('div', { class: 'grow', style: { fontSize: '13px', color: 'var(--tx2)', lineHeight: '1.7' } }, game.desc + ' ' + rulesText(g, lv)))));
+  const grid = h('div', { class: 'stages' });
+  let nextIdx = 0; while (pr[nextIdx]) nextIdx++;
+  for (let i = 0; i < n; i++) {
+    const d = pr[i], open = i <= nextIdx;
+    grid.append(h('button', { class: 'stg' + (d ? ' done' : '') + (!open ? ' lock' : '') + (i === nextIdx ? ' next' : ''), onclick: () => open ? startStage(g, lv, i) : toast('أكمل المرحلة السابقة أولاً') },
+      open ? NUM(i + 1) : h('span', { html: ICON.lock, style: { width: '18px', display: 'block' } }), d ? h('small', null, '★'.repeat(d.stars) + '☆'.repeat(3 - d.stars)) : null));
+  }
+  root.append(grid);
+  const best = Object.values(pr).reduce((a, b) => a + (b.best || 0), 0);
+  root.append(h('div', { class: 'stat', style: { marginTop: '18px' } },
+    h('div', null, h('b', null, NUM(Object.keys(pr).length)), h('small', null, 'مراحل منجزة')),
+    h('div', null, h('b', null, NUM(Object.values(pr).reduce((a, b) => a + b.stars, 0))), h('small', null, 'نجوم')),
+    h('div', null, h('b', null, NUM(best)), h('small', null, 'أفضل النقاط'))));
+  return root;
+};
+function rulesText(g, lv) {
+  if (g === 'multi') return ({ 1: 'أشكال وذاكرة وحساب بسيط.', 2: 'أسرع وأرقام أكثر.', 3: 'تعليمات تتغير وقاعدة تنعكس.', 4: 'أشكال تفوتك تُحسب خطأً.', 5: 'أقصى سرعة، و8 أخطاء فقط.' })[lv];
+  if (g === 'escape') return ({ 1: 'غرفة بقفلين.', 2: 'مفاتيح وأقفال رقمية.', 3: 'ألغاز حساب وأبجد ومتتاليات.', 4: 'أشياء مضلّلة لا فائدة منها.', 5: 'غرفة معقدة، و5 أخطاء فقط.' })[lv];
+  if (g === 'detective') return ({ 1: '3 متهمين.', 2: '4 متهمين وشهادات نفي.', 3: 'شهادات «أو» الملتبسة.', 4: '5 متهمين وأدلة مشتتة.', 5: '6 متهمين، ومحاولتان، وأدلة ضرورية فقط.' })[lv];
+  if (g === 'logic') return ({ 1: '3 أشخاص وفئتان.', 2: '4 أشخاص وثلاث فئات.', 3: '4 أشخاص مع ترتيب الوصول.', 4: '5 أشخاص، ولا يُكشف عدد الأخطاء.', 5: 'دليلان مختومان، وثلاث محاولات، وبلا شطب تلقائي.' })[lv];
+  return ({ 1: 'مات في نقلة واحدة.', 2: 'مات في نقلتين.', 3: 'مات في نقلتين بنقلة مفتاح هادئة.', 4: 'مات في ثلاث نقلات.', 5: 'مات في 3-4 نقلات، بلا مؤشرات ولا تلميحات، ووقت محدود.' })[lv];
+}
+
+/* ============ التحدي اليومي ============ */
+function dailyPick() {
+  const d = dayNo(), r = mulberry(d * 7919)();
+  const g = d % 2 ? 'chess' : 'logic', lv = 2 + Math.floor(r * 3);
+  return { g, lv, idx: Math.floor(mulberry(d * 104729)() * G(g).stages(lv)) };
+}
+function dailyStreak() {
+  let n = 0; const d = new Date();
+  if (!S.daily[today()]) d.setDate(d.getDate() - 1);
+  for (; ;) { const k = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); if (S.daily[k]) { n++; d.setDate(d.getDate() - 1); } else break; }
+  return n;
+}
+
+/* ============ تشغيل المرحلة والنقاط ============ */
+let TIMER = null;
+function stopTimer() { if (TIMER) { clearInterval(TIMER); TIMER = null; } }
+function startStage(g, lv, idx, opts) {
+  opts = opts || {};
+  const game = G(g);
+  HIST.push(CUR); CUR = { view: 'play', p: { g, lv, idx, daily: !!opts.daily } };
+  setLevelTheme(lv);
+  const app = $('#app'); app.innerHTML = ''; stopType(); stopTimer(); window.scrollTo(0, 0);
+  const lim = timerOf(g, lv);
+  const ctx = { g, lv, idx, daily: !!opts.daily, t0: Date.now(), errors: 0, hints: 0, qBonus: 0, paused: 0, done: false, limit: lim, extra: {}, q: pickQuestion(lv) };
+  const eEl = h('span', null, NUM(0)), eChip = h('div', { class: 'chip' }, icon('x'), eEl);
+  const cdNum = h('div', { class: 'num' }, '00:00'), cdBar = h('i'), cd = h('div', { class: 'cd' + (lim ? '' : ' free') }, cdNum, h('div', { class: 'trk' }, cdBar));
+  ctx.setErr = () => { eEl.textContent = NUM(ctx.errors); eChip.classList.toggle('warn', ctx.errors > 0); };
+  ctx.elapsed = () => (Date.now() - ctx.t0 - ctx.paused) / 1000;
+  ctx.pause = () => { ctx._ps = Date.now(); };
+  ctx.resume = () => { if (ctx._ps) { ctx.paused += Date.now() - ctx._ps; ctx._ps = 0; } };
+  const L = LEVELS[lv - 1];
+  app.append(topbar(game.name + ' · ' + (opts.daily ? 'تحدي اليوم' : 'المرحلة ' + NUM(idx + 1)), h('span', { class: 'lvbadge' }, L.name)));
+  app.append(cd);
+  app.append(h('div', { class: 'chips' }, eChip));
+  app.append(h('div', { class: 'qstrip' }, h('div', null, h('small', null, 'سؤال المرحلة — تظهر خياراته بعد انتهائك من اللعبة · ' + (QCATS[ctx.q.c] || '')), ctx.q.q)));
+  const body = h('div', { class: 'fade-in' }); app.append(body);
+  let lastSec = -1, lastBeat = 0;
+  const paintCd = rem => {
+    cdNum.textContent = fmtT(rem);
+    const f = lim ? Math.max(0, rem / lim) : 1; cdBar.style.width = (f * 100) + '%';
+    cd.classList.toggle('crit', rem <= 5.01); cd.classList.toggle('low', rem > 5.01 && (rem <= 15 || f < .15)); cd.classList.toggle('mid', rem > 15 && f < .5 && f >= .15);
+  };
+  const timeout = async () => {
+    if (ctx.done || ctx.frozen) return; ctx.frozen = true; stopTimer(); ctx.pause(); cdNum.textContent = fmtT(0);
+    if (ctx.rescued) { ctx.resume(); ctx.frozen = false; return ctx.finish(false, 'انتهى الوقت', true); }
+    const ok = await askQuestion(lv, { q: ctx.q, title: 'انتهى الوقت!', sub: 'أجب قبل أن تنفجر الشاشة: الإجابة الصحيحة تمنحك وقتاً إضافياً', red: true, fuse: SET('fuse', 12), rescue: true });
+    ctx.resume(); ctx.frozen = false;
+    if (ok) { ctx.rescued = true; ctx.limit += SET('rescue', 20); lastBeat = 0; ctx.q = pickQuestion(lv); startTimerLoop(); toast('+' + NUM(SET('rescue', 20)) + ' ثانية إضافية', 'good'); }
+    else ctx.finish(false, 'انتهى الوقت', true);
+  };
+  const startTimerLoop = () => {
+    stopTimer();
+    TIMER = setInterval(() => {
+      if (ctx.done || ctx._ps || ctx.frozen) return;
+      const e = ctx.elapsed();
+      if (!ctx.limit) { cdNum.textContent = fmtT(e); return; }
+      const rem = ctx.limit - e; paintCd(Math.max(0, rem));
+      if (rem <= 15 && rem > 0) {
+        const sec = Math.ceil(rem);
+        if (rem > 5 && sec !== lastSec) sfx.tick();
+        lastSec = sec;
+        if (rem <= 5) { const per = 0.32 + rem * 0.13, now = Date.now(); if (now - lastBeat >= per * 1000) { lastBeat = now; sfx.lub(); if (navigator.vibrate) try { navigator.vibrate(40) } catch (x) { } } }
+      }
+      if (rem <= 0) timeout();
+    }, 120);
+  };
+  ctx.finish = async (win, reason, asked) => {
+    if (ctx.done) return; ctx.done = true; stopTimer();
+    const time = ctx.elapsed();
+    if (win) {
+      if (!playPlace('win')) sfx.win();
+      await new Promise(r => setTimeout(r, 700));
+      const ok = await askQuestion(lv, { q: ctx.q, title: 'سؤال المرحلة', sub: 'أجب إجابة صحيحة لتحصل على مكافأة إضافية' });
+      if (ok) ctx.qBonus = Math.round(lvPts(lv) * SET('qBonus', 30) / 100);
+    } else {
+      if (!playPlace('lose')) sfx.bad();
+      if (!asked) await askQuestion(lv, { q: ctx.q, title: 'خسرت هذه الجولة', sub: 'أجب قبل أن تنفجر الشاشة، وتعلّم من الشرح', red: true, fuse: SET('fuse', 12) });
+    }
+    showResult(ctx, win, time, reason);
+  };
+  if (lim) paintCd(lim); startTimerLoop();
+  setBgMusic('game'); paintBg();
+  game.play(ctx, body);
+}
+function calcScore(ctx, time) {
+  const base = lvPts(ctx.lv), par = parOf(ctx.g, ctx.lv);
+  const tb = Math.round(Math.max(0, (par - time) / par) * base * .5);
+  const ep = Math.round(ctx.errors * base * SET('errPen', 15) / 100), hp = Math.round(ctx.hints * base * SET('hintPen', 20) / 100);
+  let total = Math.max(Math.round(base * .1), base + tb - ep - hp) + ctx.qBonus;
+  if (ctx.daily) total = Math.round(total * SET('dailyMult', 2));
+  const stars = ctx.errors === 0 && ctx.hints === 0 && time <= par ? 3 : (ctx.errors + ctx.hints) <= 1 ? 2 : 1;
+  return { base, tb, ep, hp, total, stars };
+}
+function showResult(ctx, win, time, reason) {
+  const app = $('#app'); app.innerHTML = '';
+  const root = h('div', { class: 'res fade-in' });
+  let sc = null, isBest = false;
+  S.played++;
+  if (win) {
+    sc = calcScore(ctx, time);
+    S.points += sc.total; S.wins++; S.lvWins[ctx.lv] = (S.lvWins[ctx.lv] || 0) + 1;
+    S.gw = S.gw || {}; S.gw[ctx.g] = (S.gw[ctx.g] || 0) + 1;
+    if (ctx.daily) S.daily[today()] = sc.total;
+    else {
+      const pr = prog(ctx.g, ctx.lv), old = pr[ctx.idx];
+      isBest = !old || sc.total > old.best;
+      pr[ctx.idx] = { best: Math.max(sc.total, old ? old.best : 0), stars: Math.max(sc.stars, old ? old.stars : 0), time: Math.min(Math.round(time), old ? old.time : 1e9) };
+    }
+  }
+  save();
+  const newAch = checkAch(ctx, win, time);
+  root.append(h('div', { class: 'logo', style: { fontSize: '26px' } }, win ? 'أحسنت!' : (reason || 'لم تكتمل المهمة')));
+  if (win) {
+    const st = h('div', { class: 'stars' });
+    for (let i = 0; i < 3; i++) { const s = h('span', { html: ICON.star }); const svg = s.firstChild; if (i < sc.stars) { svg.classList.add('on'); svg.style.animationDelay = (i * .18) + 's'; } st.append(svg); }
+    root.append(st, h('div', { class: 'big' }, NUM(sc.total)), h('div', { style: { color: 'var(--tx3)', fontSize: '13px', marginTop: '6px' } }, isBest ? 'أفضل نتيجة جديدة لهذه المرحلة!' : 'نقطة'));
+    root.append(h('div', { class: 'card brk' },
+      h('div', null, 'نقاط المستوى', h('b', null, NUM(sc.base))),
+      h('div', null, 'مكافأة السرعة (' + fmtT(time) + ')', h('b', null, '+' + NUM(sc.tb))),
+      h('div', null, 'الأخطاء (' + NUM(ctx.errors) + ')', h('b', { class: sc.ep ? 'neg' : '' }, '−' + NUM(sc.ep))),
+      h('div', null, 'التلميحات (' + NUM(ctx.hints) + ')', h('b', { class: sc.hp ? 'neg' : '' }, '−' + NUM(sc.hp))),
+      h('div', null, 'سؤال المفتاح', h('b', null, '+' + NUM(ctx.qBonus))),
+      ctx.daily ? h('div', null, 'التحدي اليومي', h('b', null, '×' + NUM(SET('dailyMult', 2)))) : null));
+  } else root.append(h('div', { class: 'expl', style: { marginTop: '18px' } }, 'الوقت: ' + fmtT(time) + ' · الأخطاء: ' + NUM(ctx.errors)));
+  root.append(h('div', { style: { marginTop: '16px', textAlign: 'right' } }, companion(win ? 'win' : 'lose')));
+  if (ctx.extra.explain) root.append(h('div', { class: 'expl', style: { textAlign: 'right' }, html: ctx.extra.explain }));
+  if (newAch.length) root.append(h('div', { class: 'card gold', style: { marginTop: '14px', textAlign: 'right' } }, h('div', { style: { color: 'var(--gold2)', fontFamily: 'var(--kufi)', marginBottom: '8px' } }, 'إنجاز جديد!'), ...newAch.map(a => h('div', { style: { fontSize: '14px', margin: '4px 0' } }, '🏅 ' + a.name + ' — ' + a.desc))));
+  const n = G(ctx.g).stages(ctx.lv);
+  const btns = h('div', { class: 'row', style: { marginTop: '20px', flexWrap: 'wrap' } });
+  if (win && !ctx.daily && ctx.idx + 1 < n) btns.append(h('button', { class: 'btn lv grow', onclick: () => { HIST.pop(); startStage(ctx.g, ctx.lv, ctx.idx + 1); } }, 'المرحلة التالية'));
+  btns.append(h('button', { class: 'btn ghost grow', onclick: () => { HIST.pop(); startStage(ctx.g, ctx.lv, ctx.idx, { daily: ctx.daily }); } }, 'إعادة المحاولة'));
+  btns.append(h('button', { class: 'btn ghost grow', onclick: () => { CUR = HIST.pop() || { view: 'home', p: {} }; render(); } }, 'القائمة'));
+  root.append(btns);
+  app.append(root); window.scrollTo(0, 0);
+}
+
+/* ============ الأسئلة الإسلامية ============ */
+function pickQuestion(lv) {
+  const seen = store.get('qseen', []);
+  let pool = QUESTIONS.filter(q => Math.abs((q.d || 1) - lv) <= 1 && !seen.includes(q.id));
+  if (!pool.length) pool = QUESTIONS.filter(q => !seen.includes(q.id));
+  if (!pool.length) { store.set('qseen', []); pool = QUESTIONS.slice(); }
+  const q = pool[Math.floor(Math.random() * pool.length)];
+  seen.push(q.id); while (seen.length > Math.min(40, QUESTIONS.length - 3)) seen.shift(); store.set('qseen', seen);
+  return q;
+}
+function startBlast(fuse, onEnd) {
+  const el = h('div', { class: 'blast' }); document.body.append(el);
+  const fz = h('div', { class: 'fuse' }, h('i')); const bar = fz.firstChild;
+  const t0 = performance.now(); let alive = true, lastB = 0;
+  const loop = now => {
+    if (!alive) return; const p = Math.min(1, (now - t0) / (fuse * 1000));
+    el.style.opacity = (.12 + .88 * p).toFixed(2);
+    el.style.background = `radial-gradient(circle at 50% 55%,rgba(255,60,30,${(.25 + .5 * p).toFixed(2)}),rgba(150,0,0,${(.35 + .6 * p).toFixed(2)}) 75%)`;
+    el.classList.toggle('shake', p > .6); bar.style.width = ((1 - p) * 100) + '%';
+    const per = .75 - .5 * p; if (now - lastB > per * 1000) { lastB = now; sfx.lub(); }
+    if (p >= 1) { alive = false; onEnd(); return; }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  return { bar: fz, stop(boom) { alive = false; el.remove(); if (boom) { const b = h('div', { class: 'boom' }); document.body.append(b); setTimeout(() => b.remove(), 800); } } };
+}
+function askQuestion(lv, o) {
+  o = o || {};
+  return new Promise(res => {
+    const q = o.q || pickQuestion(lv); let answered = false, result = false, blast = null;
+    sheet((sh, m) => {
+      m._locked = true; if (o.red) m.classList.add('redmode');
+      sh.append(h('h3', { style: o.red ? { color: '#ff8a80' } : null }, o.title || 'سؤال'), o.sub ? h('div', { style: { fontSize: '13px', color: 'var(--tx3)', marginBottom: '10px' } }, o.sub) : null,
+        h('span', { class: 'qcat' }, QCATS[q.c] || q.c), h('div', { class: 'qtext' }, q.q));
+      const box = h('div', { class: 'opts' }); sh.append(box);
+      const order = q.o.map((_, i) => i).sort(() => Math.random() - .5);
+      const reveal = (i, timedOut) => {
+        if (answered) return; answered = true; result = !timedOut && i === q.a;
+        if (blast) { blast.stop(timedOut); blast = null; }
+        btns.forEach((b, k) => { b.disabled = true; if (order[k] === q.a) b.classList.add('ok'); else if (!timedOut && k === order.indexOf(i)) b.classList.add('no'); });
+        if (result) { sfx.ok(); S.qRight++; } else { sfx.bad(); S.qWrong++; } save();
+        sh.append(h('div', { class: 'expl', html: '<b>' + (timedOut ? 'انفجرت! الإجابة الصحيحة: ' + q.o[q.a] : result ? 'إجابة صحيحة ✓' : 'الإجابة الصحيحة: ' + q.o[q.a]) + '</b><br>' + q.e + '<br><span style="color:var(--tx3);font-size:12px">المصدر: ' + q.s + '</span>' }),
+          h('button', { class: 'btn', style: { width: '100%', marginTop: '14px' }, onclick: () => { m._locked = false; sh.close(); } }, 'متابعة'));
+      };
+      const btns = order.map(i => h('button', { class: 'opt', style: { display: 'none' }, onclick: () => reveal(i) }, q.o[i]));
+      box.append(...btns);
+      // يظهر نص السؤال أولاً ثم تظهر الخيارات
+      setTimeout(() => {
+        if (answered) return; btns.forEach(b => { b.style.display = ''; b.classList.add('fade-in'); });
+        if (o.red) { blast = startBlast(o.fuse || 12, () => reveal(-1, true)); sh.append(blast.bar); }
+      }, o.red ? 1400 : 900);
+    }, () => { if (blast) blast.stop(); res(result); });
+  });
+}
+
+/* ============ لعبة: شبكة المنطق ============ */
+const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
+const CAT_NAME = { name: 'الاسم', city: 'المدينة', gift: 'الهدية', job: 'الحرفة', sci: 'العلم', ride: 'المركوب', ord: 'الترتيب' };
+const CAT_DESC = { name: v => v, city: v => 'القادم من ' + v, gift: v => 'صاحب هدية ال' + v, job: v => 'ال' + v, sci: v => 'دارس علم ' + v, ride: v => 'راكب ال' + v, ord: v => 'الواصل ' + ORD[v - 1] };
+function clueText(cl, cats) {
+  const D = t => CAT_DESC[cats[t[0]][0]](cats[t[0]][1][t[1]]);
+  if ((cl.k === 'same' || cl.k === 'diff') && cl.b[0] === 0 && cl.a[0] !== 0) cl = { ...cl, a: cl.b, b: cl.a };
+  switch (cl.k) {
+    case 'same': return D(cl.a) + ' هو ' + D(cl.b) + '.';
+    case 'diff': return D(cl.a) + ' ليس ' + D(cl.b) + '.';
+    case 'or': return D(cl.a) + ' هو إمّا ' + D(cl.b) + ' أو ' + D(cl.c) + '.';
+    case 'pair': return 'من بين ' + D(cl.a) + ' و' + D(cl.b) + ': أحدهما ' + D(cl.c) + ' والآخر ' + D(cl.d) + '.';
+    case 'less': return D(cl.a) + ' وصل قبل ' + D(cl.b) + '.';
+    case 'next': return D(cl.a) + ' و' + D(cl.b) + ' وصلا متتاليَين (أحدهما بعد الآخر مباشرة).';
+    case 'gap': return cl.g === 1 ? D(cl.a) + ' وصل مباشرةً قبل ' + D(cl.b) + '.' : 'وصل ' + D(cl.a) + ' قبل ' + D(cl.b) + '، وبينهما شخص واحد بالضبط.';
+  }
+}
+function playLogic(ctx, el) {
+  const lv = ctx.lv, pz = LPZ(lv)[ctx.idx], cats = pz.c, n = cats[0][1].length, C = cats.length;
+  const autoX = lv < 5, maxTries = lv === 5 ? 3 : 0;
+  let tries = 0;
+  const marks = cats.map(() => Array.from({ length: n }, () => Array(n).fill(0))); // marks[c][person][value]
+  const hinted = new Set();
+  const sealed = new Set(lv === 5 ? [0, 1].map(i => Math.floor(pz.k.length / 3) * (i + 1)) : []);
+  const struck = new Set();
+  const label = (c, v) => cats[c][0] === 'ord' ? ORD[v] : cats[c][1][v];
+  el.append(h('div', { class: 'sec-t', style: { marginTop: '4px' } }, 'الأدلة'));
+  const cl = h('div', { class: 'clues' }); el.append(cl);
+  const drawClues = () => {
+    cl.innerHTML = '';
+    pz.k.forEach((k, i) => {
+      if (sealed.has(i)) cl.append(h('button', { class: 'clue seal', onclick: () => unseal(i) }, h('span', { html: ICON.lock, style: { width: '18px', display: 'inline-flex' } }), 'دليل مختوم — أجب عن سؤال شرعي لفتحه'));
+      else cl.append(h('button', { class: 'clue' + (struck.has(i) ? ' x' : ''), onclick: () => { struck.has(i) ? struck.delete(i) : struck.add(i); sfx.tap(); drawClues(); } }, clueText(k, cats)));
+    });
+  };
+  const unseal = async i => {
+    ctx.pause();
+    const ok = await askQuestion(Math.max(3, lv), { title: 'فتح الدليل المختوم', sub: 'الإجابة الصحيحة تفتح الدليل، والخاطئة تُحسب خطأً' });
+    ctx.resume();
+    if (ok) { sealed.delete(i); toast('انفتح الدليل', 'good'); } else { ctx.errors++; ctx.setErr(); toast('إجابة خاطئة، حاول بسؤال آخر', 'bad'); }
+    drawClues();
+  };
+  drawClues();
+  el.append(h('div', { class: 'sec-t' }, 'شبكة الحل'));
+  el.append(h('p', { class: 'legend-note', style: { marginTop: '-4px', marginBottom: '10px' } }, 'المس الخانة: فارغة ← ✗ ← ✓' + (autoX ? ' (عند وضع ✓ تُشطب بقية الصف والعمود تلقائياً)' : '')));
+  const gw = h('div'); el.append(gw);
+  const drawGrid = () => {
+    gw.innerHTML = '';
+    for (let c = 1; c < C; c++) {
+      const t = h('table', { class: 'lg' });
+      const hr = h('tr', null, h('th', { class: 'cat' }, CAT_NAME[cats[c][0]]));
+      for (let v = 0; v < n; v++) hr.append(h('th', null, label(c, v)));
+      t.append(hr);
+      for (let p = 0; p < n; p++) {
+        const tr = h('tr', null, h('td', { class: 'nm' }, cats[0][1][p]));
+        for (let v = 0; v < n; v++) {
+          const m = marks[c][p][v];
+          tr.append(h('td', null, h('button', { class: 'cell' + (m === 1 ? ' x' : m === 2 ? ' v' : '') + (hinted.has(c + ':' + p) && m === 2 ? ' hint' : ''), onclick: () => tap(c, p, v) }, m === 1 ? '✗' : m === 2 ? '✓' : '')));
+        }
+        t.append(tr);
+      }
+      gw.append(h('div', { class: 'card gridwrap', style: { padding: '10px 6px', marginBottom: '10px' } }, t));
+    }
+  };
+  const tap = (c, p, v) => {
+    if (ctx.done) return;
+    const m = (marks[c][p][v] + 1) % 3; marks[c][p][v] = m; sfx.tap();
+    if (m === 2 && autoX) {
+      for (let k = 0; k < n; k++) { if (k !== v && marks[c][p][k] !== 2) marks[c][p][k] = 1; if (k !== p && marks[c][k][v] !== 2) marks[c][k][v] = 1; }
+    }
+    drawGrid();
+  };
+  drawGrid();
+  const actions = h('div', { class: 'row', style: { marginTop: '14px' } });
+  const check = h('button', {
+    class: 'btn lv grow', onclick: () => {
+      for (let c = 1; c < C; c++) for (let p = 0; p < n; p++) if (marks[c][p].filter(x => x === 2).length !== 1) return toast('أكمل الشبكة: يحتاج كل شخص علامة ✓ واحدة في كل فئة');
+      for (let c = 1; c < C; c++) for (let v = 0; v < n; v++) { let k = 0; for (let p = 0; p < n; p++) if (marks[c][p][v] === 2) k++; if (k !== 1) return toast('كل قيمة تخص شخصاً واحداً فقط، راجع أعمدة ' + CAT_NAME[cats[c][0]]); }
+      let wrong = 0;
+      for (let c = 1; c < C; c++) for (let p = 0; p < n; p++) if (marks[c][p][pz.s[c][p]] !== 2) wrong++;
+      if (!wrong) return ctx.finish(true);
+      ctx.errors++; ctx.setErr(); sfx.bad(); tries++;
+      if (maxTries && tries >= maxTries) return ctx.finish(false, 'نفدت المحاولات');
+      toast(lv <= 2 ? 'هناك ' + NUM(wrong) + ' علاقة خاطئة' : maxTries ? 'الحل غير صحيح، بقي ' + NUM(maxTries - tries) + ' محاولة' : 'الحل غير صحيح، راجع الأدلة', 'bad');
+    }
+  }, 'تحقّق من الحل');
+  actions.append(check);
+  if (lv < 5) actions.append(h('button', {
+    class: 'btn ghost', onclick: () => {
+      // يكشف علاقة واحدة صحيحة لم يضعها اللاعب
+      for (let c = 1; c < C; c++) for (let p = 0; p < n; p++) {
+        const v = pz.s[c][p];
+        if (marks[c][p][v] !== 2) {
+          ctx.hints++;
+          for (let k = 0; k < n; k++) { marks[c][p][k] = k === v ? 2 : 1; if (k !== p && marks[c][k][v] === 2) marks[c][k][v] = 0; if (k !== p) marks[c][k][v] = marks[c][k][v] || 1; }
+          hinted.add(c + ':' + p); drawGrid();
+          return toast('تلميح: ' + cats[0][1][p] + ' — ' + label(c, v));
+        }
+      }
+    }, html: ICON.bulb.replace('<svg', '<svg width="18" height="18"') + ' تلميح'
+  }));
+  el.append(actions);
+}
+
+/* ============ لعبة: كش مات ============ */
+const GLYPH = { 1: '♟', 2: '♞', 3: '♝', 4: '♜', 5: '♛', 6: '☪' };
+const PNAME = { 1: 'البيدق', 2: 'الحصان', 3: 'الفيل', 4: 'الرخ (القلعة)', 5: 'الوزير', 6: 'الملك' };
+function playChess(ctx, el) {
+  const lv = ctx.lv, [fenB, N, key] = CPZ(lv)[ctx.idx];
+  const p = Chess.fromFEN(fenB + ' w - -');
+  const noDots = lv === 5, maxErr = lv === 5 ? 3 : 0;
+  let left = N, first = true, sel = -1, legalSel = [], last = null, busy = false, hintSq = -1;
+  const line = []; let moveNo = 1;
+  el.append(h('div', { class: 'goal' }, 'الأبيض يلعب ويعطي كش مات في ' + (N === 1 ? 'نقلة واحدة' : N === 2 ? 'نقلتين' : NUM(N) + ' نقلات')));
+  const board = h('div', { class: 'board' }); el.append(board);
+  const movesEl = h('div', { class: 'moves' }); el.append(movesEl);
+  const status = h('div', { class: 'legend-note', style: { minHeight: '20px', marginTop: '6px' } }); el.append(status);
+  const draw = () => {
+    board.innerHTML = '';
+    for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+      const sq = r * 16 + f, v = p.b[sq];
+      const tgt = legalSel.find(m => m.t === sq);
+      const cls = 'sq ' + ((r + f) % 2 ? 'd' : 'l') + (sq === sel ? ' sel' : '') + (last && (last.f === sq || last.t === sq) ? ' last' : '') + (tgt && !noDots ? ' dot' + (v ? ' cap' : '') : '') + (sq === hintSq ? ' hintsq' : '');
+      const d = h('div', { class: cls, 'data-sq': Chess.alg(sq), onclick: () => click(sq) });
+      if (v) d.append(h('span', { class: 'pc ' + (v > 0 ? 'w' : 'b') }, GLYPH[Math.abs(v)] + '︎'));
+      if (f === 7) d.append(h('span', { class: 'crd r' }, String(8 - r)));
+      if (r === 7) d.append(h('span', { class: 'crd f' }, 'abcdefgh'[f]));
+      board.append(d);
+    }
+    movesEl.textContent = line.join(' ');
+  };
+  const flash = sq => { const d = board.querySelector(`[data-sq="${Chess.alg(sq)}"]`); if (d) { d.classList.remove('bad'); void d.offsetWidth; d.classList.add('bad'); } };
+  const click = sq => {
+    if (busy || ctx.done) return;
+    const v = p.b[sq];
+    if (sel >= 0) {
+      const ms = legalSel.filter(m => m.t === sq);
+      if (ms.length) { if (ms.length > 1) return promo(ms); return tryMove(ms[0]); }
+    }
+    if (v > 0) { sel = sq; legalSel = Chess.legal(p).filter(m => m.f === sq); sfx.tap(); }
+    else { sel = -1; legalSel = []; }
+    draw();
+  };
+  const promo = ms => sheet(sh => {
+    sh.append(h('h3', null, 'ترقية البيدق إلى:'));
+    const g = h('div', { class: 'picker' });
+    for (const m of ms) g.append(h('button', { class: 'opt', style: { textAlign: 'center', fontSize: '22px' }, onclick: () => { sh.close(); tryMove(m); } }, GLYPH[m.pr] + '︎ ' + PNAME[m.pr]));
+    sh.append(g);
+  });
+  const winning = m => { // هل تحافظ النقلة على المات المفروض في النقلات المتبقية؟
+    if (first) { const k = Chess.fromUci(p, key); return k && Chess.same(k, m); }
+    Chess.make(p, m);
+    let ok;
+    const rep = Chess.legal(p);
+    if (!rep.length) ok = Chess.inCheck(p, p.side);
+    else if (left === 1) ok = false;
+    else { ok = true; for (const r of rep) { Chess.make(p, r); const x = Chess.mateIn(p, left - 1); Chess.unmake(p, r); if (!x) { ok = false; break; } } }
+    Chess.unmake(p, m); return ok;
+  };
+  const tryMove = m => {
+    busy = true; status.textContent = 'جارٍ التحقق…';
+    setTimeout(() => {
+      const ok = winning(m);
+      status.textContent = '';
+      if (!ok) {
+        ctx.errors++; ctx.setErr(); sfx.bad(); flash(m.t); sel = -1; legalSel = []; busy = false; draw(); flash(m.t);
+        if (maxErr && ctx.errors >= maxErr) return ctx.finish(false, 'نفدت المحاولات');
+        toast(lv <= 2 ? 'ليست النقلة الحاسمة، فكّر في نقلة تضيّق على الملك' : 'ليست النقلة الأقوى', 'bad');
+        return;
+      }
+      const s = Chess.san(p, m); line.push(moveNo + '. ' + s);
+      Chess.make(p, m); last = m; sel = -1; legalSel = []; hintSq = -1; first = false; left--; sfx.move(); draw();
+      if (Chess.status(p) === 'mate') { explain(); return ctx.finish(true); }
+      // رد الخصم: أقوى دفاع (يؤخّر المات أطول مدة)
+      status.textContent = 'الأسود يفكّر…';
+      setTimeout(() => {
+        let best = null, bd = -1;
+        for (const r of Chess.legal(p)) { Chess.make(p, r); const d = Chess.mateDepth(p, left) || 99; Chess.unmake(p, r); if (d > bd) { bd = d; best = r; } }
+        const rs = Chess.san(p, best); line[line.length - 1] += ' ' + rs; moveNo++;
+        Chess.make(p, best); last = best; sfx.move(); busy = false; status.textContent = ''; draw();
+      }, 450);
+    }, 30);
+  };
+  const explain = () => {
+    const firstMove = line[0].split(' ')[1];
+    const k = Chess.fromUci(Chess.fromFEN(fenB + ' w - -'), key), p0 = Chess.fromFEN(fenB + ' w - -');
+    const piece = PNAME[Math.abs(p0.b[k.f])];
+    Chess.make(p0, k); const chk = Chess.inCheck(p0, -1);
+    let t = '<b>شرح الحل:</b><br>النقلة المفتاح <span dir="ltr">' + firstMove + '</span> ب' + piece + ' من ' + Chess.alg(k.f) + ' إلى ' + Chess.alg(k.t) + '. ';
+    if (N === 1) t += 'كش مات مباشر: الملك الأسود لا يملك أي مربع آمن ولا قطعة تستطيع صدّ الهجوم أو أسر المهاجم.';
+    else if (!chk) t += 'نقلة هادئة لا تعطي كشاً، لكنها تُحكم الحصار وتصنع تهديداً لا يمكن صدّه، فكل ردّ للأسود يفتح طريقاً للمات.';
+    else t += 'كش يُجبر الأسود على ردود محدودة، ثم يتتابع الهجوم حتى يُحاصَر الملك.';
+    t += '<br>المسار: <span dir="ltr" style="font-family:monospace">' + line.join(' ') + '</span>';
+    ctx.extra.explain = t;
+  };
+  if (lv < 5) {
+    let hl = 0;
+    el.append(h('div', { class: 'row', style: { marginTop: '12px' } },
+      h('button', {
+        class: 'btn ghost grow', onclick: () => {
+          if (busy || ctx.done) return;
+          const m = first ? Chess.fromUci(p, key) : Chess.mateIn(p, left);
+          if (!m) return;
+          ctx.hints++;
+          if (hl === 0) { toast('تلميح: النقلة الحاسمة تكون بـ' + PNAME[Math.abs(p.b[m.f])]); hl = 1; }
+          else { hintSq = m.f; draw(); toast('القطعة المضيئة هي التي تتحرك'); hl = 0; }
+        }, html: ICON.bulb.replace('<svg', '<svg width="18" height="18"') + ' تلميح (لا يكشف الحل)'
+      })));
+  } else el.append(h('p', { class: 'legend-note' }, 'المستوى الأسطوري: لا مؤشرات للنقلات ولا تلميحات، وثلاثة أخطاء تُنهي المحاولة.'));
+  draw();
+}
+
+/* ============ لعبة: المحقق ============ */
+const DET_NAMES = ['خالد', 'سعد', 'زيد', 'حمزة', 'بلال', 'أنس', 'مصعب', 'معاذ', 'عمّار', 'سلمان'];
+const DET_PLACES = ['المسجد', 'المزرعة', 'الورشة', 'السوق', 'المكتبة', 'البئر'];
+const DET_CASES = [
+  { crime: 'سُرق صندوق الصدقات', where: 'المخزن' }, { crime: 'اختفت مخطوطة نادرة', where: 'قاعة المخطوطات' },
+  { crime: 'سُرقت أموال الأيتام المحفوظة', where: 'بيت المال' }, { crime: 'كُسر قفل مخزن القمح', where: 'المخزن الكبير' },
+  { crime: 'اختفى كيس التمر الموقوف للفقراء', where: 'المستودع' }, { crime: 'سُرق ميزان السوق المعتمد', where: 'دار الحسبة' },
+];
+const DET_CFG = { 1: { n: 3, p: 3, kinds: ['at'] }, 2: { n: 4, p: 4, kinds: ['at', 'not'] }, 3: { n: 4, p: 4, kinds: ['at', 'not', 'either'] }, 4: { n: 5, p: 5, kinds: ['at', 'not', 'either'] }, 5: { n: 6, p: 5, kinds: ['at', 'not', 'either'] } };
+function detSolve(items, n, P, X, cap) {
+  // يعيد مجموعة الجناة الممكنين (والحلول حتى cap)
+  const culprits = new Set(); let count = 0;
+  const ok = (it, locs) => { const l = locs[it.who]; return it.k === 'not' ? !it.p.includes(l) : it.p.includes(l); };
+  for (let c = 0; c < n; c++) {
+    const locs = new Array(n).fill(0); locs[c] = X;
+    const others = []; for (let i = 0; i < n; i++) if (i !== c) others.push(i);
+    const rec = idx => {
+      if (cap && count >= cap) return;
+      if (idx === others.length) {
+        for (const it of items) { if (it.by === c) continue; if (!ok(it, locs)) return; }
+        culprits.add(c); count++; return;
+      }
+      for (let p = 0; p < P; p++) { if (p === X) continue; locs[others[idx]] = p; rec(idx + 1); }
+    };
+    rec(0);
+  }
+  return culprits;
+}
+function detGen(lv, seed) {
+  const R = mulberry(seed * 2654435761 >>> 0), pick = a => a[Math.floor(R() * a.length)], shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cfg = DET_CFG[lv], n = cfg.n, P = cfg.p, X = 0; // المكان 0 هو مسرح الجريمة
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const names = shuf(DET_NAMES).slice(0, n), cs = pick(DET_CASES);
+    const places = [cs.where, ...shuf(DET_PLACES).slice(0, P - 1)];
+    const culprit = Math.floor(R() * n), locs = Array.from({ length: n }, (_, i) => i === culprit ? X : 1 + Math.floor(R() * (P - 1)));
+    const mk = (by, who, kind) => {
+      const real = locs[who];
+      if (kind === 'at') return { by, who, k: 'at', p: [real] };
+      if (kind === 'not') { let q; do { q = Math.floor(R() * P); } while (q === real); return { by, who, k: 'not', p: [q] }; }
+      let q; do { q = Math.floor(R() * P); } while (q === real); return { by, who, k: 'either', p: R() < .5 ? [real, q] : [q, real] };
+    };
+    const pool = [];
+    for (let by = 0; by < n; by++) for (let who = 0; who < n; who++) {
+      if (by === culprit) continue;
+      for (const k of cfg.kinds) { if (who === culprit && k === 'at') continue; if (k === 'either' && who === culprit && false) continue; pool.push(mk(by, who, k)); }
+    }
+    for (let who = 0; who < n; who++) for (const k of cfg.kinds) { if (who === culprit && k === 'at') continue; pool.push(Object.assign(mk(-1, who, k), { fact: 1 })); }
+    // «either» عن الجاني قد تتضمن مسرح الجريمة؛ نسمح بها لأنها صحيحة وغامضة
+    const order = shuf(pool), used = [];
+    for (const it of order) { used.push(it); if (detSolve(used, n, P, X).size === 1) break; }
+    if (detSolve(used, n, P, X).size !== 1) continue;
+    for (let i = used.length - 1; i >= 0; i--) { const t = used.slice(0, i).concat(used.slice(i + 1)); if (detSolve(t, n, P, X).size === 1) used.splice(i, 1); }
+    if (used.length < (lv < 3 ? 2 : lv < 5 ? 3 : 4)) continue;
+    const proofN = used.length;
+    // أدلة مشتتة صحيحة وأكاذيب الجاني
+    const extra = [];
+    const rest = shuf(pool.filter(x => !used.includes(x))).slice(0, 2 + lv);
+    extra.push(...rest);
+    for (let i = 0; i < 1 + (lv > 2 ? 1 : 0); i++) { // أكاذيب الجاني
+      const who = R() < .5 ? culprit : Math.floor(R() * n); const real = locs[who]; let q; do { q = Math.floor(R() * P); } while (q === real);
+      const lie = { by: culprit, who, k: 'at', p: [q], lie: 1 }; if (who === culprit) lie.p = [1 + Math.floor(R() * (P - 1))];
+      extra.push(lie);
+    }
+    const items = shuf(used.concat(extra.filter(e => !used.includes(e)))).map((it, i) => Object.assign({ id: i }, it));
+    return { n, P, X, names, places, cs, culprit, locs, items, proofN };
+  }
+  return null;
+}
+function detText(it, c) {
+  const nm = i => c.names[i], pl = p => c.places[p], at = p => it.p.length === 1 ? pl(p[0]) : pl(p[0]) + ' أو ' + pl(p[1]);
+  const body = it.k === 'at' ? (it.by === it.who ? 'كنتُ في ' + at(it.p) : 'كان ' + nm(it.who) + ' في ' + at(it.p))
+    : it.k === 'not' ? (it.by === it.who ? 'لم أكن في ' + pl(it.p[0]) : 'لم يكن ' + nm(it.who) + ' في ' + pl(it.p[0]))
+      : (it.by === it.who ? 'كنتُ في ' + at(it.p) : 'كان ' + nm(it.who) + ' في ' + at(it.p));
+  const lead = it.by < 0 ? 'سجلّ الحارس الأمين (موثّق وصحيح): ' : 'قال ' + nm(it.by) + ': ';
+  return it.by < 0 ? lead + body + '.' : lead + '«' + body + '.»';
+}
+function playDetective(ctx, el) {
+  const lv = ctx.lv, c = detGen(lv, lv * 7919 + ctx.idx * 104729 + 13);
+  if (!c) { el.append(h('div', { class: 'expl' }, 'تعذّر توليد القضية')); return; }
+  const maxTries = lv === 5 ? 2 : 0; let tries = 0, suspect = -1; const picked = new Set();
+  el.append(h('div', { class: 'card gold', style: { marginBottom: '12px' } }, h('div', { class: 'logo', style: { fontSize: '18px' } }, 'القضية'),
+    h('p', { style: { fontFamily: 'var(--naskh)', fontSize: '17px', lineHeight: '1.8', margin: '6px 0 0' } }, c.cs.crime + ' من ' + c.places[0] + ' ليلة أمس. تأكّد أن الجاني كان وحده في ' + c.places[0] + ' وقت الجريمة، وأن بقية المتهمين كانوا في أماكن أخرى. القاعدة: «البريء لا يكذب، والجاني قد يكذب».')));
+  el.append(h('div', { class: 'sec-t', style: { marginTop: '4px' } }, 'المتهمون'));
+  const sb = h('div', { class: 'picker', style: { gridTemplateColumns: 'repeat(3,1fr)' } }); el.append(sb);
+  el.append(h('div', { class: 'sec-t' }, 'الشهادات والأدلة — اختر ما يثبت استنتاجك'));
+  const eb = h('div', { class: 'clues' }); el.append(eb);
+  const info = h('p', { class: 'legend-note' }); el.append(info);
+  const draw = () => {
+    sb.innerHTML = ''; c.names.forEach((nm, i) => sb.append(h('button', { class: 'opt', style: { textAlign: 'center', padding: '12px 4px', borderColor: suspect === i ? 'var(--gold)' : '', background: suspect === i ? 'rgba(201,162,74,.15)' : '' }, onclick: () => { suspect = i; sfx.tap(); draw(); } }, nm)));
+    eb.innerHTML = ''; c.items.forEach(it => eb.append(h('button', { class: 'clue' + (picked.has(it.id) ? '' : ''), style: picked.has(it.id) ? { borderColor: 'var(--gold)', background: 'rgba(201,162,74,.12)' } : null, onclick: () => { picked.has(it.id) ? picked.delete(it.id) : picked.add(it.id); sfx.tap(); draw(); } }, detText(it, c))));
+    info.textContent = 'المختار: ' + NUM(picked.size) + ' دليل' + (lv === 5 ? ' (الأسطوري: لا تزد عن الأدلة الضرورية بأكثر من دليل واحد)' : '');
+  };
+  draw();
+  const explain = () => {
+    const proof = c.items.filter(i => picked.has(i.id)); let t = '<b>شرح الحل:</b><br>الجاني هو <b>' + c.names[c.culprit] + '</b>.<br>';
+    for (let s = 0; s < c.n; s++) {
+      if (s === c.culprit) continue;
+      // أول دليل يبطل كون s هو الجاني
+      let acc = [], why = null;
+      for (const it of c.items) { acc.push(it); if (!detSolve(acc, c.n, c.P, c.X).has(s)) { why = it; break; } }
+      t += '• لو كان ' + c.names[s] + ' هو الجاني لتناقض هذا مع: «' + (why ? detText(why, c) : '—') + '»<br>';
+    }
+    ctx.extra.explain = t;
+  };
+  el.append(h('button', {
+    class: 'btn lv', style: { width: '100%', marginTop: '14px' }, onclick: () => {
+      if (ctx.done) return;
+      if (suspect < 0) return toast('اختر المتهم أولاً');
+      if (!picked.size) return toast('اختر الأدلة التي تثبت استنتاجك');
+      const proof = c.items.filter(i => picked.has(i.id));
+      const set = detSolve(proof, c.n, c.P, c.X);
+      const proves = set.size === 1 && set.has(suspect), correct = suspect === c.culprit;
+      if (correct && proves && (lv < 5 || proof.length <= c.proofN + 1)) { explain(); return ctx.finish(true); }
+      ctx.errors++; ctx.setErr(); sfx.bad(); tries++;
+      if (maxTries && tries >= maxTries) { explain(); return ctx.finish(false, 'نفدت المحاولات'); }
+      if (!correct) toast(lv <= 2 ? 'ليس هو الجاني، راجع تناقضات الشهادات' : 'استنتاج خاطئ', 'bad');
+      else if (!proves) toast('المتهم صحيح، لكن الأدلة التي اخترتها لا تكفي لإثباته', 'bad');
+      else toast('أدلتك كثيرة، اختر الأدلة الضرورية فقط', 'bad');
+    }
+  }, 'قدّم الاستنتاج'));
+}
+
+/* ============ لعبة: غرفة الألغاز المستحيلة ============ */
+const ABJ = { 'ا': 1, 'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'و': 6, 'ز': 7, 'ح': 8, 'ط': 9, 'ي': 10, 'ك': 20, 'ل': 30, 'م': 40, 'ن': 50, 'س': 60, 'ع': 70, 'ف': 80, 'ص': 90, 'ق': 100, 'ر': 200, 'ش': 300, 'ت': 400, 'ث': 500, 'خ': 600, 'ذ': 700, 'ض': 800, 'ظ': 900, 'غ': 1000 };
+const abj = w => [...w].reduce((a, ch) => a + (ABJ[ch] || 0), 0);
+const ESC_WORDS = ['نور', 'علم', 'حق', 'سلام', 'بر', 'صبر', 'هدى', 'عدل', 'ذكر', 'شكر', 'رحمة'];
+const ESC_FACTS = [['عدد أركان الإسلام', 5, 'حديث جبريل'], ['عدد أركان الإيمان', 6, 'صحيح مسلم'], ['عدد الصلوات المفروضة في اليوم', 5, 'صحيح البخاري'], ['عدد سور القرآن الكريم', 114, 'المصحف الشريف'], ['عدد أبواب الجنة', 8, 'صحيح البخاري'], ['عدد أجزاء القرآن الكريم', 30, 'المصحف الشريف'], ['مجموع ركعات الصلوات الخمس المفروضة', 17, 'كتب الفقه'], ['عدد آيات سورة الفاتحة', 7, 'المصحف الشريف'], ['عدد الأشهر الحرم', 4, 'سورة التوبة 36'], ['عدد ركعات صلاة الفجر', 2, 'كتب الفقه']];
+const ESC_OBJ = ['الخزانة الخشبية', 'الصندوق النحاسي', 'اللوحة الجدارية', 'الفانوس القديم', 'رف المخطوطات', 'الدرج المنقوش', 'الجرّة الفخارية', 'الساعة الرملية', 'المحراب الصغير', 'سجادة الصلاة', 'المكتب العتيق', 'خزانة الأدوات'];
+const ESC_KEYS = ['مفتاح نحاسي', 'مفتاح فضي', 'مفتاح حديدي', 'مفتاح ذهبي', 'مفتاح خشبي', 'مفتاح صغير'];
+const ESC_STORY = ['أُغلق عليك باب مكتبة قديمة، ولا يفتحه إلا من عرف رموزها.', 'دخلت غرفة الحكيم في المدرسة العتيقة فأُحكم عليك بابها.', 'وجدت نفسك في مخزن المخطوطات وقد أُقفلت أبوابه.'];
+function escPuzzle(R, lv) {
+  const pick = a => a[Math.floor(R() * a.length)], k = Math.floor(R() * 4);
+  if (k === 0) { const a = 2 + Math.floor(R() * (3 + lv * 2)), b = 2 + Math.floor(R() * (3 + lv * 2)), c = lv > 2 ? 1 + Math.floor(R() * 5) : 0; return { p: 'على الرف ' + NUM(a) + ' مصاحف و' + NUM(b) + ' سُبَحات' + (c ? ' و' + NUM(c) + ' أقلام' : '') + '. كم مجموع ما على الرف؟', a: String(a + b + c) }; }
+  if (k === 1) { const w = pick(ESC_WORDS); return { p: 'قيمة كلمة «' + w + '» بحساب الجُمَّل (أبجد هوز): ا=1 ب=2 ج=3 د=4 ه=5 و=6 ز=7 ح=8 ط=9 ي=10 ك=20 ل=30 م=40 ن=50 س=60 ع=70 ف=80 ص=90 ق=100 ر=200 ش=300 ت=400 ث=500 خ=600 ذ=700 ض=800 ظ=900 غ=1000', a: String(abj(w)) }; }
+  if (k === 2) { const s = 1 + Math.floor(R() * 5), d = 2 + Math.floor(R() * 4); const geo = lv > 2 && R() < .5; let seq = [], v = geo ? 1 + Math.floor(R() * 3) : s; const g = 2 + Math.floor(R() * 2); for (let i = 0; i < 4; i++) { seq.push(v); v = geo ? v * g : v + d; } return { p: 'أكمل المتتالية: ' + seq.map(NUM).join('، ') + '، ؟', a: String(v) }; }
+  const f = pick(ESC_FACTS), f2 = pick(ESC_FACTS.filter(x => x[2] !== 'x' && x !== f && x[1] < 20)); if (lv > 2 && f[1] < 20) return { p: 'ما ناتج جمع: (' + f[0] + ') و(' + f2[0] + ')؟', a: String(f[1] + f2[1]) }; return { p: f[0] + ' = ؟', a: String(f[1]) };
+}
+function escGen(lv, seed) {
+  const R = mulberry(seed * 2246822519 >>> 0), shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const S = [2, 3, 4, 5, 6][lv - 1], D = [3, 3, 4, 4, 5][lv - 1], decoys = lv >= 4 ? lv - 2 : 0;
+  const names = shuf(ESC_OBJ), keys = shuf(ESC_KEYS), chain = [], digits = Array.from({ length: D }, () => Math.floor(R() * 10));
+  const digitAt = shuf(Array.from({ length: S }, (_, i) => i)).slice(0, Math.min(D, S)); const slots = Array.from({ length: S }, () => []);
+  for (let i = 0; i < D; i++) slots[digitAt[i % digitAt.length]].push(i);
+  for (let i = 0; i < S; i++) {
+    const o = { id: 'o' + i, name: names[i], lock: { t: 'free' }, give: { digits: slots[i] } };
+    if (i > 0) { if (R() < .5 && chain[i - 1].give.key === undefined) { const key = keys[i]; chain[i - 1].give.key = key; o.lock = { t: 'key', key }; } else { const pz = escPuzzle(R, lv); o.lock = { t: 'code', p: pz.p, a: pz.a }; } }
+    chain.push(o);
+  }
+  const dec = Array.from({ length: decoys }, (_, i) => ({ id: 'd' + i, name: names[S + i], lock: R() < .5 ? { t: 'code', ...(() => { const z = escPuzzle(R, lv); return { p: z.p, a: z.a }; })() } : { t: 'free' }, give: { digits: [], decoy: 1 } }));
+  return { story: ESC_STORY[Math.floor(R() * ESC_STORY.length)], objs: shuf(chain.concat(dec)), chain, digits, D };
+}
+function playEscape(ctx, el) {
+  const lv = ctx.lv, room = escGen(lv, lv * 15485863 + ctx.idx * 32452843 + 7), maxErr = lv === 5 ? 5 : 0;
+  const open = new Set(), inv = [], found = {}; // found[i] = digit
+  const fa = s => String(s).replace(/[0-9]/g, d => '0123456789'.indexOf(d)).replace(/\D/g, '');
+  el.append(h('div', { class: 'card gold', style: { marginBottom: '12px' } }, h('div', { class: 'logo', style: { fontSize: '18px' } }, 'غرفة الألغاز'), h('p', { style: { fontFamily: 'var(--naskh)', fontSize: '16px', lineHeight: '1.8', margin: '6px 0 0' } }, room.story + ' ابحث في محتويات الغرفة، وحلّ الأقفال، واجمع الأرقام الـ' + NUM(room.D) + ' لفتح الباب الكبير.')));
+  const notes = h('div', { class: 'chips' }), grid = h('div', { class: 'games' });
+  el.append(h('div', { class: 'sec-t', style: { marginTop: '4px' } }, 'ما جمعته'), notes, h('div', { class: 'sec-t' }, 'محتويات الغرفة'), grid);
+  const drawNotes = () => {
+    notes.innerHTML = ''; for (let i = 0; i < room.D; i++) notes.append(h('div', { class: 'chip', style: found[i] !== undefined ? { borderColor: 'var(--gold)', color: 'var(--gold2)' } : null }, 'الرقم ' + NUM(i + 1) + ': ' + (found[i] !== undefined ? NUM(found[i]) : '؟')));
+    inv.forEach(k => notes.append(h('div', { class: 'chip', style: { borderColor: 'var(--em)' } }, k)));
+  };
+  const status = o => open.has(o.id) ? 'مفتوح' : o.lock.t === 'free' ? 'غير مقفل' : o.lock.t === 'key' ? 'يحتاج مفتاحاً' : 'قفل رقمي';
+  const drawGrid = () => {
+    grid.innerHTML = '';
+    room.objs.forEach(o => grid.append(h('button', { class: 'game' + (open.has(o.id) ? '' : ''), style: { minHeight: '92px', opacity: open.has(o.id) ? .7 : 1 }, onclick: () => touch(o) },
+      h('h3', null, o.name), h('p', { style: { color: open.has(o.id) ? 'var(--good)' : 'var(--gold)' } }, status(o)))));
+    grid.append(h('button', { class: 'game wide', style: { minHeight: '84px', borderColor: 'var(--gold)' }, onclick: doorSheet }, h('h3', null, 'الباب الكبير'), h('p', null, 'يُفتح برمز من ' + NUM(room.D) + ' أرقام')));
+  };
+  const reward = o => {
+    open.add(o.id); const lines = [];
+    if (o.give.decoy) lines.push('لا شيء مفيد هنا، مجرد غبار وذكريات.');
+    for (const i of o.give.digits) { found[i] = room.digits[i]; lines.push('وجدت رقماً منقوشاً: ' + NUM(room.digits[i]) + ' (الرقم ' + NUM(i + 1) + ' من رمز الباب)'); }
+    if (o.give.key) { inv.push(o.give.key); lines.push('وجدت: ' + o.give.key); }
+    if (!lines.length) lines.push('لا شيء مفيد هنا.');
+    drawNotes(); drawGrid(); sfx.ok();
+    sheet(sh => { sh.append(h('h3', null, o.name), ...lines.map(l => h('div', { class: 'expl' }, l)), h('button', { class: 'btn', style: { width: '100%', marginTop: '14px' }, onclick: () => sh.close() }, 'حسناً')); });
+  };
+  const bad = () => { ctx.errors++; ctx.setErr(); sfx.bad(); if (maxErr && ctx.errors >= maxErr) { ctx.finish(false, 'نفدت المحاولات'); return true; } return false; };
+  const touch = o => {
+    if (ctx.done) return;
+    if (open.has(o.id)) return sheet(sh => { sh.append(h('h3', null, o.name), h('div', { class: 'expl' }, 'سبق أن فتحته. ' + (o.give.digits.length ? 'الأرقام: ' + o.give.digits.map(i => NUM(room.digits[i])).join('، ') : 'لا جديد فيه.')), h('button', { class: 'btn ghost', style: { width: '100%', marginTop: '14px' }, onclick: () => sh.close() }, 'إغلاق')); });
+    if (o.lock.t === 'free') return reward(o);
+    if (o.lock.t === 'key') { if (inv.includes(o.lock.key)) { toast('فتحته بـ' + o.lock.key, 'good'); return reward(o); } sfx.bad(); return toast('مقفل بمفتاح، ابحث عنه في مكان آخر'); }
+    const inp = h('input', { type: 'tel', inputmode: 'numeric', placeholder: 'الرمز', style: { width: '100%', padding: '14px', borderRadius: '14px', border: '1px solid var(--line)', background: '#0e0f12', color: 'var(--tx)', fontSize: '22px', textAlign: 'center', marginTop: '12px', direction: 'ltr' } });
+    sheet((sh, m) => {
+      sh.append(h('h3', null, o.name + ' — قفل رقمي'), h('div', { class: 'expl', style: { fontFamily: 'var(--naskh)', fontSize: '17px', color: 'var(--tx)', marginTop: '6px' } }, o.lock.p), inp,
+        h('button', { class: 'btn lv', style: { width: '100%', marginTop: '12px' }, onclick: () => { if (fa(inp.value) === o.lock.a) { sh.close(); reward(o); } else { sh.close(); toast('رمز خاطئ', 'bad'); bad(); } } }, 'فتح'));
+      setTimeout(() => inp.focus(), 300);
+    });
+  };
+  const doorSheet = () => {
+    if (ctx.done) return;
+    const inp = h('input', { type: 'tel', inputmode: 'numeric', maxlength: String(room.D), placeholder: '؟'.repeat(room.D), style: { width: '100%', padding: '14px', borderRadius: '14px', border: '1px solid var(--gold)', background: '#0e0f12', color: 'var(--gold2)', fontSize: '28px', letterSpacing: '8px', textAlign: 'center', marginTop: '12px', direction: 'ltr' } });
+    sheet(sh => {
+      sh.append(h('h3', null, 'الباب الكبير'), h('div', { class: 'expl' }, 'أدخل الأرقام الـ' + NUM(room.D) + ' مرتبةً من الرقم الأول إلى الأخير.'), inp,
+        h('button', { class: 'btn', style: { width: '100%', marginTop: '12px' }, onclick: () => { if (fa(inp.value) === room.digits.join('')) { sh.close(); ctx.extra.explain = '<b>شرح الحل:</b> جمعت الأرقام من محتويات الغرفة بترتيبها ثم أدخلتها: ' + room.digits.map(NUM).join(' ') + '.'; ctx.finish(true); } else { sh.close(); toast('الرمز خاطئ', 'bad'); bad(); } } }, 'فتح الباب'));
+      setTimeout(() => inp.focus(), 300);
+    });
+  };
+  if (lv < 5) el.append(h('button', {
+    class: 'btn ghost', style: { width: '100%', marginTop: '12px' }, onclick: () => {
+      const next = room.chain.find(o => !open.has(o.id)); ctx.hints++;
+      toast(next ? 'تلميح: جرّب «' + next.name + '»' + (next.lock.t === 'key' && !inv.includes(next.lock.key) ? ' بعد العثور على ' + next.lock.key : '') : 'اذهب إلى الباب الكبير');
+    }, html: ICON.bulb.replace('<svg', '<svg width="18" height="18"') + ' تلميح'
+  }));
+  drawNotes(); drawGrid();
+  ctx.escRoom = room;
+}
+
+/* ============ لعبة: تعدد المهام ============ */
+const MT_COL = [['أخضر', '#2fbf7f'], ['أحمر', '#ff5a52'], ['أزرق', '#5aa0ff'], ['ذهبي', '#e3c171']];
+const MT_SHP = [['الدائرة', '<circle cx="20" cy="20" r="16"/>'], ['المربع', '<rect x="5" y="5" width="30" height="30" rx="3"/>'], ['المثلث', '<path d="M20 4L37 35H3z"/>'], ['النجمة', '<path d="M20 3l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 16l13-1z"/>']];
+const MT_CFG = { 1: { target: 12, spawn: 1100, life: 4200, change: 9000, dig: 3, mathMax: 9, flip: false, maxErr: 0 }, 2: { target: 18, spawn: 900, life: 3800, change: 8000, dig: 4, mathMax: 15, flip: false, maxErr: 0 }, 3: { target: 26, spawn: 800, life: 3400, change: 7000, dig: 4, mathMax: 20, flip: true, maxErr: 0 }, 4: { target: 36, spawn: 700, life: 3000, change: 6000, dig: 5, mathMax: 30, flip: true, maxErr: 0 }, 5: { target: 48, spawn: 600, life: 2600, change: 5000, dig: 6, mathMax: 40, flip: true, maxErr: 8 } };
+function playMulti(ctx, el) {
+  const lv = ctx.lv, C = MT_CFG[lv], R = Math.random, pick = a => a[Math.floor(R() * a.length)];
+  let score = 0, alive = true, rule = null, flipped = false; const shapes = [];
+  const scEl = h('b', null, '0'), tg = h('span', null, '/ ' + NUM(C.target));
+  el.append(h('div', { class: 'row', style: { justifyContent: 'space-between', marginBottom: '10px' } }, h('div', { class: 'chip' }, icon('star'), scEl, tg), h('div', { class: 'legend-note', style: { margin: 0 } }, 'أنجز النقاط قبل نفاد الوقت')));
+  const setScore = d => { score += d; scEl.textContent = NUM(score); if (score >= C.target && !ctx.done) { alive = false; ctx.extra.explain = '<b>أحسنت:</b> أنجزت ' + NUM(score) + ' نقطة بينما تتابع ثلاث مهام معاً.'; ctx.finish(true); } };
+  const err = msg => { ctx.errors++; ctx.setErr(); sfx.bad(); if (msg) toast(msg, 'bad'); if (C.maxErr && ctx.errors >= C.maxErr) { alive = false; ctx.finish(false, 'كثرت الأخطاء'); } };
+  // ---- المهمة 1: الأشكال المتحركة ----
+  const ins = h('div', { style: { fontFamily: 'var(--kufi)', color: 'var(--gold2)', textAlign: 'center', fontSize: '17px', marginBottom: '8px' } });
+  const arena = h('div', { style: { position: 'relative', height: '190px', borderRadius: '14px', background: 'rgba(255,255,255,.03)', border: '1px solid rgba(255,255,255,.08)', overflow: 'hidden', touchAction: 'manipulation' } });
+  el.append(h('div', { class: 'card', style: { marginBottom: '10px', padding: '12px' } }, h('div', { class: 'sec-t', style: { margin: '0 0 6px', fontSize: '14px' } }, 'المهمة 1 · الأشكال'), ins, arena));
+  const newRule = () => { const by = lv >= 3 && R() < .4 ? 'col' : 'both'; rule = { c: pick(MT_COL), s: pick(MT_SHP), by }; ins.textContent = by === 'col' ? 'المس كل شكل لونه ' + rule.c[0] : 'المس: ' + rule.s[0] + ' ال' + rule.c[0]; ins.style.transform = 'scale(1.08)'; setTimeout(() => ins.style.transform = '', 300); };
+  const matches = s => rule.by === 'col' ? s.c === rule.c : (s.c === rule.c && s.s === rule.s);
+  const spawn = () => {
+    if (shapes.length >= 5) return;
+    const c = R() < .45 ? rule.c : pick(MT_COL), s = R() < .45 ? rule.s : pick(MT_SHP);
+    const W = arena.clientWidth || 320, x = 10 + R() * (W - 60), y = 10 + R() * 130, a = R() * 6.28, sp = 20 + R() * 25 + lv * 6;
+    const svg = h('div', { style: { position: 'absolute', width: '44px', height: '44px', left: x + 'px', top: y + 'px', transition: 'opacity .2s' }, html: '<svg viewBox="0 0 40 40" width="44" height="44" fill="' + c[1] + '">' + s[1] + '</svg>' });
+    const o = { el: svg, x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, born: performance.now(), c, s };
+    svg.addEventListener('pointerdown', e => { e.preventDefault(); if (!alive || ctx.done) return; if (matches(o)) { setScore(1); sfx.ok(); } else err(); kill(o); });
+    shapes.push(o); arena.append(svg);
+  };
+  const kill = o => { const i = shapes.indexOf(o); if (i >= 0) shapes.splice(i, 1); o.el.remove(); };
+  // ---- المهمة 2: الذاكرة ----
+  const memBox = h('div', { style: { fontFamily: 'var(--kufi)', fontSize: '34px', letterSpacing: '6px', textAlign: 'center', color: 'var(--gold2)', minHeight: '44px', direction: 'ltr' } });
+  const memIn = h('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '6px' } });
+  el.append(h('div', { class: 'card', style: { marginBottom: '10px', padding: '12px' } }, h('div', { class: 'sec-t', style: { margin: '0 0 6px', fontSize: '14px' } }, 'المهمة 2 · الذاكرة'), memBox, memIn));
+  let mem = null, typed = '';
+  const newMem = () => { mem = { n: Array.from({ length: C.dig }, () => Math.floor(R() * 10)).join(''), show: true }; typed = ''; memBox.textContent = mem.n.split('').map(NUM).join(' '); memIn.innerHTML = ''; setTimeout(() => { if (!alive) return; mem.show = false; memBox.textContent = '•'.repeat(C.dig).split('').join(' '); drawMem(); }, 1600 + C.dig * 350); };
+  const drawMem = () => {
+    memIn.innerHTML = ''; for (let d = 0; d < 10; d++) memIn.append(h('button', { class: 'chip', style: { minWidth: '38px', justifyContent: 'center', fontSize: '16px', padding: '8px 0' }, onclick: () => {
+      if (!alive || ctx.done || !mem || mem.show) return; typed += d; memBox.textContent = typed.split('').map(NUM).join(' ') + ' ' + '•'.repeat(C.dig - typed.length).split('').join(' ');
+      if (mem.n[typed.length - 1] !== String(d)) { err('رقم خاطئ'); newMem(); }
+      else if (typed.length === C.dig) { setScore(2); sfx.ok(); newMem(); }
+    } }, NUM(d)));
+  };
+  // ---- المهمة 3: الحساب ----
+  const eq = h('div', { style: { fontFamily: 'var(--kufi)', fontSize: '28px', textAlign: 'center', direction: 'ltr', color: 'var(--tx)' } }), rl = h('div', { class: 'legend-note', style: { margin: '4px 0 8px', color: 'var(--gold2)' } });
+  let cur = null;
+  const newEq = () => { const a = 1 + Math.floor(R() * C.mathMax), b = 1 + Math.floor(R() * C.mathMax), op = lv >= 4 && R() < .4 ? '×' : R() < .5 ? '+' : '−'; const aa = op === '×' ? 2 + Math.floor(R() * 8) : a, bb = op === '×' ? 2 + Math.floor(R() * 8) : b; let r = op === '+' ? aa + bb : op === '−' ? aa - bb : aa * bb; const truth = R() < .5; if (!truth) r += (R() < .5 ? -1 : 1) * (1 + Math.floor(R() * 3)); cur = { truth }; eq.textContent = NUM(aa) + ' ' + op + ' ' + NUM(bb) + ' = ' + NUM(r) + ' ؟'; };
+  const ans = v => { if (!alive || ctx.done) return; const want = flipped ? !cur.truth : cur.truth; if (v === want) { setScore(1); sfx.ok(); } else err(); newEq(); };
+  el.append(h('div', { class: 'card', style: { padding: '12px' } }, h('div', { class: 'sec-t', style: { margin: '0 0 6px', fontSize: '14px' } }, 'المهمة 3 · الحساب'), rl, eq,
+    h('div', { class: 'row', style: { marginTop: '10px' } }, h('button', { class: 'btn lv grow', onclick: () => ans(true) }, 'صحيحة'), h('button', { class: 'btn ghost grow', onclick: () => ans(false) }, 'خاطئة'))));
+  const setFlip = f => { flipped = f; rl.textContent = f ? 'تنبيه: القاعدة انعكست! اضغط «خاطئة» إذا كانت المعادلة صحيحة، والعكس.' : 'اضغط «صحيحة» إذا كانت المعادلة صحيحة.'; if (f) sfx.tick(); };
+  newRule(); setFlip(false); newEq(); newMem();
+  let last = performance.now(), sp = 0, ch = 0, fl = 0;
+  const loop = now => {
+    if (!alive || !document.body.contains(arena) || ctx.done) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!ctx.frozen) {
+      sp += dt * 1000; ch += dt * 1000; fl += dt * 1000;
+      if (sp > C.spawn) { sp = 0; spawn(); }
+      if (ch > C.change) { ch = 0; newRule(); toast('تغيّرت التعليمات!'); }
+      if (C.flip && fl > C.change * 1.7) { fl = 0; setFlip(!flipped); }
+      const W = arena.clientWidth, H = arena.clientHeight;
+      for (const o of shapes.slice()) {
+        o.x += o.vx * dt; o.y += o.vy * dt; if (o.x < 0 || o.x > W - 44) o.vx *= -1; if (o.y < 0 || o.y > H - 44) o.vy *= -1;
+        o.el.style.left = o.x + 'px'; o.el.style.top = o.y + 'px';
+        if (now - o.born > C.life) { if (matches(o) && lv >= 4) err('فاتك شكل مطلوب'); kill(o); }
+      }
+    } else last = now;
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+/* ============ الإنجازات ============ */
+const ACH = [
+  { id: 'first', name: 'الخطوة الأولى', desc: 'أول فوز في أي لعبة', ic: 'star', t: () => S.wins >= 1 },
+  { id: 'logic5', name: 'عقل منظّم', desc: 'حل 5 ألغاز منطق', ic: 'grid', t: () => (S.gw && S.gw.logic || 0) >= 5 },
+  { id: 'chess5', name: 'صائد الملوك', desc: '5 كش مات', ic: 'king', t: () => (S.gw && S.gw.chess || 0) >= 5 },
+  { id: 'clean', name: 'بلا زلّة', desc: 'فوز بلا أخطاء ولا تلميحات', ic: 'shield', t: (c, w) => w && c.errors === 0 && c.hints === 0 },
+  { id: 'fast', name: 'البرق', desc: 'حل في أقل من ربع الوقت المعياري', ic: 'bolt', t: (c, w, tm) => w && tm < parOf(c.g, c.lv) / 4 },
+  { id: 'q10', name: 'طالب العلم', desc: '10 إجابات شرعية صحيحة', ic: 'book', t: () => S.qRight >= 10 },
+  { id: 'q50', name: 'العالِم الصغير', desc: '50 إجابة شرعية صحيحة', ic: 'book', t: () => S.qRight >= 50 },
+  { id: 'daily3', name: 'المداوم', desc: 'سلسلة 3 أيام في التحدي اليومي', ic: 'fire', t: () => dailyStreak() >= 3 },
+  { id: 'daily7', name: 'أسبوع الثبات', desc: 'سلسلة 7 أيام', ic: 'fire', t: () => dailyStreak() >= 7 },
+  { id: 'expert', name: 'خبير', desc: 'فوز في مستوى خبير', ic: 'trophy', t: () => (S.lvWins[4] || 0) >= 1 },
+  { id: 'legend', name: 'أسطورة الفاروق', desc: 'فوز في المستوى الأسطوري', ic: 'crown', t: () => (S.lvWins[5] || 0) >= 1 },
+  { id: 'all', name: 'الرحلة الكاملة', desc: 'فوز في كل المستويات الخمسة', ic: 'gem', t: () => [1, 2, 3, 4, 5].every(l => S.lvWins[l]) },
+  { id: 'p5k', name: 'خزانة الذهب', desc: 'جمع 5000 نقطة', ic: 'gem', t: () => S.points >= 5000 },
+];
+function checkAch(ctx, win, time) {
+  const out = [];
+  for (const a of ACH) if (!S.ach[a.id]) { try { if (a.t(ctx, win, time)) { S.ach[a.id] = today(); out.push(a); } } catch (e) { } }
+  if (out.length) save();
+  return out;
+}
+
+/* ============ سجلي ============ */
+VIEWS.profile = () => {
+  const root = h('div'); root.append(topbar('سجلي وإنجازاتي'));
+  root.append(h('div', { class: 'stat' },
+    h('div', null, h('b', null, NUM(S.points)), h('small', null, 'مجموع النقاط')),
+    h('div', null, h('b', null, NUM(S.wins)), h('small', null, 'انتصارات')),
+    h('div', null, h('b', null, NUM(dailyStreak())), h('small', null, 'سلسلة الأيام'))));
+  root.append(h('div', { class: 'stat', style: { marginTop: '8px' } },
+    h('div', null, h('b', null, NUM(S.qRight)), h('small', null, 'إجابات صحيحة')),
+    h('div', null, h('b', null, NUM(S.qRight + S.qWrong ? Math.round(S.qRight / (S.qRight + S.qWrong) * 100) : 0) + '٪'), h('small', null, 'دقة الأسئلة')),
+    h('div', null, h('b', null, NUM(Object.keys(S.ach).length) + '/' + NUM(ACH.length)), h('small', null, 'إنجازات'))));
+  root.append(h('div', { class: 'sec-t' }, 'أفضل النتائج'));
+  const best = h('div', { class: 'card' });
+  for (const g of GAMES.filter(g => g.ready)) {
+    const row = h('div', { class: 'setrow' }, h('span', null, g.name));
+    const vals = h('span', { style: { fontSize: '12px', color: 'var(--tx2)', display: 'flex', gap: '6px' } });
+    for (const L of LEVELS) { const pr = prog(g.id, L.id); const b = Math.max(0, ...Object.values(pr).map(x => x.best)); vals.append(h('span', { style: { color: b ? L.id === 5 ? 'var(--gold2)' : L.color : 'var(--tx3)', fontWeight: '700' } }, NUM(b))); }
+    row.append(vals); best.append(row);
+  }
+  root.append(best);
+  root.append(h('div', { class: 'sec-t' }, 'الإنجازات'));
+  const g = h('div', { class: 'achs' });
+  for (const a of ACH) g.append(h('div', { class: 'ach' + (S.ach[a.id] ? ' on' : '') }, h('div', { class: 'ai', html: ICON[a.ic] }), h('div', null, h('b', null, a.name), h('small', null, a.desc))));
+  root.append(g);
+  return root;
+};
+
+/* ============ الإعدادات ============ */
+VIEWS.settings = () => {
+  const root = h('div'); root.append(topbar('الإعدادات'));
+  const sw = (on, fn) => h('button', { class: 'sw' + (on ? ' on' : ''), onclick: fn });
+  root.append(h('div', { class: 'card' },
+    h('div', { class: 'setrow' }, h('span', null, 'الأصوات'), sw(S.sound, () => { S.sound = !S.sound; save(); render(); })),
+    h('div', { class: 'setrow' }, h('span', null, 'الموسيقى الخلفية'), sw(S.music !== false, () => { S.music = S.music === false; save(); render(); })),
+    h('div', { class: 'setrow' }, h('span', null, 'إظهار المقدمة عند الفتح'), sw(!store.get('noIntro', false), () => { store.set('noIntro', !store.get('noIntro', false)); render(); })),
+    h('div', { class: 'setrow', style: { borderBottom: 0 } }, h('span', null, 'تحديث المحتوى'), h('button', { class: 'btn ghost sm', onclick: () => { syncRemote(); toast('جارٍ التحديث…'); } }, 'تحديث'))));
+  root.append(h('div', { class: 'sec-t' }, 'عن اللعبة'));
+  root.append(h('div', { class: 'card', style: { fontSize: '14px', lineHeight: '1.9', color: 'var(--tx2)' } },
+    h('div', { class: 'logo', style: { fontSize: '24px' } }, LOGO()), h('div', { class: 'sub', style: { marginBottom: '10px' } }, 'يونس الفاروق'),
+    'لعبة ذكاء إسلامية تنافسية. الأسئلة الشرعية موثّقة بمصادرها، وإن لاحظت خطأً فأخبر صاحب اللعبة ليصحّحه من لوحة الإدارة.',
+    h('div', { style: { marginTop: '8px', color: 'var(--tx3)', fontSize: '12px' } }, 'عدد الأسئلة المعتمدة: ' + NUM(QUESTIONS.length))));
+  root.append(h('button', {
+    class: 'btn ghost', style: { width: '100%', marginTop: '18px', color: '#ff9d99', borderColor: 'rgba(217,83,79,.4)' }, onclick: () => sheet(sh => {
+      sh.append(h('h3', null, 'مسح كل التقدم؟'), h('p', { style: { color: 'var(--tx2)' } }, 'ستُحذف النقاط والمراحل والإنجازات من هذا الجهاز نهائياً.'),
+        h('div', { class: 'row' }, h('button', { class: 'btn grow', style: { background: 'var(--bad)', color: '#fff' }, onclick: () => { const snd = S.sound; S = { lv: 1, points: 0, wins: 0, played: 0, qRight: 0, qWrong: 0, prog: {}, ach: {}, daily: {}, sound: snd, lvWins: {} }; save(); sh.close(); render(); toast('تم مسح التقدم'); } }, 'مسح'),
+          h('button', { class: 'btn ghost grow', onclick: () => sh.close() }, 'إلغاء')));
+    })
+  }, 'مسح التقدم'));
+  return root;
+};
+
+/* ============ البدء ============ */
+try { if (window.AndroidBridge && AndroidBridge.setStatusColor) AndroidBridge.setStatusColor('#050506'); } catch (e) { }
+render();
+if (store.get('noIntro', false)) { $('#intro').remove(); maybeNotice(); }
+else runIntro(() => { maybeNotice(); });
+syncRemote();
+</script>
+</body>
+</html>
